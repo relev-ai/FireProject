@@ -6,7 +6,11 @@
     </linearGradient>
   </defs>
   <rect width="960" height="240" rx="18" fill="url(#bg)"/>
-  <path d="M150 58c28 32 48 50 48 82 0 32-24 54-52 54s-50-20-50-48c0-15 6-28 15-39-2 13 2 24 11 29-4-28 8-54 28-78z" fill="#50F9D4"/>
-  <text x="240" y="132" font-family="DejaVu Sans, Arial, sans-serif" font-size="66" font-weight="700" fill="#e6edf3">FireProject</text>
-  <text x="242" y="172" font-family="DejaVu Sans, Arial, sans-serif" font-size="21" fill="#8b949e">A project, a microVM. Files, terminal and pipelines behind one secure API.</text>
+  <g transform="translate(120 128) scale(0.92) translate(-120 -125)">
+    <path d="M120 50 C150 90 175 112 175 146 C175 180 150 200 120 200 C90 200 65 180 65 146 C65 114 86 86 110 58 C112 74 118 82 127 88 C123 70 120 60 120 50 Z" fill="#50F9D4"/>
+    <path d="M120 112 C136 132 144 142 144 157 C144 173 133 183 120 183 C107 183 96 173 96 157 C96 143 104 133 114 119 C115 128 117 132 122 136 C120 126 119 120 120 112 Z" fill="#0e1116"/>
+  </g>
+  <text x="225" y="118" font-family="DejaVu Sans, Arial, sans-serif" font-size="60" font-weight="700" fill="#e6edf3">FireProject</text>
+  <text x="227" y="154" font-family="DejaVu Sans, Arial, sans-serif" font-size="20" fill="#a8b2bd">A project, a microVM. Files, terminal and pipelines,</text>
+  <text x="227" y="180" font-family="DejaVu Sans, Arial, sans-serif" font-size="20" fill="#a8b2bd">behind one secure, token-authenticated API.</text>
 </svg>

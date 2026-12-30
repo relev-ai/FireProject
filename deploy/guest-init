@@ -1,0 +1,48 @@
+#!/bin/sh
+# PID 1 inside the Linux guest. Prepare a minimal OS and boot the agent.
+export PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+mount -t proc proc /proc
+mount -t sysfs sysfs /sys
+mount -t devtmpfs devtmpfs /dev
+mkdir -p /dev/pts /dev/shm /run /tmp
+mount -t devpts -o gid=5,mode=620,ptmxmode=666 devpts /dev/pts
+mount -t tmpfs -o mode=1777 tmpfs /dev/shm
+mount -t tmpfs -o mode=0755 tmpfs /run
+mount -t tmpfs -o mode=1777 tmpfs /tmp
+ip link set lo up
+hostname fireproject-guest
+printf '127.0.0.1 localhost fireproject-guest\n' > /etc/hosts
+for item in $(cat /proc/cmdline); do
+    case "$item" in
+      fp.addr=*) addr=${item#*=} ;;
+      fp.gw=*) gw=${item#*=} ;;
+      fp.dns=*) dns=${item#*=} ;;
+    esac
+done
+if [ -n "${addr:-}" ]; then
+    ip addr add "$addr/30" dev eth0 || exit 1
+    ip link set eth0 up
+    ip route add default via "$gw" || exit 1
+    printf 'nameserver %s\n' "$dns" > /etc/resolv.conf
+else
+    : > /etc/resolv.conf
+fi
+# Ctrl-Alt-Del from Firecracker is delivered to PID 1 as SIGINT.
+echo 0 > /proc/sys/kernel/ctrl-alt-del
+shutdown_guest() {
+    trap '' INT TERM
+    if [ -n "${child:-}" ]; then
+        kill -TERM "$child" 2>/dev/null || true
+        wait "$child" 2>/dev/null || true
+    fi
+    sync
+    /bin/busybox poweroff -f
+}
+trap shutdown_guest INT TERM
+# Run the HTTP agent and project workloads as a normal guest user. Its sudo
+# rights are guest-only and intentionally permit administrator configuration.
+runuser -u fireproject -- env HOME=/home/fireproject USER=fireproject MAMBA_ROOT_PREFIX=/home/fireproject/mamba MAMBA_EXE=/usr/local/bin/micromamba PATH="$PATH" \
+    /opt/fireproject-venv/bin/python -m fireproject.guest &
+child=$!
+wait "$child"
+shutdown_guest

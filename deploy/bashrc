@@ -1,0 +1,4 @@
+export MAMBA_ROOT_PREFIX=/home/fireproject/mamba
+export MAMBA_EXE=/usr/local/bin/micromamba
+eval "$(micromamba shell hook --shell bash)"
+[ ! -f "$HOME/.fireprojectrc" ] || . "$HOME/.fireprojectrc"

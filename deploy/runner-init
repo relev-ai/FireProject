@@ -1,0 +1,25 @@
+#!/bin/sh
+set -eu
+umask 077
+test -c /dev/kvm && test -c /dev/net/tun || { echo 'Missing KVM or TUN' >&2; exit 1; }
+case "$VM_DISK_GIB" in ''|*[!0-9]*) exit 2;; esac
+test "$VM_DISK_GIB" -ge 4 && test "$VM_DISK_GIB" -le 256 || exit 2
+mkdir -p /data/vms /run/fireproject-runner
+chmod 700 /data/vms
+chmod 750 /run/fireproject-runner
+chown 0:10001 /run/fireproject-runner
+# Create a sparse template in the container layer, never mount a project volume.
+image=/opt/fireproject-assets/rootfs.ext4
+if [ ! -e "$image" ]; then
+  rm -rf /build-guest
+  mkdir /build-guest
+  tar --numeric-owner -xzpf /guest.tar.gz -C /build-guest
+  mkdir -p /build-guest/dev /build-guest/proc /build-guest/sys
+  chmod 755 /build-guest /build-guest/dev /build-guest/proc /build-guest/sys
+  rm -f "$image.tmp"
+  truncate -s "${VM_DISK_GIB}G" "$image.tmp"
+  mke2fs -q -t ext4 -F -d /build-guest "$image.tmp"
+  mv "$image.tmp" "$image"
+  rm -rf /build-guest
+fi
+exec python -m fireproject.vm_runner --storage /data/vms --firecracker /opt/fireproject-assets/firecracker --jailer /opt/fireproject-assets/jailer --uid 11001 --gid 11001 --socket-gid 10001 --cpus "$VM_CPUS" --memory "$VM_MEMORY" --max-vms "$MAX_VMS"

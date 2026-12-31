@@ -75,7 +75,7 @@ function renderInspector(){
   if(type==='run'){s.run='python';s.args=['--version'];}
   render();};kind.append(sel);host.append(kind);
  if(sel.value==='script'){
-   const editor=field(host,'Script Bash · admite variables, funciones, pipes, condiciones y bucles',s.script||'',v=>{s.script=v;renderNodesOnly();},true);
+   const editor=field(host,'Bash script · supports variables, functions, pipes, conditions and loops',s.script||'',v=>{s.script=v;renderNodesOnly();},true);
    editor.rows=12;editor.spellcheck=false;editor.style.minHeight='230px';
    host.append(el('p','','Runs with bash --noprofile --norc -c inside the project.'));
  }else if(sel.value==='pipeline'){
@@ -106,12 +106,12 @@ function renderInspector(){
  inspectorDeps(host,s);
  if(!state.viewOnly){const actions=el('div','graph-actions'),del=el('button','danger-ghost','Delete step');
    del.onclick=()=>{state.steps=state.steps.filter(x=>x!==s);state.steps.forEach(x=>x.depends_on=(x.depends_on||[]).filter(y=>y!==s.id));state.selected=null;render();};actions.append(del);host.append(actions);}
- if(state.job?.steps?.[s.id]){const r=state.job.steps[s.id];host.append(el('h3','','Resultado'),el('pre','',r.stdout||'(sin salida)'));
+ if(state.job?.steps?.[s.id]){const r=state.job.steps[s.id];host.append(el('h3','','Result'),el('pre','',r.stdout||'(no output)'));
   if(r.stderr)host.append(el('pre','',r.stderr));
   if(r.outputs&&Object.keys(r.outputs).length)host.append(el('h3','','Outputs estructurados'),el('pre','',JSON.stringify(r.outputs,null,2)));
   if(r.steps){const nested=el('details');nested.open=true;nested.append(el('summary','','Sub-pipeline steps'));
    const showNested=(items,parent,level=0)=>{for(const [name,entry] of Object.entries(items||{})){
-     const section=el('details');section.style.marginLeft=(level*11)+'px';section.append(el('summary','',name+' · exit '+entry.returncode),el('pre','',entry.stdout||'(sin salida)'));
+     const section=el('details');section.style.marginLeft=(level*11)+'px';section.append(el('summary','',name+' · exit '+entry.returncode),el('pre','',entry.stdout||'(no output)'));
      if(entry.stderr)section.append(el('pre','',entry.stderr));parent.append(section);if(entry.steps)showNested(entry.steps,section,level+1);}};
    showNested(r.steps,nested);host.append(nested);
   }
@@ -201,7 +201,7 @@ $('graph-close').onclick=()=>{$('graph-modal').close();unmountTerminal();if(curr
 $('graph-modal').addEventListener('close',()=>{unmountTerminal();if(currentJobPoll)clearInterval(currentJobPoll);currentJobPoll=null;});
 // Admin-only, token-first WebSocket shell. Each tab owns its own process/session.
 const sessions=new Map();let current=null,seq=0;
-function tabRender(){const h=$('terminal-tabs');h.replaceChildren();for(const [id,s] of sessions){const b=el('button','terminal-tab'+(id===current?' active':''),s.name+' '+(s.alive?'●':'○'));b.onclick=()=>{current=id;tabRender();display();s.term?.focus();};const x=el('button','terminal-tab','×');x.title='Close consola';x.setAttribute('aria-label','Close '+s.name);x.onclick=()=>{s.ws.close();s.term?.dispose();s.pane?.remove();sessions.delete(id);if(current===id)current=sessions.keys().next().value||null;tabRender();display();};h.append(b,x);}}
+function tabRender(){const h=$('terminal-tabs');h.replaceChildren();for(const [id,s] of sessions){const b=el('button','terminal-tab'+(id===current?' active':''),s.name+' '+(s.alive?'●':'○'));b.onclick=()=>{current=id;tabRender();display();s.term?.focus();};const x=el('button','terminal-tab','×');x.title='Close console';x.setAttribute('aria-label','Close '+s.name);x.onclick=()=>{s.ws.close();s.term?.dispose();s.pane?.remove();sessions.delete(id);if(current===id)current=sessions.keys().next().value||null;tabRender();display();};h.append(b,x);}}
 const hasXterm=!!window.Terminal&&!!window.FitAddon?.FitAddon;
 if(hasXterm){$('terminal-emulator').hidden=false;$('terminal-output').hidden=true;$('terminal-form').hidden=true;}
 function resizeTerminal(){

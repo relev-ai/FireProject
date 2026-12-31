@@ -12,7 +12,9 @@ import os
 from pathlib import Path
 
 from fastapi import FastAPI, Request, WebSocket, WebSocketDisconnect, Query
-from fastapi.responses import FileResponse, JSONResponse
+from fastapi.responses import FileResponse, JSONResponse, Response
+
+from .version import __version__
 from pydantic import BaseModel, Field
 from fastapi.openapi.utils import get_openapi
 
@@ -306,7 +308,8 @@ def create_management_app(registry: ProjectRegistry, admin_token: str, *, gatewa
 
     @app.get('/admin', include_in_schema=False)
     def dashboard():
-        return FileResponse(Path(__file__).parent / 'static' / 'admin.html', media_type='text/html',
+        html = (Path(__file__).parent / 'static' / 'admin.html').read_text(encoding='utf-8').replace('v0.0.0', 'v' + __version__)
+        return Response(html, media_type='text/html',
                             headers={'Cache-Control':'no-store', 'Content-Security-Policy':"default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-src 'self' data: blob:; connect-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'"})
 
     @app.get('/admin/mark.svg', include_in_schema=False)

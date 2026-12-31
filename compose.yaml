@@ -1,7 +1,7 @@
 name: fireproject
 services:
   runner:
-    image: ghcr.io/relev-ai/fireproject-runner:${FP_VERSION:-0.18.1}
+    image: ghcr.io/relev-ai/fireproject-runner:${FP_VERSION:-0.18.2}
     platform: linux/amd64
     restart: unless-stopped
     init: true
@@ -30,7 +30,7 @@ services:
       start_period: 1m
       retries: 5
   api:
-    image: ghcr.io/relev-ai/fireproject-api:${FP_VERSION:-0.18.1}
+    image: ghcr.io/relev-ai/fireproject-api:${FP_VERSION:-0.18.2}
     platform: linux/amd64
     restart: unless-stopped
     init: true

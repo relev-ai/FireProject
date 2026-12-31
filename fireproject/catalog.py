@@ -6,8 +6,8 @@ CATALOG = {
     'bash': ('Bash', 'Runs a command in the project folder.',
              {'comando':'pwd && ls -la'}, {'run':'bash','args':['-c','${{ inputs.comando }}']}),
     'micromamba': ('Micromamba', 'Creates an environment or adds conda-forge packages.',
-                   {'entorno':'video','paquetes':'ffmpeg'},
-                   {'env':{'NAME':'${{ inputs.entorno }}','PACKAGES':'${{ inputs.paquetes }}'},
+                   {'env':'video','packages':'ffmpeg'},
+                   {'env':{'NAME':'${{ inputs.env }}','PACKAGES':'${{ inputs.packages }}'},
                     'script':'''set -euo pipefail
 [[ "$NAME" =~ ^[a-zA-Z][a-zA-Z0-9_-]*$ && "$NAME" != base ]] || exit 2
 read -r -a specs <<< "$PACKAGES"
@@ -19,7 +19,7 @@ action=create
 if [ -d "$MAMBA_ROOT_PREFIX/envs/$NAME/conda-meta" ]; then action=install; fi
 micromamba "$action" -y -n "$NAME" -c conda-forge "${specs[@]}"
 micromamba list -n "$NAME"'''}),
-    'git': ('Git', 'Inicializa un repositorio si hace falta y muestra los cambios.',
+    'git': ('Git', 'Initializes a repository if missing and shows changes.',
             {}, {'script':'''set -eu
 if [ ! -e .git ]; then git init -b main; fi
 git status --short --branch'''}),

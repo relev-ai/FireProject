@@ -208,7 +208,7 @@ class VMGateway:
             code,_=self.runner.request(vm_id,'POST',f'/admin/api/v1/projects/{GUEST_PROJECT}/pipelines',
                 json.dumps({'yaml':definition(key)}).encode(),timeout=15)
             if code not in (201,409):
-                raise Unavailable('Error al instalar la plantilla '+key)
+                raise Unavailable('Error installing template '+key)
             result['added' if code==201 else 'existing'].append(key)
         return result
 

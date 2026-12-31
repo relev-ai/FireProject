@@ -18,7 +18,7 @@ function connect(source,target){
  if(source===target||dependsOn(source,target)){message('Cannot connect: this relation would create a cycle.');return false;}
  const node=find(target);if(!node)return false;
  node.depends_on=[...new Set([...(node.depends_on||[]),source])];
- message('✓ Conectados: '+source+' → '+target);return true;
+ message('✓ Connected: '+source+' → '+target);return true;
 }
 function boardPoint(event){const b=$('graph-board'),r=b.getBoundingClientRect();return {x:event.clientX-r.left+b.scrollLeft,y:event.clientY-r.top+b.scrollTop};}
 function previewConnection(source,e){const p=state.locations.get(source);if(!p)return;
@@ -32,19 +32,19 @@ function clearPreview(){document.querySelector('#graph-edges .graph-connecting')
 
 function pos(s,i){let p=state.locations.get(s.id);if(!p){p={x:70+(i%3)*285,y:110+Math.floor(i/3)*195};state.locations.set(s.id,p);}return p;}
 function edges(){const svg=$('graph-edges');svg.replaceChildren();for(const s of state.steps){for(const dep of s.depends_on||[]){const a=state.locations.get(dep),b=state.locations.get(s.id);if(!a||!b)continue;const path=document.createElementNS('http://www.w3.org/2000/svg','path');const x1=a.x+215,y1=a.y+43,x2=b.x,y2=b.y+43;const mid=Math.max(55,Math.abs(x2-x1)*.50);path.setAttribute('d',`M ${x1} ${y1} C ${x1+mid} ${y1}, ${x2-mid} ${y2}, ${x2} ${y2}`);path.setAttribute('stroke','#8982d6');path.setAttribute('stroke-width','2.3');path.setAttribute('fill','none');svg.append(path);}}}
-function stepLabel(s){return s.script!==undefined?'⌘ Script Bash · '+s.script.split('\n')[0]:s.pipeline!==undefined?'◇ Pipeline · '+(s.pipeline||'Selecciona un pipeline…'):s.commandDraft||[s.run,...(s.args||[])].filter(x=>x!=null).join(' ');}
+function stepLabel(s){return s.script!==undefined?'⌘ Script Bash · '+s.script.split('\n')[0]:s.pipeline!==undefined?'◇ Pipeline · '+(s.pipeline||'Select a pipeline…'):s.commandDraft||[s.run,...(s.args||[])].filter(x=>x!=null).join(' ');}
 function nodeStatus(id){if(!state.job)return '';if(state.job.steps?.[id])return state.job.steps[id].returncode===0?'success':'failed';if(state.job.status==='running'){return (state.job.current_step===id||String(state.job.current_step||'').startsWith(id+'.'))?'running':'';}if(state.job.status==='failed'&&state.job.current_step===id)return 'failed';return '';}
-function render(){const host=$('graph-nodes');host.replaceChildren();state.steps.forEach((s,i)=>{const p=pos(s,i);const n=el('div','graph-node'+(state.selected===s.id?' active':'')+' '+nodeStatus(s.id));n.style.left=p.x+'px';n.style.top=p.y+'px';n.append(el('b','',s.name||s.id),el('small','',stepLabel(s)));if(state.job?.steps?.[s.id])n.append(el('div','node-status','✔ Finalizado · '+state.job.steps[s.id].returncode));else if(nodeStatus(s.id)==='running')n.append(el('div','node-status','◉ Ejecutando…'));const input=el('span','graph-port in');input.title='Entrada de dependencia';
+function render(){const host=$('graph-nodes');host.replaceChildren();state.steps.forEach((s,i)=>{const p=pos(s,i);const n=el('div','graph-node'+(state.selected===s.id?' active':'')+' '+nodeStatus(s.id));n.style.left=p.x+'px';n.style.top=p.y+'px';n.append(el('b','',s.name||s.id),el('small','',stepLabel(s)));if(state.job?.steps?.[s.id])n.append(el('div','node-status','✔ Finalizado · '+state.job.steps[s.id].returncode));else if(nodeStatus(s.id)==='running')n.append(el('div','node-status','◉ Ejecutando…'));const input=el('span','graph-port in');input.title='Dependency input';
 const output=el('span','graph-port out');output.title='Drag a connection from here';
 output.onpointerdown=e=>{if(state.viewOnly)return;e.preventDefault();e.stopPropagation();
  state.connecting={source:s.id,pointerId:e.pointerId};output.setPointerCapture(e.pointerId);previewConnection(s.id,e);
- message('Drag the connection to another node's input and drop it.');};
+ message('Drag the connection to the input of another node and drop it.');};
 output.onpointermove=e=>{if(state.connecting?.pointerId!==e.pointerId)return;previewConnection(s.id,e);};
 output.onpointerup=e=>{if(state.connecting?.pointerId!==e.pointerId)return;
  const target=document.elementFromPoint(e.clientX,e.clientY)?.closest('.graph-node');
  const port=document.elementFromPoint(e.clientX,e.clientY)?.closest('.graph-port.in');
  const to=target?.dataset.stepId;state.connecting=null;clearPreview();
- if(port&&to&&connect(s.id,to)){render();}else if(!port){message('Connection cancelled. Drop it on another node's left port.');}
+ if(port&&to&&connect(s.id,to)){render();}else if(!port){message('Connection cancelled. Drop it on the left port of another node.');}
 };
 output.onpointercancel=()=>{state.connecting=null;clearPreview();};
 n.dataset.stepId=s.id;n.append(input,output);
@@ -58,19 +58,19 @@ function renderInspector(){
   if(!state.ctx||state.viewOnly)return;
   const spec=state.ctx.getSchema(), max=field(host,'Maximum parallel steps (1–32)',String(spec.max_parallel_steps||1),v=>{if(/^\d+$/.test(v)&&+v>=1&&+v<=32)spec.max_parallel_steps=+v;});max.type='number';max.min=1;max.max=32;
   function jsonMapping(label,key){const ed=field(host,label,JSON.stringify(spec[key]||{},null,2),v=>{try{const o=JSON.parse(v);if(!o||Array.isArray(o)||typeof o!=='object')throw Error();spec[key]=o;ed.style.borderColor='';}catch{ed.style.borderColor='#d8565f';}},true);ed.rows=8;ed.spellcheck=false;}
-  jsonMapping('Inputs · JSON Schema simplificado','inputs');jsonMapping('Outputs · nombre, tipo y referencia from','outputs');
+  jsonMapping('Inputs · JSON Schema simplificado','inputs');jsonMapping('Outputs · name, type and upstream reference','outputs');
   host.append(el('p','','Ejemplo de input: {"year":{"type":"integer","required":true}}'));
   host.append(el('p','','Ejemplo de output: {"total":{"type":"number","from":"${{ steps.calc.outputs.total }}"}}'));
   return;
  }
  host.append(el('h3','',s.name||s.id),el('p','','Configure this step without leaving the graph.')); 
- field(host,'Nombre visible',s.name||s.id,v=>{s.name=v;renderNodesOnly();});
- field(host,'ID del paso',s.id,v=>{if(!/^[A-Za-z][A-Za-z0-9_-]*$/.test(v)||state.steps.some(x=>x!==s&&x.id===v))return;const old=s.id;s.id=v;state.selected=v;for(const item of state.steps)item.depends_on=(item.depends_on||[]).map(d=>d===old?v:d);state.locations.set(v,state.locations.get(old));state.locations.delete(old);renderNodesOnly();});
- const kind=el('label','step-kind','Tipo de paso'),sel=document.createElement('select');
- for(const [key,label] of [['run','Ejecutable + argumentos'],['script','Script Bash completo'],['pipeline','Invocar otro pipeline']])sel.add(new Option(label,key));
+ field(host,'Display name',s.name||s.id,v=>{s.name=v;renderNodesOnly();});
+ field(host,'Step ID',s.id,v=>{if(!/^[A-Za-z][A-Za-z0-9_-]*$/.test(v)||state.steps.some(x=>x!==s&&x.id===v))return;const old=s.id;s.id=v;state.selected=v;for(const item of state.steps)item.depends_on=(item.depends_on||[]).map(d=>d===old?v:d);state.locations.set(v,state.locations.get(old));state.locations.delete(old);renderNodesOnly();});
+ const kind=el('label','step-kind','Step type'),sel=document.createElement('select');
+ for(const [key,label] of [['run','Ejecutable + argumentos'],['script','Full Bash script'],['pipeline','Invoke another pipeline']])sel.add(new Option(label,key));
  sel.value=s.script!==undefined?'script':s.pipeline!==undefined?'pipeline':'run';sel.disabled=state.viewOnly;
  sel.onchange=()=>{const type=sel.value;delete s.script;delete s.pipeline;delete s.commandDraft;
-  if(type==='script'){s.script='set -euo pipefail\n\necho "Hola desde Bash"';delete s.run;delete s.args;}
+  if(type==='script'){s.script='set -euo pipefail\n\necho "Hello from Bash"';delete s.run;delete s.args;}
   if(type==='pipeline'){s.pipeline='';delete s.run;delete s.args;s.inputs={};}
   if(type==='run'){s.run='python';s.args=['--version'];}
   render();};kind.append(sel);host.append(kind);
@@ -79,37 +79,37 @@ function renderInspector(){
    editor.rows=12;editor.spellcheck=false;editor.style.minHeight='230px';
    host.append(el('p','','Runs with bash --noprofile --norc -c inside the project.'));
  }else if(sel.value==='pipeline'){
-   const l=el('label','','Pipeline existente'),picker=document.createElement('select');picker.disabled=state.viewOnly;
-   picker.add(new Option('Selecciona un pipeline…',''));
+   const l=el('label','','Existing pipeline'),picker=document.createElement('select');picker.disabled=state.viewOnly;
+   picker.add(new Option('Select a pipeline…',''));
    if(s.pipeline)picker.add(new Option(s.pipeline,s.pipeline));picker.value=s.pipeline||'';
    const bridge=window.FIREPROJECTStudioConnect;
    bridge?.getPipelines?.().then(data=>{if(!picker.isConnected)return;
-     const original=picker.value;picker.replaceChildren(new Option('Selecciona un pipeline…',''));
+     const original=picker.value;picker.replaceChildren(new Option('Select a pipeline…',''));
      (data.pipelines||[]).filter(x=>x.id!==state.ctx?.pipelineId).forEach(x=>picker.add(new Option(x.id+(x.visibility==='internal'?' · Interno':''),x.id)));
      picker.value=original;
    }).catch(()=>{});
    picker.onchange=()=>{s.pipeline=picker.value;renderNodesOnly();};l.append(picker);host.append(l);
-   const values=field(host,'Inputs del subpipeline · JSON (opcional)',JSON.stringify(s.inputs||{},null,2),v=>{try{const obj=JSON.parse(v||'{}');if(!obj||Array.isArray(obj)||typeof obj!=='object')throw Error();s.inputs=obj;values.style.borderColor='';}catch{values.style.borderColor='#df6161';}},true);
-   host.append(el('p','','Sin mapeo, el pipeline hijo recibe los inputs del padre. Usa la referencia inputs.nombre entre dobles llaves en los valores.'));
+   const values=field(host,'Sub-pipeline inputs · JSON (optional)',JSON.stringify(s.inputs||{},null,2),v=>{try{const obj=JSON.parse(v||'{}');if(!obj||Array.isArray(obj)||typeof obj!=='object')throw Error();s.inputs=obj;values.style.borderColor='';}catch{values.style.borderColor='#df6161';}},true);
+   host.append(el('p','','Without a mapping, the child pipeline receives the inputs of the parent. Use the reference inputs.name in double braces in values.'));
  }else{
    field(host,'Ejecutable y argumentos',stepLabel(s),v=>{s.commandDraft=v;renderNodesOnly();});
-   host.append(el('p','','Este modo no interpreta Bash. Para scripts multilinea, selecciona Script Bash.'));
+   host.append(el('p','','This mode does not interpret Bash. For multiline scripts, select Full Bash script.'));
  }
  const adv=document.createElement('details'),summary=el('summary','','Advanced settings');adv.append(summary);
- field(adv,'Directorio de trabajo',s.cwd||'.',v=>s.cwd=v);
+ field(adv,'Working directory',s.cwd||'.',v=>s.cwd=v);
  field(adv,'Timeout (segundos)',String(s.timeout_seconds||60),v=>s.timeout_seconds=Number(v));
- field(adv,'Variables (NOMBRE=valor)',s.envDraft||Object.entries(s.env||{}).map(([k,v])=>k+'='+v).join('\n'),v=>s.envDraft=v,true);
+ field(adv,'Variables (NAME=value)',s.envDraft||Object.entries(s.env||{}).map(([k,v])=>k+'='+v).join('\n'),v=>s.envDraft=v,true);
  const cont=el('label','check'),checkbox=document.createElement('input');checkbox.type='checkbox';checkbox.checked=!!s.continue_on_error;checkbox.disabled=state.viewOnly;
- checkbox.onchange=()=>s.continue_on_error=checkbox.checked;cont.append(checkbox,document.createTextNode('Continuar aunque falle'));adv.append(cont);host.append(adv);
- const outputSchema=field(host,'Outputs declarados del paso · JSON',JSON.stringify(s.outputs||{},null,2),v=>{try{const obj=JSON.parse(v||'{}');if(!obj||Array.isArray(obj)||typeof obj!=='object')throw Error();s.outputs=obj;outputSchema.style.borderColor='';}catch{outputSchema.style.borderColor='#d8565f';}},true);
- outputSchema.rows=5;host.append(el('p','','Escribe un JSON en $FIREPROJECT_OUTPUT_FILE desde Bash o Python. Ejemplo: {"result":{"type":"integer"}}.'));
+ checkbox.onchange=()=>s.continue_on_error=checkbox.checked;cont.append(checkbox,document.createTextNode('Continue even if it fails'));adv.append(cont);host.append(adv);
+ const outputSchema=field(host,'Declared step outputs · JSON',JSON.stringify(s.outputs||{},null,2),v=>{try{const obj=JSON.parse(v||'{}');if(!obj||Array.isArray(obj)||typeof obj!=='object')throw Error();s.outputs=obj;outputSchema.style.borderColor='';}catch{outputSchema.style.borderColor='#d8565f';}},true);
+ outputSchema.rows=5;host.append(el('p','','Write a JSON to $FP_OUTPUT_FILE from Bash or Python. Example: {"result":{"type":"integer"}}.'));
  inspectorDeps(host,s);
  if(!state.viewOnly){const actions=el('div','graph-actions'),del=el('button','danger-ghost','Delete step');
    del.onclick=()=>{state.steps=state.steps.filter(x=>x!==s);state.steps.forEach(x=>x.depends_on=(x.depends_on||[]).filter(y=>y!==s.id));state.selected=null;render();};actions.append(del);host.append(actions);}
  if(state.job?.steps?.[s.id]){const r=state.job.steps[s.id];host.append(el('h3','','Resultado'),el('pre','',r.stdout||'(sin salida)'));
   if(r.stderr)host.append(el('pre','',r.stderr));
   if(r.outputs&&Object.keys(r.outputs).length)host.append(el('h3','','Outputs estructurados'),el('pre','',JSON.stringify(r.outputs,null,2)));
-  if(r.steps){const nested=el('details');nested.open=true;nested.append(el('summary','','Pasos del subpipeline'));
+  if(r.steps){const nested=el('details');nested.open=true;nested.append(el('summary','','Sub-pipeline steps'));
    const showNested=(items,parent,level=0)=>{for(const [name,entry] of Object.entries(items||{})){
      const section=el('details');section.style.marginLeft=(level*11)+'px';section.append(el('summary','',name+' · exit '+entry.returncode),el('pre','',entry.stdout||'(sin salida)'));
      if(entry.stderr)section.append(el('pre','',entry.stderr));parent.append(section);if(entry.steps)showNested(entry.steps,section,level+1);}};
@@ -132,17 +132,17 @@ function setEditorTab(yamlMode, sync=true){
  if(yamlMode&&state.viewOnly)$('studio-yaml-editor').value=window.FIREPROJECTStudio?.getSnapshot?.()||'';
 }
 async function applyYaml(){
- if(state.viewOnly)throw Error('El historial es de solo lectura');
+ if(state.viewOnly)throw Error('History is read-only');
  const raw=$('studio-yaml-editor').value;
  const response=await state.ctx.validate(raw);
  const def=response.definition;
- if(state.ctx.pipelineId&&def.id!==state.ctx.pipelineId)throw Error('El YAML debe conservar el ID del pipeline actual');
+ if(state.ctx.pipelineId&&def.id!==state.ctx.pipelineId)throw Error('The YAML must keep the current pipeline ID');
  if(!state.ctx.pipelineId){state.ctx.pipelineId=def.id;document.getElementById('pipe-id').value=def.id;document.getElementById('graph-pipeline-id').value=def.id;}
  state.ctx.applyDefinition(def);
  state.steps=state.ctx.getSteps();
  $('graph-visibility').value=def.visibility||'public';
  state.selected=state.steps[0]?.id||null;state.locations.clear();render();
- setEditorTab(false,false);message('✓ YAML aplicado al grafo: '+state.steps.length+' pasos');
+ setEditorTab(false,false);message('✓ YAML applied to the graph: '+state.steps.length+' steps');
 }
 $('studio-tab-yaml').onclick=()=>setEditorTab(true);
 $('studio-tab-graph').onclick=()=>{if(!yamlActive)return;applyYaml().catch(e=>message('Error en YAML: '+e.message));};
@@ -152,7 +152,7 @@ $('studio-yaml-editor').addEventListener('keydown',e=>{if(e.key==='Tab'){e.preve
 async function busy(id,fn){const btn=$(id);btn.classList.add('busy');btn.disabled=true;try{return await fn();}finally{btn.classList.remove('busy');const active=!!state.jobId&&!!state.job&&!['succeeded','failed','cancelled','interrupted'].includes(state.job.status);btn.disabled=(id==='graph-run'||id==='graph-run-step')&&active;}}
 async function validate(){if(state.viewOnly)return;const y=yamlActive?$('studio-yaml-editor').value:getYaml();
  const response=await state.ctx.validate(y);message('✓ Valid pipeline · '+response.definition.steps.length+' steps · no cycles');return y;}
-async function save(){if(state.viewOnly)return;const y=await validate();if(yamlActive)await applyYaml();await state.ctx.save(y);state.ctx.savedId=state.ctx.pipelineId;message('✓ Pipeline guardado');}
+async function save(){if(state.viewOnly)return;const y=await validate();if(yamlActive)await applyYaml();await state.ctx.save(y);state.ctx.savedId=state.ctx.pipelineId;message('✓ Pipeline saved');}
 function getInputs(){let obj;try{obj=JSON.parse($('graph-inputs').value.trim()||'{}');}catch{throw new Error('Parameters are not valid JSON.');}
  if(!obj||typeof obj!=='object'||Array.isArray(obj))throw new Error('Parameters must be a JSON object.');return obj;}
 async function run(target=null){if(state.viewOnly)return;const inputs=getInputs();await save();
@@ -168,12 +168,12 @@ function autoLayout(){
  function rank(s){if(level.has(s.id))return level.get(s.id);if(stack.has(s.id))return 0;stack.add(s.id);const n=1+Math.max(-1,...(s.depends_on||[]).map(x=>{const dep=find(x);return dep?rank(dep):-1;}));stack.delete(s.id);level.set(s.id,n);return n;}
  state.steps.forEach(rank);
  const counts=new Map();for(const step of state.steps){const column=level.get(step.id)||0,row=counts.get(column)||0;counts.set(column,row+1);state.locations.set(step.id,{x:55+column*290,y:75+row*165});}
- render();centerGraph();message('✓ Grafo organizado por niveles de dependencia.');
+ render();centerGraph();message('✓ Graph organized by dependency levels.');
 }
-function duplicateStep(){if(state.viewOnly)return;const original=find(state.selected);if(!original)return message('Selecciona un nodo para duplicarlo.');
+function duplicateStep(){if(state.viewOnly)return;const original=find(state.selected);if(!original)return message('Select a node to duplicate it.');
  let id=original.id+'_copy',n=2;while(find(id))id=original.id+'_copy'+n++;
- const clone=JSON.parse(JSON.stringify(original));clone.id=id;clone.name=(original.name||original.id)+' (copia)';clone.depends_on=[...(original.depends_on||[])];
- state.steps.push(clone);const p=state.locations.get(original.id)||{x:60,y:80};state.locations.set(id,{x:p.x+35,y:p.y+125});state.selected=id;render();message('✓ Nodo duplicado.');
+ const clone=JSON.parse(JSON.stringify(original));clone.id=id;clone.name=(original.name||original.id)+' (copy)';clone.depends_on=[...(original.depends_on||[])];
+ state.steps.push(clone);const p=state.locations.get(original.id)||{x:60,y:80};state.locations.set(id,{x:p.x+35,y:p.y+125});state.selected=id;render();message('✓ Node duplicated.');
 }
 $('graph-auto-layout').onclick=autoLayout;
 $('graph-duplicate').onclick=duplicateStep;
@@ -185,15 +185,15 @@ document.addEventListener('keydown',async e=>{if(!$('graph-modal').open||state.v
 $('graph-fit').onclick=centerGraph;
 $('graph-settings').onclick=()=>{state.selected=null;render();};
 $('graph-visibility').onchange=e=>{document.getElementById('pipe-visibility').value=e.target.value;};
-$('graph-add').onclick=()=>{if(state.viewOnly)return;let n=state.steps.length+1,id='step_'+n;while(find(id)){n++;id='step_'+n;}state.steps.push({id,name:'New Bash script',script:'set -euo pipefail\n\necho "Hola desde Bash"',env:{},cwd:'.',timeout_seconds:60,depends_on:[]});state.selected=id;render();};
+$('graph-add').onclick=()=>{if(state.viewOnly)return;let n=state.steps.length+1,id='step_'+n;while(find(id)){n++;id='step_'+n;}state.steps.push({id,name:'New Bash script',script:'set -euo pipefail\n\necho "Hello from Bash"',env:{},cwd:'.',timeout_seconds:60,depends_on:[]});state.selected=id;render();};
 $('graph-check').onclick=()=>busy('graph-check',validate).catch(e=>message('Error: '+e.message));
 $('graph-save').onclick=()=>busy('graph-save',save).catch(e=>message('Error: '+e.message));
 $('graph-run').onclick=()=>busy('graph-run',()=>run()).catch(e=>message('Error: '+e.message));
-$('graph-run-step').onclick=()=>{if(!state.selected)return message('Selecciona primero un nodo.');busy('graph-run-step',()=>run(state.selected)).catch(e=>message('Error: '+e.message));};
+$('graph-run-step').onclick=()=>{if(!state.selected)return message('Select a node first.');busy('graph-run-step',()=>run(state.selected)).catch(e=>message('Error: '+e.message));};
 $('graph-inputs-button').onclick=()=>{$('graph-params').hidden=!$('graph-params').hidden;};
 $('graph-params-close').onclick=()=>{$('graph-params').hidden=true;};
 $('graph-stop').onclick=async()=>{if(!state.jobId)return message('No active run.');try{const b=window.FIREPROJECTStudioConnect;await b.api(b.base()+'/jobs/'+encodeURIComponent(state.jobId)+'/cancel',{method:'POST'});message('◌ Cancellation requested. Waiting for confirmation…');}catch(e){message(e.message);}};
-$('graph-terminal-open').onclick=()=>{if(!terminalAllowed){message('Terminal deshabilitada: configura FIREPROJECT_ENABLE_TERMINAL=1 y reinicia el servicio.');return;}
+$('graph-terminal-open').onclick=()=>{if(!terminalAllowed){message('Terminal disabled: set FP_ENABLE_TERMINAL=1 and restart the service.');return;}
  $('terminal-dock').hidden=false;$('terminal-toggle').hidden=true;if(!sessions.size)openTerminal();};
 function mountTerminal(){const slot=$('graph-terminal-slot');slot.append($('terminal-dock'),$('terminal-toggle'));}
 function unmountTerminal(){document.body.append($('terminal-dock'),$('terminal-toggle'));$('terminal-dock').hidden=true;syncSelection();}
@@ -223,7 +223,7 @@ function createXterm(item){
   if(event.type==='keydown'&&(event.ctrlKey||event.metaKey)&&event.shiftKey&&event.key.toLowerCase()==='c'){event.preventDefault();event.stopPropagation();terminalCopySelection();return false;}
   return true;
  });
- term.writeln('Conectando con el entorno…');
+ term.writeln('Connecting to the environment…');
 }
 function openTerminal(){
  const bridge=window.FIREPROJECTStudioConnect;if(!terminalAllowed||!bridge?.getToken()||!bridge?.getProject())return;
@@ -256,7 +256,7 @@ function terminalSend(data,s=sessions.get(current)){
 }
 function terminalCopySelection(){
  const selection=sessions.get(current)?.term?.getSelection()||window.getSelection()?.toString()||'';
- if(!selection){message('Selecciona primero el texto que quieres copiar.');return;}
+ if(!selection){message('Select the text you want to copy first.');return;}
  const fallback=()=>{const t=document.createElement('textarea');t.value=selection;t.setAttribute('readonly','');t.style.cssText='position:fixed;left:-10000px;top:0;opacity:0';document.body.append(t);t.select();let ok=false;try{ok=document.execCommand('copy');}catch{}t.remove();if(!ok)message('Could not access the clipboard. Select the text and use the Copy menu.');else message('Text copied.');};
  if(navigator.clipboard?.writeText&&window.isSecureContext){navigator.clipboard.writeText(selection).then(()=>message('Text copied.'),fallback);}else fallback();
 }

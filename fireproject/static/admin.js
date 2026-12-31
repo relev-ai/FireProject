@@ -417,7 +417,7 @@ async function prepareRunInputs(id){
     obj[name]=val;
    }$('run-inputs').value=JSON.stringify(obj,null,2);}
   for(const name of names){const spec=specs[name]||{type:'string',required:false},kind=spec.type||'string';
-   const label=elt('label','',({env:'Environment name',packages:'Space-separated packages',comando:'Bash command'})[name]||name+' · '+kind+(spec.required?' · obligatorio':''));
+   const label=elt('label','',({env:'Environment name',packages:'Space-separated packages',comando:'Bash command'})[name]||name+' · '+kind+(spec.required?' · required':''));
    const input=elt('input');input.dataset.runParam=name;input.autocomplete='off';
    if(kind==='boolean'){const select=elt('select');for(const [title,value] of [['Not pushed',''],['true','true'],['false','false']])select.add(new Option(title,value));select.value=spec.default===undefined?'':String(spec.default);select.dataset.runParam=name;select.onchange=sync;controls.push([name,select,kind]);label.append(select);target.append(label);continue;}
    else if(kind==='integer'||kind==='number'){input.type='number';input.step=kind==='integer'?'1':'any';input.value=spec.default===undefined?'':String(spec.default);}

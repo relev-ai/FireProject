@@ -40,13 +40,13 @@ def run(app, path, key, inputs=None):
 
 
 def test_templates_round_trip(app):
-    path = create(app, ['bash','git','micromamba','ffmpeg'])
+    path = create(app, ['bash','git','micromamba'])
     assert app.start(path)['network'] == 'offline'
     pipelines = app.client.get(path+'/pipelines', headers=ADMIN).json()['pipelines']
-    assert {p['id'] for p in pipelines} == {'git','bash','micromamba','ffmpeg'}
+    assert {p['id'] for p in pipelines} == {'git','bash','micromamba'}
     assert all(p['visibility'] == 'internal' for p in pipelines)
     assert app.client.get('/api/v1/pipelines', headers=app.key(path)).json()['pipelines'] == []
-    job = run(app, path, 'bash', {'comando': 'echo test123'})
+    job = run(app, path, 'bash', {'command': 'echo test123'})
     assert job['steps']['main']['stdout'].strip() == 'test123'
     assert run(app, path, 'git')['status'] == 'succeeded'
     assert app.client.delete(path+'/pipelines/git', headers=ADMIN).is_success
@@ -68,10 +68,10 @@ def test_mamba_argv(app, monkeypatch):
     app.start(path)
     job = run(app, path, 'micromamba')
     assert job['status'] == 'succeeded', job
-    assert 'create -y -n video -c conda-forge ffmpeg' in job['steps']['main']['stdout']
-    (app.base/'envs/video/conda-meta').mkdir(parents=True)
+    assert 'create -y -n demo -c conda-forge python=3.12' in job['steps']['main']['stdout']
+    (app.base/'envs/demo/conda-meta').mkdir(parents=True)
     job = run(app, path, 'micromamba', {'packages':'python=3.12 numpy'})
-    assert 'install -y -n video -c conda-forge python=3.12 numpy' in job['steps']['main']['stdout']
+    assert 'install -y -n demo -c conda-forge python=3.12 numpy' in job['steps']['main']['stdout']
     for value in ('-f', 'foo && id', 'foo;id', '$(id)'):
         assert run(app, path, 'micromamba', {'packages':value})['status'] == 'failed'
 

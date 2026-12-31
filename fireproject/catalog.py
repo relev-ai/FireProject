@@ -4,9 +4,9 @@ from .errors import InvalidOperation
 
 CATALOG = {
     'bash': ('Bash', 'Runs a command in the project folder.',
-             {'comando':'pwd && ls -la'}, {'run':'bash','args':['-c','${{ inputs.comando }}']}),
+             {'command':'pwd && ls -la'}, {'run':'bash','args':['-c','${{ inputs.command }}']}),
     'micromamba': ('Micromamba', 'Creates an environment or adds conda-forge packages.',
-                   {'env':'video','packages':'ffmpeg'},
+                   {'env':'demo','packages':'python=3.12'},
                    {'env':{'NAME':'${{ inputs.env }}','PACKAGES':'${{ inputs.packages }}'},
                     'script':'''set -euo pipefail
 [[ "$NAME" =~ ^[a-zA-Z][a-zA-Z0-9_-]*$ && "$NAME" != base ]] || exit 2
@@ -22,16 +22,11 @@ micromamba list -n "$NAME"'''}),
     'git': ('Git', 'Initializes a repository if missing and shows changes.',
             {}, {'script':'''set -eu
 if [ ! -e .git ]; then git init -b main; fi
-git status --short --branch'''}),
-    'ffmpeg': ('FFmpeg', 'Installs FFmpeg with APT for the whole project.',
-               {}, {'script':'''set -eu
-sudo apt-get update
-sudo env DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends ffmpeg
-ffmpeg -version'''})
+git status --short --branch'''})
 }
 
 def catalogue():
-    return [{'id':key,'name':v[0],'description':v[1],'online':key in ('ffmpeg','micromamba')} for key,v in CATALOG.items()]
+    return [{'id':key,'name':v[0],'description':v[1],'online':key == 'micromamba'} for key,v in CATALOG.items()]
 
 def validate_selection(names):
     if not isinstance(names,list) or any(not isinstance(n,str) or n not in CATALOG for n in names) or len(set(names))!=len(names):

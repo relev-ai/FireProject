@@ -70,10 +70,10 @@ def test_mamba_argv(app, monkeypatch):
     assert job['status'] == 'succeeded', job
     assert 'create -y -n video -c conda-forge ffmpeg' in job['steps']['main']['stdout']
     (app.base/'envs/video/conda-meta').mkdir(parents=True)
-    job = run(app, path, 'micromamba', {'paquetes':'python=3.12 numpy'})
+    job = run(app, path, 'micromamba', {'packages':'python=3.12 numpy'})
     assert 'install -y -n video -c conda-forge python=3.12 numpy' in job['steps']['main']['stdout']
     for value in ('-f', 'foo && id', 'foo;id', '$(id)'):
-        assert run(app, path, 'micromamba', {'paquetes':value})['status'] == 'failed'
+        assert run(app, path, 'micromamba', {'packages':value})['status'] == 'failed'
 
 
 @pytest.mark.parametrize('bad', [['bash','bash'], ['custom']])

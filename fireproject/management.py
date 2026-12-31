@@ -437,7 +437,7 @@ def create_management_app(registry: ProjectRegistry, admin_token: str, *, gatewa
         if mode=='internet' and not online_allowed:
             raise Forbidden('Internet disabled by server policy')
         if body.templates and gateway is None:
-            raise InvalidOperation('Las plantillas requieren una microVM')
+            raise InvalidOperation('Templates require a microVM')
         return registry.create_project(body.id,body.name,body.path,body.create_directory,body.description,
                                        templates=body.templates,network=mode)
 

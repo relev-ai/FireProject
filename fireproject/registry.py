@@ -334,7 +334,7 @@ class ProjectRegistry:
                 'upstream':upstream, 'ahead':ahead, 'behind':behind,
                 'working_tree_dirty': bool(modified) if modified is not None else None,
                 'sync_status':sync, 'remote_checked':False,
-                'note':'Comparación con la referencia remota local; ejecutar git fetch para comprobar el remoto real.'}
+                'note':'Comparison against the local remote reference; run git fetch to check the actual remote.'}
 
     def refresh_git_remote(self, project_id: str):
         """Explicit admin-only remote check: fetch origin's tracking refs, no checkout.

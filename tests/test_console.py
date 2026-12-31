@@ -44,7 +44,7 @@ def test_console_end_to_end(tmp_path):
 
         schema = client.get('/openapi.json').json()
         assert schema['paths']['/admin/api/v1/projects/{project_id}/pipelines']['put']['security'] == [{'AdminBearer': []}]
-        assert 'Ejecuciones' in client.get('/admin').text and 'pipeline-modal' in client.get('/admin').text
+        assert 'Runs' in client.get('/admin').text and 'pipeline-modal' in client.get('/admin').text
         script = client.get('/admin/app.js').text
         assert 'loadJobs' in script and 'loadPipelines' in script
 
@@ -103,4 +103,15 @@ def test_terminal_frontend_streams_keystrokes_and_supports_clipboard_shortcuts()
     assert "terminalSend('\\x03')" in studio
     assert 'terminalCopySelection()' in studio
     assert "document.execCommand('copy')" in studio
-    assert 'aria-label="Salida de la terminal.' in html
+    assert 'aria-label="Terminal output.' in html
+
+
+def test_ui_strings_are_english():
+    import pathlib, re
+    root = pathlib.Path(__file__).resolve().parents[1] / "fireproject" / "static"
+    es = re.compile(r"[áéíóúüñ¿¡]")
+    html = (root / "admin.html").read_text(encoding="utf-8")
+    assert '<html lang="en">' in html
+    for name in ("admin.html", "admin.js", "studio.js", "workspace.js"):
+        assert not es.search((root / name).read_text(encoding="utf-8")), name
+

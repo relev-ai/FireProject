@@ -435,7 +435,7 @@ def create_management_app(registry: ProjectRegistry, admin_token: str, *, gatewa
     def create_project(body: ProjectCreate):
         mode=body.network or ('internet' if online_allowed else 'offline')
         if mode=='internet' and not online_allowed:
-            raise Forbidden('Internet desactivado por la política del servidor')
+            raise Forbidden('Internet disabled by server policy')
         if body.templates and gateway is None:
             raise InvalidOperation('Las plantillas requieren una microVM')
         return registry.create_project(body.id,body.name,body.path,body.create_directory,body.description,
@@ -450,12 +450,12 @@ def create_management_app(registry: ProjectRegistry, admin_token: str, *, gatewa
                description='Change a project name or enabled state. Disabling a project blocks all associated API keys immediately. Directory changes are intentionally unsupported to prevent corrupting versioned histories.')
     def update_project(project_id: str, body: ProjectUpdate):
         if body.network=='internet' and not online_allowed:
-            raise Forbidden('Internet desactivado por la política del servidor')
+            raise Forbidden('Internet disabled by server policy')
         if gateway is not None:
             with gateway._lock(project_id):
                 if body.network and body.network!=registry.get_project(project_id)['network']:
                     if gateway.status(project_id)['state'] not in ('new','stopped','error'):
-                        raise Conflict('Detén la máquina antes de cambiar su red.')
+                        raise Conflict('Stop the machine before changing its network.')
                 return registry.update_project(project_id,**body.model_dump(exclude_none=True))
         return registry.update_project(project_id, name=body.name, enabled=body.enabled, description=body.description)
 

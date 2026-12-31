@@ -15,7 +15,7 @@ function dependsOn(start, target, seen=new Set()){
  return (find(start)?.depends_on||[]).some(dep=>dependsOn(dep,target,seen));
 }
 function connect(source,target){
- if(source===target||dependsOn(source,target)){message('No se permite conectar: la relación crearía un ciclo.');return false;}
+ if(source===target||dependsOn(source,target)){message('Cannot connect: this relation would create a cycle.');return false;}
  const node=find(target);if(!node)return false;
  node.depends_on=[...new Set([...(node.depends_on||[]),source])];
  message('✓ Conectados: '+source+' → '+target);return true;
@@ -35,16 +35,16 @@ function edges(){const svg=$('graph-edges');svg.replaceChildren();for(const s of
 function stepLabel(s){return s.script!==undefined?'⌘ Script Bash · '+s.script.split('\n')[0]:s.pipeline!==undefined?'◇ Pipeline · '+(s.pipeline||'Selecciona un pipeline…'):s.commandDraft||[s.run,...(s.args||[])].filter(x=>x!=null).join(' ');}
 function nodeStatus(id){if(!state.job)return '';if(state.job.steps?.[id])return state.job.steps[id].returncode===0?'success':'failed';if(state.job.status==='running'){return (state.job.current_step===id||String(state.job.current_step||'').startsWith(id+'.'))?'running':'';}if(state.job.status==='failed'&&state.job.current_step===id)return 'failed';return '';}
 function render(){const host=$('graph-nodes');host.replaceChildren();state.steps.forEach((s,i)=>{const p=pos(s,i);const n=el('div','graph-node'+(state.selected===s.id?' active':'')+' '+nodeStatus(s.id));n.style.left=p.x+'px';n.style.top=p.y+'px';n.append(el('b','',s.name||s.id),el('small','',stepLabel(s)));if(state.job?.steps?.[s.id])n.append(el('div','node-status','✔ Finalizado · '+state.job.steps[s.id].returncode));else if(nodeStatus(s.id)==='running')n.append(el('div','node-status','◉ Ejecutando…'));const input=el('span','graph-port in');input.title='Entrada de dependencia';
-const output=el('span','graph-port out');output.title='Arrastrar una conexión desde aquí';
+const output=el('span','graph-port out');output.title='Drag a connection from here';
 output.onpointerdown=e=>{if(state.viewOnly)return;e.preventDefault();e.stopPropagation();
  state.connecting={source:s.id,pointerId:e.pointerId};output.setPointerCapture(e.pointerId);previewConnection(s.id,e);
- message('Arrastra la conexión a la entrada de otro nodo y suelta.');};
+ message('Drag the connection to another node's input and drop it.');};
 output.onpointermove=e=>{if(state.connecting?.pointerId!==e.pointerId)return;previewConnection(s.id,e);};
 output.onpointerup=e=>{if(state.connecting?.pointerId!==e.pointerId)return;
  const target=document.elementFromPoint(e.clientX,e.clientY)?.closest('.graph-node');
  const port=document.elementFromPoint(e.clientX,e.clientY)?.closest('.graph-port.in');
  const to=target?.dataset.stepId;state.connecting=null;clearPreview();
- if(port&&to&&connect(s.id,to)){render();}else if(!port){message('Conexión cancelada. Suelta sobre el puerto izquierdo de otro nodo.');}
+ if(port&&to&&connect(s.id,to)){render();}else if(!port){message('Connection cancelled. Drop it on another node's left port.');}
 };
 output.onpointercancel=()=>{state.connecting=null;clearPreview();};
 n.dataset.stepId=s.id;n.append(input,output);
@@ -54,16 +54,16 @@ function inspectorDeps(parent,s){const deps=el('div');deps.append(el('strong',''
 function renderInspector(){
  const host=$('graph-inspector');host.replaceChildren();const s=find(state.selected);
  if(!s){
-  host.append(el('h3','','Contratos y paralelismo'),el('p','','Define entradas, salidas y cuántas ramas independientes pueden ejecutarse a la vez.'));
+  host.append(el('h3','','Contratos y paralelismo'),el('p','','Define inputs, outputs and how many independent branches can run at once.'));
   if(!state.ctx||state.viewOnly)return;
-  const spec=state.ctx.getSchema(), max=field(host,'Máximo de pasos paralelos (1–32)',String(spec.max_parallel_steps||1),v=>{if(/^\d+$/.test(v)&&+v>=1&&+v<=32)spec.max_parallel_steps=+v;});max.type='number';max.min=1;max.max=32;
+  const spec=state.ctx.getSchema(), max=field(host,'Maximum parallel steps (1–32)',String(spec.max_parallel_steps||1),v=>{if(/^\d+$/.test(v)&&+v>=1&&+v<=32)spec.max_parallel_steps=+v;});max.type='number';max.min=1;max.max=32;
   function jsonMapping(label,key){const ed=field(host,label,JSON.stringify(spec[key]||{},null,2),v=>{try{const o=JSON.parse(v);if(!o||Array.isArray(o)||typeof o!=='object')throw Error();spec[key]=o;ed.style.borderColor='';}catch{ed.style.borderColor='#d8565f';}},true);ed.rows=8;ed.spellcheck=false;}
   jsonMapping('Inputs · JSON Schema simplificado','inputs');jsonMapping('Outputs · nombre, tipo y referencia from','outputs');
   host.append(el('p','','Ejemplo de input: {"year":{"type":"integer","required":true}}'));
   host.append(el('p','','Ejemplo de output: {"total":{"type":"number","from":"${{ steps.calc.outputs.total }}"}}'));
   return;
  }
- host.append(el('h3','',s.name||s.id),el('p','','Configura este paso sin salir del grafo.')); 
+ host.append(el('h3','',s.name||s.id),el('p','','Configure this step without leaving the graph.')); 
  field(host,'Nombre visible',s.name||s.id,v=>{s.name=v;renderNodesOnly();});
  field(host,'ID del paso',s.id,v=>{if(!/^[A-Za-z][A-Za-z0-9_-]*$/.test(v)||state.steps.some(x=>x!==s&&x.id===v))return;const old=s.id;s.id=v;state.selected=v;for(const item of state.steps)item.depends_on=(item.depends_on||[]).map(d=>d===old?v:d);state.locations.set(v,state.locations.get(old));state.locations.delete(old);renderNodesOnly();});
  const kind=el('label','step-kind','Tipo de paso'),sel=document.createElement('select');
@@ -77,7 +77,7 @@ function renderInspector(){
  if(sel.value==='script'){
    const editor=field(host,'Script Bash · admite variables, funciones, pipes, condiciones y bucles',s.script||'',v=>{s.script=v;renderNodesOnly();},true);
    editor.rows=12;editor.spellcheck=false;editor.style.minHeight='230px';
-   host.append(el('p','','Se ejecuta con bash --noprofile --norc -c y dentro del proyecto.'));
+   host.append(el('p','','Runs with bash --noprofile --norc -c inside the project.'));
  }else if(sel.value==='pipeline'){
    const l=el('label','','Pipeline existente'),picker=document.createElement('select');picker.disabled=state.viewOnly;
    picker.add(new Option('Selecciona un pipeline…',''));
@@ -95,7 +95,7 @@ function renderInspector(){
    field(host,'Ejecutable y argumentos',stepLabel(s),v=>{s.commandDraft=v;renderNodesOnly();});
    host.append(el('p','','Este modo no interpreta Bash. Para scripts multilinea, selecciona Script Bash.'));
  }
- const adv=document.createElement('details'),summary=el('summary','','Configuración avanzada');adv.append(summary);
+ const adv=document.createElement('details'),summary=el('summary','','Advanced settings');adv.append(summary);
  field(adv,'Directorio de trabajo',s.cwd||'.',v=>s.cwd=v);
  field(adv,'Timeout (segundos)',String(s.timeout_seconds||60),v=>s.timeout_seconds=Number(v));
  field(adv,'Variables (NOMBRE=valor)',s.envDraft||Object.entries(s.env||{}).map(([k,v])=>k+'='+v).join('\n'),v=>s.envDraft=v,true);
@@ -104,7 +104,7 @@ function renderInspector(){
  const outputSchema=field(host,'Outputs declarados del paso · JSON',JSON.stringify(s.outputs||{},null,2),v=>{try{const obj=JSON.parse(v||'{}');if(!obj||Array.isArray(obj)||typeof obj!=='object')throw Error();s.outputs=obj;outputSchema.style.borderColor='';}catch{outputSchema.style.borderColor='#d8565f';}},true);
  outputSchema.rows=5;host.append(el('p','','Escribe un JSON en $FIREPROJECT_OUTPUT_FILE desde Bash o Python. Ejemplo: {"result":{"type":"integer"}}.'));
  inspectorDeps(host,s);
- if(!state.viewOnly){const actions=el('div','graph-actions'),del=el('button','danger-ghost','Eliminar paso');
+ if(!state.viewOnly){const actions=el('div','graph-actions'),del=el('button','danger-ghost','Delete step');
    del.onclick=()=>{state.steps=state.steps.filter(x=>x!==s);state.steps.forEach(x=>x.depends_on=(x.depends_on||[]).filter(y=>y!==s.id));state.selected=null;render();};actions.append(del);host.append(actions);}
  if(state.job?.steps?.[s.id]){const r=state.job.steps[s.id];host.append(el('h3','','Resultado'),el('pre','',r.stdout||'(sin salida)'));
   if(r.stderr)host.append(el('pre','',r.stderr));
@@ -151,17 +151,17 @@ $('studio-yaml-editor').addEventListener('keydown',e=>{if(e.key==='Tab'){e.preve
 
 async function busy(id,fn){const btn=$(id);btn.classList.add('busy');btn.disabled=true;try{return await fn();}finally{btn.classList.remove('busy');const active=!!state.jobId&&!!state.job&&!['succeeded','failed','cancelled','interrupted'].includes(state.job.status);btn.disabled=(id==='graph-run'||id==='graph-run-step')&&active;}}
 async function validate(){if(state.viewOnly)return;const y=yamlActive?$('studio-yaml-editor').value:getYaml();
- const response=await state.ctx.validate(y);message('✓ Pipeline válido · '+response.definition.steps.length+' pasos · sin ciclos');return y;}
+ const response=await state.ctx.validate(y);message('✓ Valid pipeline · '+response.definition.steps.length+' steps · no cycles');return y;}
 async function save(){if(state.viewOnly)return;const y=await validate();if(yamlActive)await applyYaml();await state.ctx.save(y);state.ctx.savedId=state.ctx.pipelineId;message('✓ Pipeline guardado');}
-function getInputs(){let obj;try{obj=JSON.parse($('graph-inputs').value.trim()||'{}');}catch{throw new Error('Los parámetros no son JSON válido.');}
- if(!obj||typeof obj!=='object'||Array.isArray(obj))throw new Error('Los parámetros deben ser un objeto JSON.');return obj;}
+function getInputs(){let obj;try{obj=JSON.parse($('graph-inputs').value.trim()||'{}');}catch{throw new Error('Parameters are not valid JSON.');}
+ if(!obj||typeof obj!=='object'||Array.isArray(obj))throw new Error('Parameters must be a JSON object.');return obj;}
 async function run(target=null){if(state.viewOnly)return;const inputs=getInputs();await save();
  const job=await state.ctx.run(state.ctx.pipelineId,target,inputs);state.jobId=job.id;state.job=job;
  $('graph-run').disabled=true;$('graph-run-step').disabled=true;$('graph-stop').disabled=false;
  message('◉ Job '+job.id.slice(0,8)+' iniciado'+(target?' · objetivo: '+target:'')+' · Consultando progreso…');render();monitor();}
-function monitor(){if(currentJobPoll)clearInterval(currentJobPoll);if(!state.jobId)return;const refresh=async()=>{const bridge=window.FIREPROJECTStudioConnect;if(!bridge?.getProject())return;try{const r=await bridge.api(bridge.base()+'/jobs/'+encodeURIComponent(state.jobId));state.job=r;$('graph-stop').disabled=['succeeded','failed','cancelled','interrupted'].includes(r.status);render();if(['succeeded','failed','cancelled','interrupted'].includes(r.status)){clearInterval(currentJobPoll);currentJobPoll=null;$('graph-run').disabled=false;$('graph-run-step').disabled=false;message((r.status==='succeeded'?'✓ ':r.status==='failed'?'✕ ':'◌ ')+'Ejecución '+r.status+' · '+(r.error||r.id));}}catch(e){message(e.message);}};refresh();currentJobPoll=setInterval(refresh,1700);}
-async function viewJob(id){const b=window.FIREPROJECTStudioConnect;const job=await b.api(b.base()+'/jobs/'+encodeURIComponent(id));const info=job.definition?{definition:job.definition}:await b.getPipeline(job.pipeline_id);state.ctx=null;state.viewOnly=true;state.job=job;state.jobId=id;state.steps=info.definition.steps.map(s=>({...s,name:s.id,depends_on:[...(s.depends_on||[])]}));state.locations.clear();state.selected=null;state.connecting=null;$('graph-title').textContent='Ejecución · '+job.pipeline_id;$('graph-pipeline-id').value=job.pipeline_id;$('graph-pipeline-id').disabled=true;for(const x of ['graph-add','graph-duplicate','graph-auto-layout','graph-check','graph-run-step','graph-run','graph-save'])$(x).hidden=true;$('graph-stop').disabled=['succeeded','failed','cancelled','interrupted'].includes(job.status);$('graph-modal').showModal();mountTerminal();setEditorTab(false);render();monitor();}
-function open(ctx){state.ctx=ctx;state.steps=ctx.steps;state.viewOnly=false;state.job=null;state.jobId=null;state.connecting=null;state.selected=state.steps[0]?.id||null;state.locations.clear();for(const x of ['graph-add','graph-duplicate','graph-auto-layout','graph-check','graph-run-step','graph-run','graph-save'])$(x).hidden=false;$('graph-title').textContent='Diseñar pipeline';$('graph-pipeline-id').value=ctx.pipelineId||'';$('graph-pipeline-id').disabled=false;$('graph-pipeline-id').oninput=e=>{ctx.pipelineId=e.target.value.trim();document.getElementById('pipe-id').value=ctx.pipelineId;};$('graph-stop').disabled=true;$('graph-run').disabled=false;$('graph-run-step').disabled=false;$('graph-modal').showModal();mountTerminal();$('graph-visibility').value=document.getElementById('pipe-visibility').value||'public';setEditorTab(false);$('graph-inputs').value='{}';$('graph-params').hidden=true;render();message('Editor preparado. Usa el botón + Paso para crear nodos.');}
+function monitor(){if(currentJobPoll)clearInterval(currentJobPoll);if(!state.jobId)return;const refresh=async()=>{const bridge=window.FIREPROJECTStudioConnect;if(!bridge?.getProject())return;try{const r=await bridge.api(bridge.base()+'/jobs/'+encodeURIComponent(state.jobId));state.job=r;$('graph-stop').disabled=['succeeded','failed','cancelled','interrupted'].includes(r.status);render();if(['succeeded','failed','cancelled','interrupted'].includes(r.status)){clearInterval(currentJobPoll);currentJobPoll=null;$('graph-run').disabled=false;$('graph-run-step').disabled=false;message((r.status==='succeeded'?'✓ ':r.status==='failed'?'✕ ':'◌ ')+'Run '+r.status+' · '+(r.error||r.id));}}catch(e){message(e.message);}};refresh();currentJobPoll=setInterval(refresh,1700);}
+async function viewJob(id){const b=window.FIREPROJECTStudioConnect;const job=await b.api(b.base()+'/jobs/'+encodeURIComponent(id));const info=job.definition?{definition:job.definition}:await b.getPipeline(job.pipeline_id);state.ctx=null;state.viewOnly=true;state.job=job;state.jobId=id;state.steps=info.definition.steps.map(s=>({...s,name:s.id,depends_on:[...(s.depends_on||[])]}));state.locations.clear();state.selected=null;state.connecting=null;$('graph-title').textContent='Run · '+job.pipeline_id;$('graph-pipeline-id').value=job.pipeline_id;$('graph-pipeline-id').disabled=true;for(const x of ['graph-add','graph-duplicate','graph-auto-layout','graph-check','graph-run-step','graph-run','graph-save'])$(x).hidden=true;$('graph-stop').disabled=['succeeded','failed','cancelled','interrupted'].includes(job.status);$('graph-modal').showModal();mountTerminal();setEditorTab(false);render();monitor();}
+function open(ctx){state.ctx=ctx;state.steps=ctx.steps;state.viewOnly=false;state.job=null;state.jobId=null;state.connecting=null;state.selected=state.steps[0]?.id||null;state.locations.clear();for(const x of ['graph-add','graph-duplicate','graph-auto-layout','graph-check','graph-run-step','graph-run','graph-save'])$(x).hidden=false;$('graph-title').textContent='Design pipeline';$('graph-pipeline-id').value=ctx.pipelineId||'';$('graph-pipeline-id').disabled=false;$('graph-pipeline-id').oninput=e=>{ctx.pipelineId=e.target.value.trim();document.getElementById('pipe-id').value=ctx.pipelineId;};$('graph-stop').disabled=true;$('graph-run').disabled=false;$('graph-run-step').disabled=false;$('graph-modal').showModal();mountTerminal();$('graph-visibility').value=document.getElementById('pipe-visibility').value||'public';setEditorTab(false);$('graph-inputs').value='{}';$('graph-params').hidden=true;render();message('Editor ready. Use the + Step button to create nodes.');}
 function centerGraph(){const board=$('graph-board');if(!state.steps.length){board.scrollTo({left:0,top:0,behavior:'smooth'});return;}const points=state.steps.map((s,i)=>pos(s,i));const minX=Math.min(...points.map(p=>p.x)),maxX=Math.max(...points.map(p=>p.x+215));const minY=Math.min(...points.map(p=>p.y)),maxY=Math.max(...points.map(p=>p.y+100));board.scrollTo({left:Math.max(0,(minX+maxX-board.clientWidth)/2),top:Math.max(0,(minY+maxY-board.clientHeight)/2),behavior:'smooth'});}
 function autoLayout(){
  const level=new Map(),stack=new Set();
@@ -180,19 +180,19 @@ $('graph-duplicate').onclick=duplicateStep;
 document.addEventListener('keydown',async e=>{if(!$('graph-modal').open||state.viewOnly)return;
  const editing=e.target?.closest?.('input,textarea,select,[contenteditable]');if(editing)return;
  if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='s'){e.preventDefault();save().catch(err=>message(err.message));}
- if(e.key==='Delete'&&state.selected){e.preventDefault();const id=state.selected;if(!await (window.FIREPROJECTStudioConnect?.confirm?.('Eliminar paso '+id+'?','Eliminar paso')??Promise.resolve(false)))return;state.steps=state.steps.filter(x=>x.id!==id);state.steps.forEach(x=>x.depends_on=(x.depends_on||[]).filter(y=>y!==id));state.selected=null;render();}
+ if(e.key==='Delete'&&state.selected){e.preventDefault();const id=state.selected;if(!await (window.FIREPROJECTStudioConnect?.confirm?.('Delete step '+id+'?','Delete step')??Promise.resolve(false)))return;state.steps=state.steps.filter(x=>x.id!==id);state.steps.forEach(x=>x.depends_on=(x.depends_on||[]).filter(y=>y!==id));state.selected=null;render();}
 });
 $('graph-fit').onclick=centerGraph;
 $('graph-settings').onclick=()=>{state.selected=null;render();};
 $('graph-visibility').onchange=e=>{document.getElementById('pipe-visibility').value=e.target.value;};
-$('graph-add').onclick=()=>{if(state.viewOnly)return;let n=state.steps.length+1,id='step_'+n;while(find(id)){n++;id='step_'+n;}state.steps.push({id,name:'Nuevo script Bash',script:'set -euo pipefail\n\necho "Hola desde Bash"',env:{},cwd:'.',timeout_seconds:60,depends_on:[]});state.selected=id;render();};
+$('graph-add').onclick=()=>{if(state.viewOnly)return;let n=state.steps.length+1,id='step_'+n;while(find(id)){n++;id='step_'+n;}state.steps.push({id,name:'New Bash script',script:'set -euo pipefail\n\necho "Hola desde Bash"',env:{},cwd:'.',timeout_seconds:60,depends_on:[]});state.selected=id;render();};
 $('graph-check').onclick=()=>busy('graph-check',validate).catch(e=>message('Error: '+e.message));
 $('graph-save').onclick=()=>busy('graph-save',save).catch(e=>message('Error: '+e.message));
 $('graph-run').onclick=()=>busy('graph-run',()=>run()).catch(e=>message('Error: '+e.message));
 $('graph-run-step').onclick=()=>{if(!state.selected)return message('Selecciona primero un nodo.');busy('graph-run-step',()=>run(state.selected)).catch(e=>message('Error: '+e.message));};
 $('graph-inputs-button').onclick=()=>{$('graph-params').hidden=!$('graph-params').hidden;};
 $('graph-params-close').onclick=()=>{$('graph-params').hidden=true;};
-$('graph-stop').onclick=async()=>{if(!state.jobId)return message('No hay ejecución activa.');try{const b=window.FIREPROJECTStudioConnect;await b.api(b.base()+'/jobs/'+encodeURIComponent(state.jobId)+'/cancel',{method:'POST'});message('◌ Cancelación solicitada. Esperando confirmación…');}catch(e){message(e.message);}};
+$('graph-stop').onclick=async()=>{if(!state.jobId)return message('No active run.');try{const b=window.FIREPROJECTStudioConnect;await b.api(b.base()+'/jobs/'+encodeURIComponent(state.jobId)+'/cancel',{method:'POST'});message('◌ Cancellation requested. Waiting for confirmation…');}catch(e){message(e.message);}};
 $('graph-terminal-open').onclick=()=>{if(!terminalAllowed){message('Terminal deshabilitada: configura FIREPROJECT_ENABLE_TERMINAL=1 y reinicia el servicio.');return;}
  $('terminal-dock').hidden=false;$('terminal-toggle').hidden=true;if(!sessions.size)openTerminal();};
 function mountTerminal(){const slot=$('graph-terminal-slot');slot.append($('terminal-dock'),$('terminal-toggle'));}
@@ -201,7 +201,7 @@ $('graph-close').onclick=()=>{$('graph-modal').close();unmountTerminal();if(curr
 $('graph-modal').addEventListener('close',()=>{unmountTerminal();if(currentJobPoll)clearInterval(currentJobPoll);currentJobPoll=null;});
 // Admin-only, token-first WebSocket shell. Each tab owns its own process/session.
 const sessions=new Map();let current=null,seq=0;
-function tabRender(){const h=$('terminal-tabs');h.replaceChildren();for(const [id,s] of sessions){const b=el('button','terminal-tab'+(id===current?' active':''),s.name+' '+(s.alive?'●':'○'));b.onclick=()=>{current=id;tabRender();display();s.term?.focus();};const x=el('button','terminal-tab','×');x.title='Cerrar consola';x.setAttribute('aria-label','Cerrar '+s.name);x.onclick=()=>{s.ws.close();s.term?.dispose();s.pane?.remove();sessions.delete(id);if(current===id)current=sessions.keys().next().value||null;tabRender();display();};h.append(b,x);}}
+function tabRender(){const h=$('terminal-tabs');h.replaceChildren();for(const [id,s] of sessions){const b=el('button','terminal-tab'+(id===current?' active':''),s.name+' '+(s.alive?'●':'○'));b.onclick=()=>{current=id;tabRender();display();s.term?.focus();};const x=el('button','terminal-tab','×');x.title='Close consola';x.setAttribute('aria-label','Close '+s.name);x.onclick=()=>{s.ws.close();s.term?.dispose();s.pane?.remove();sessions.delete(id);if(current===id)current=sessions.keys().next().value||null;tabRender();display();};h.append(b,x);}}
 const hasXterm=!!window.Terminal&&!!window.FitAddon?.FitAddon;
 if(hasXterm){$('terminal-emulator').hidden=false;$('terminal-output').hidden=true;$('terminal-form').hidden=true;}
 function resizeTerminal(){
@@ -211,7 +211,7 @@ function resizeTerminal(){
 }
 function display(){
  if(hasXterm){for(const [id,s] of sessions)if(s.pane)s.pane.hidden=id!==current;requestAnimationFrame(resizeTerminal);return;}
- const out=$('terminal-output');out.textContent=sessions.get(current)?.buffer||'Pulsa + Bash para iniciar una sesión.';out.scrollTop=out.scrollHeight;
+ const out=$('terminal-output');out.textContent=sessions.get(current)?.buffer||'Press + Bash to start a session.';out.scrollTop=out.scrollHeight;
 }
 function createXterm(item){
  const pane=el('div','terminal-pane');$('terminal-emulator').append(pane);item.pane=pane;
@@ -232,16 +232,16 @@ function openTerminal(){
  if(hasXterm)createXterm(item);
  ws.onopen=()=>{if(sessions.has(id)&&bridge.getProject()===pid)ws.send(JSON.stringify({token:bridge.getToken()}));else ws.close();};
  ws.onmessage=e=>{if(!sessions.has(id))return;let data;try{data=JSON.parse(e.data);}catch{return;}
-  if(data.type==='ready'){item.alive=true;if(item.term){item.term.clear();item.term.focus();}else{$('terminal-input').focus();item.buffer+='\n[Sesión Bash activa en el proyecto]\n';}resizeTerminal();tabRender();}
+  if(data.type==='ready'){item.alive=true;if(item.term){item.term.clear();item.term.focus();}else{$('terminal-input').focus();item.buffer+='\n[Active Bash session in the project]\n';}resizeTerminal();tabRender();}
   if(data.type==='output'){if(item.term)item.term.write(data.data||'');else{item.buffer+=(data.data||'').replace(/\x1b\[[0-9;?]*[ -/]*[@-~]/g,'').replace(/\x07/g,'');if(item.buffer.length>300000)item.buffer=item.buffer.slice(-250000);}}
   if(data.type==='error'){if(item.term)item.term.writeln('\r\n[ERROR] '+data.message);else item.buffer+='\n[ERROR] '+data.message+'\n';}
   if(data.type==='closed'){item.alive=false;tabRender();}
   if(current===id&&!item.term)display();
  };
- ws.onclose=()=>{if(!sessions.has(id))return;item.alive=false;if(item.term)item.term.writeln('\r\n[Sesión cerrada]');else item.buffer+='\n[Sesión cerrada]\n';if(current===id)display();tabRender();};
+ ws.onclose=()=>{if(!sessions.has(id))return;item.alive=false;if(item.term)item.term.writeln('\r\n[Session closed]');else item.buffer+='\n[Session closed]\n';if(current===id)display();tabRender();};
  tabRender();display();item.term?.focus();
 }
-$('terminal-new').onclick=()=>{if(sessions.size>=4){message('Máximo 4 consolas simultáneas.');return;}openTerminal();};
+$('terminal-new').onclick=()=>{if(sessions.size>=4){message('Maximum 4 concurrent consoles.');return;}openTerminal();};
 $('terminal-hide').onclick=()=>{$('terminal-dock').hidden=true;$('terminal-toggle').hidden=false;};
 $('terminal-toggle').onclick=()=>{if(!terminalAllowed)return;$('terminal-dock').hidden=false;$('terminal-toggle').hidden=true;if(!sessions.size)openTerminal();else{display();sessions.get(current)?.term?.focus();if(!hasXterm)$('terminal-input').focus();}};
 // Feed keystrokes directly into the PTY. The previous command-line form sent
@@ -257,8 +257,8 @@ function terminalSend(data,s=sessions.get(current)){
 function terminalCopySelection(){
  const selection=sessions.get(current)?.term?.getSelection()||window.getSelection()?.toString()||'';
  if(!selection){message('Selecciona primero el texto que quieres copiar.');return;}
- const fallback=()=>{const t=document.createElement('textarea');t.value=selection;t.setAttribute('readonly','');t.style.cssText='position:fixed;left:-10000px;top:0;opacity:0';document.body.append(t);t.select();let ok=false;try{ok=document.execCommand('copy');}catch{}t.remove();if(!ok)message('No se pudo acceder al portapapeles. Selecciona el texto y usa el menú Copiar.');else message('Texto copiado.');};
- if(navigator.clipboard?.writeText&&window.isSecureContext){navigator.clipboard.writeText(selection).then(()=>message('Texto copiado.'),fallback);}else fallback();
+ const fallback=()=>{const t=document.createElement('textarea');t.value=selection;t.setAttribute('readonly','');t.style.cssText='position:fixed;left:-10000px;top:0;opacity:0';document.body.append(t);t.select();let ok=false;try{ok=document.execCommand('copy');}catch{}t.remove();if(!ok)message('Could not access the clipboard. Select the text and use the Copy menu.');else message('Text copied.');};
+ if(navigator.clipboard?.writeText&&window.isSecureContext){navigator.clipboard.writeText(selection).then(()=>message('Text copied.'),fallback);}else fallback();
 }
 $('terminal-form').onsubmit=e=>{e.preventDefault();terminalSend('\r');$('terminal-input').focus();};
 $('terminal-input').addEventListener('input',e=>{const value=e.target.value;if(value){terminalSend(value);e.target.value='';}});

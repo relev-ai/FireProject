@@ -23,7 +23,7 @@ steps:
     script: |
       date +%s%N
       sleep 0.5
-      echo '{"amount": 8}' > "$FIREPROJECT_OUTPUT_FILE"
+      echo '{"amount": 8}' > "$FP_OUTPUT_FILE"
     outputs:
       amount: {type: integer}
     depends_on: []
@@ -31,7 +31,7 @@ steps:
     script: |
       date +%s%N
       sleep 0.5
-      echo '{"amount": 5}' > "$FIREPROJECT_OUTPUT_FILE"
+      echo '{"amount": 5}' > "$FP_OUTPUT_FILE"
     outputs:
       amount: {type: integer}
     depends_on: []
@@ -39,7 +39,7 @@ steps:
     run: python
     args:
       - -c
-      - "import sys,json,os;open(os.environ['FIREPROJECT_OUTPUT_FILE'],'w').write(json.dumps({'total':int(sys.argv[1])+int(sys.argv[2])}))"
+      - "import sys,json,os;open(os.environ['FP_OUTPUT_FILE'],'w').write(json.dumps({'total':int(sys.argv[1])+int(sys.argv[2])}))"
       - "${{ steps.a.outputs.amount }}"
       - "${{ steps.b.outputs.amount }}"
     depends_on: [a,b]
@@ -82,7 +82,7 @@ outputs:
   value: {type: string, from: "${{ steps.echo.outputs.value }}"}
 steps:
   - id: echo
-    script: 'printf "{\\"value\\": \\"%s\\"}" "$WHO" > "$FIREPROJECT_OUTPUT_FILE"'
+    script: 'printf "{\\"value\\": \\"%s\\"}" "$WHO" > "$FP_OUTPUT_FILE"'
     env:
       WHO: "${{ inputs.who }}"
     outputs:
@@ -109,7 +109,7 @@ async def test_output_type_failure(svc):
     svc.create_pipeline('''id: wrong
 steps:
   - id: x
-    script: echo '{"answer":"bad"}' > "$FIREPROJECT_OUTPUT_FILE"
+    script: echo '{"answer":"bad"}' > "$FP_OUTPUT_FILE"
     outputs:
       answer: {type: integer}
 ''')
@@ -160,7 +160,7 @@ outputs:
   total: {type: integer, from: "${{ steps.emit.outputs.total }}"}
 steps:
   - id: emit
-    script: echo '{"total":12}' > "$FIREPROJECT_OUTPUT_FILE"
+    script: echo '{"total":12}' > "$FP_OUTPUT_FILE"
     outputs:
       total: {type: integer}
 ''')

@@ -393,7 +393,7 @@ class PipelineEngine:
         # Output channel is a per-step temporary JSON file, independent of stdout.
         with tempfile.TemporaryDirectory(prefix='fireproject-outputs-') as scratch:
             output_path = Path(scratch)/'outputs.json'
-            env['FIREPROJECT_OUTPUT_FILE'] = env['WKFS_OUTPUT_FILE'] = str(output_path)
+            env['FP_OUTPUT_FILE'] = env['WKFS_OUTPUT_FILE'] = str(output_path)
             async with semaphore:
                 proc = await asyncio.create_subprocess_exec(run,*args,cwd=str(cwd),env=env,
                       stdout=asyncio.subprocess.PIPE,stderr=asyncio.subprocess.PIPE,

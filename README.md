@@ -86,47 +86,46 @@ private and metadata ranges blocked) when the project enables internet access.
 
 ## Quick start
 
-You need an x86_64 Linux server with virtualization enabled, KVM and TUN/TAP
-(`ls -l /dev/kvm /dev/net/tun`), cgroups v2, nftables, Docker Engine with BuildKit
-and Compose v2. On cloud VMs the provider must expose nested virtualization.
+Requirements: Linux with KVM and Docker Compose v2.
 
 ```bash
-git clone https://github.com/relev-ai/FireProject
-cd FireProject
-docker compose up -d --build --wait
-docker compose exec api cat /app/data/state/admin.token
+docker compose pull
+FP_ADMIN_TOKEN=$(openssl rand -hex 32) docker compose up -d
 ```
 
-The first build downloads Firecracker, the jailer and the kernel and takes a few
-minutes. Open the admin panel at `http://127.0.0.1:8202/admin` with the token
-from the last command; on a remote server use `ssh -L 8202:127.0.0.1:8202 user@host`.
-The panel is only published on the loopback interface.
+The compose file runs the images CI publishes to `ghcr.io`
+(`fireproject-api` and `fireproject-runner`) — nothing is built locally. Pin the
+deployed version with `FP_VERSION` (default: the latest published tag). To try
+the CLI without a server: `pip install -e . && fireproject run task.py --mock`.
 
-Then create a project, open its terminal or run a pipeline. To manage the token
-yourself, set `FIREPROJECT_ADMIN_TOKEN` in a private `.env` before starting.
-
+macOS users: create an Ubuntu VM (`deploy/vm-bootstrap.sh`), set `remote` in
+`~/.fireproject/cli.json` to `http://<vm-ip>:8202` (LAN only; tunnel to reach
+it), and export `FP_ADMIN_TOKEN`.
 ## Configuration
 
-Copy `.env.example` to `.env` and edit. Compose reads these variables:
+Runtime settings come from environment variables (all prefixed `FP_`); compose
+reads them from `.env` (see `.env.example`).
 
-| Variable | Default | Scope |
-| --- | --- | --- |
-| `FIREPROJECT_PORT` | `8202` | Local port for the panel and API |
-| `FIREPROJECT_ADMIN_TOKEN` | generated | Admin token; generated on first boot if unset |
-| `VM_ALLOW_INTERNET` | `true` | Force all VMs offline when `false`, keeping per-project preference |
-| `VM_DNS` | `1.1.1.1` | Public IPv4 resolver for filtered egress |
-| `VM_TCP_PORTS` | `80,443` | Allowed outbound TCP ports |
-| `VM_DENY_CIDRS` | empty | Additional blocked IPv4 ranges, comma separated |
-| `VM_CPUS` / `VM_MEMORY` | `2` / `2048` | vCPU and MiB per machine |
-| `VM_DISK_GIB` | `10` | Reserved size per new disk (4 to 256 GiB) |
-| `MAX_VMS` | `4` | Concurrent VMs, subject to available memory |
+| Variable                 | Default   | Meaning                                             |
+| ------------------------ | --------- | --------------------------------------------------- |
+| `FP_VERSION`             | latest    | Tag of the `ghcr.io` images compose deploys          |
+| `FP_ADMIN_TOKEN`         | generated | Bearer token for `/admin` and the management API     |
+| `FP_PORT`                | 8202      | Host port exposing api and admin                     |
+| `FP_ENABLE_TERMINAL`     | false     | Interactive `/exec` endpoint                         |
+| `FP_RUNNER_SOCKET`       | fixed     | Path of the control socket (mounted as a volume)     |
+| `FP_VM_ALLOW_INTERNET`   | true      | Egress policy, applied when a VM is created          |
+| `FP_VM_CPUS`             | 2         | vCPUs per VM                                         |
+| `FP_VM_MEMORY`           | 2048      | VM RAM in MiB                                        |
+| `FP_VM_DISK_GIB`         | 10        | VM disk size in GiB                                  |
+| `FP_MAX_VMS`             | 4         | Concurrent VMs                                       |
+| `FP_VM_DNS`              | 1.1.1.1   | Container DNS server passed into guests              |
+| `FP_VM_TCP_PORTS`        | 80,443    | Allowed destination TCP ports                        |
+| `FP_VM_DENY_CIDRS`       | none      | Destination CIDRs always blocked (deny wins)         |
 
-Build arguments pin the sandbox assets for reproducible deployments:
-`FC_VERSION` (default `1.19.0`), `FC_SHA256`, `KERNEL_KEY` and `KERNEL_SHA256`.
-By default the Firecracker digest comes from the GitHub release and the kernel
-from the Firecracker CI bucket; inspect what was used with
-`docker compose exec runner cat /opt/fireproject-assets/manifest.json`.
-
+`FP_VM_ALLOW_INTERNET` and `FP_MAX_VMS` can be changed at runtime from the
+admin panel without rebuilding. Kernel credentials (`FC_VERSION`, `FC_SHA256`,
+`KERNEL_KEY`, `KERNEL_SHA256`) are build arguments used only when building
+images from source; released images already embed verified, pinned kernels.
 ## Using the workspace
 
 Project keys (`wkfs_` tokens) authenticate the project API with

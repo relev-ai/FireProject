@@ -11,7 +11,7 @@ def main():
     parser = argparse.ArgumentParser(description='FireProject multi-project fileserver')
     parser.add_argument('--root', required=True, help='Base directory containing managed projects')
     parser.add_argument('--state-dir', help='Persistent FIREPROJECT state directory (must be outside --root)')
-    parser.add_argument('--runner-socket', default=os.environ.get('FIREPROJECT_RUNNER_SOCKET', '/run/fireproject-runner/runner.sock'),
+    parser.add_argument('--runner-socket', default=os.environ.get('FP_RUNNER_SOCKET', '/run/fireproject-runner/runner.sock'),
                         help='Private Firecracker runner Unix socket')
     parser.add_argument('--unsafe-local', action='store_true',
                         help='Opt into legacy host execution (NOT isolated; trusted development only)')
@@ -23,7 +23,7 @@ def main():
     args = parser.parse_args()
     if args.max_job_history < 1:
         parser.error('--max-job-history must be >= 1')
-    token = os.environ.get('FIREPROJECT_ADMIN_TOKEN')
+    token = os.environ.get('FP_ADMIN_TOKEN')
     root = Path(args.root).expanduser().resolve()
     state_dir = Path(args.state_dir).expanduser().resolve() if args.state_dir else Path.home() / '.local' / 'state' / 'fireproject' / 'multiproject'
     if not token and args.generate_token:
@@ -36,7 +36,7 @@ def main():
                 stream.write(secrets.token_urlsafe(48)+'\n')
         token=secret.read_text().strip()
     if not token:
-        parser.error('Configure FIREPROJECT_ADMIN_TOKEN or --generate-token')
+        parser.error('Configure FP_ADMIN_TOKEN or --generate-token')
     registry = ProjectRegistry(root, state_dir, None, args.max_job_history)
     if args.unsafe_local:
         import sys

@@ -47,7 +47,7 @@ def main():
     with tempfile.TemporaryDirectory() as temp:
         base=Path(temp);root=base/'projects';root.mkdir()
         reg=ProjectRegistry(root,base/'state')
-        os.environ['FIREPROJECT_ENABLE_TERMINAL']='1'
+        os.environ['FP_ENABLE_TERMINAL']='1'
         runner=BrowserRunner(base/'mock-vms');gateway=VMGateway(reg,runner)
         reg.create_project('analytics','Analytics API','analytics',True,'Procesamiento de datos y servicios de análisis.',network='internet',templates=['bash','git','micromamba'])
         reg.create_project('backend','Backend principal','backend',True,'Servicios internos, validaciones y pruebas.')

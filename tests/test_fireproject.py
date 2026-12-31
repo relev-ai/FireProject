@@ -15,7 +15,7 @@ ADMIN = fixtures.ADMIN
 
 @pytest.fixture
 def app(monkeypatch):
-    monkeypatch.setenv('VM_ALLOW_INTERNET', 'true')
+    monkeypatch.setenv('FP_VM_ALLOW_INTERNET', 'true')
     fixture = fixtures.VMGatewayTests()
     fixture.setUp()
     try:
@@ -95,7 +95,7 @@ def test_policy_change(app):
 
 
 def test_server_can_deny_internet(app, monkeypatch):
-    monkeypatch.setenv('VM_ALLOW_INTERNET','false')
+    monkeypatch.setenv('FP_VM_ALLOW_INTERNET','false')
     with TestClient(create_management_app(app.registry, 'test-admin-secret', gateway=app.gateway)) as client:
         project = {'id':'aa','name':'A','path':'aa','create_directory':True}
         assert client.post(BASE,headers=ADMIN,json={**project,'network':'internet'}).status_code == 403
@@ -124,7 +124,7 @@ def test_firewall():
 
 def test_global_deny_overrides_existing_preference(app, monkeypatch):
     path = create(app, [], 'internet')
-    monkeypatch.setenv('VM_ALLOW_INTERNET','false')
+    monkeypatch.setenv('FP_VM_ALLOW_INTERNET','false')
     gateway = fixtures.VMGateway(app.registry, app.runner)
     assert gateway.status('media')['network'] == 'offline'
     assert gateway.start('media')['network'] == 'offline'

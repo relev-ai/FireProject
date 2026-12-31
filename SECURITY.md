@@ -39,5 +39,5 @@ Only the Docker Compose deployment described in the README is supported:
 
 - A user with a Bash-capable project key running commands in their own project.
 - Attacks that require the Docker host itself to be compromised.
-- Egress reachable through explicitly allowed ports when `VM_DENY_CIDRS` was not
+- Egress reachable through explicitly allowed ports when `FP_VM_DENY_CIDRS` was not
   configured, unless the default policy itself is bypassed.

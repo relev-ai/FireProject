@@ -1,31 +1,24 @@
 name: fireproject
 services:
   runner:
-    build:
-      context: .
-      target: runner
-      args:
-        FC_VERSION: ${FC_VERSION:-1.19.0}
-        FC_SHA256: ${FC_SHA256:-}
-        KERNEL_KEY: ${KERNEL_KEY:-}
-        KERNEL_SHA256: ${KERNEL_SHA256:-}
+    image: ghcr.io/relev-ai/fireproject-runner:${FP_VERSION:-0.17.0}
     platform: linux/amd64
     restart: unless-stopped
-    privileged: true
     init: true
+    privileged: true
     devices: [/dev/kvm, /dev/net/tun]
     networks: [egress]
     sysctls:
       net.ipv4.ip_forward: '1'
     environment:
-      VM_CPUS: ${VM_CPUS:-2}
-      VM_MEMORY: ${VM_MEMORY:-2048}
-      MAX_VMS: ${MAX_VMS:-4}
-      VM_DISK_GIB: ${VM_DISK_GIB:-10}
-      VM_DNS: ${VM_DNS:-1.1.1.1}
-      VM_TCP_PORTS: ${VM_TCP_PORTS:-80,443}
-      VM_DENY_CIDRS: ${VM_DENY_CIDRS:-}
-      VM_ALLOW_INTERNET: ${VM_ALLOW_INTERNET:-true}
+      FP_VM_CPUS: ${FP_VM_CPUS:-2}
+      FP_VM_MEMORY: ${FP_VM_MEMORY:-2048}
+      FP_MAX_VMS: ${FP_MAX_VMS:-4}
+      FP_VM_DISK_GIB: ${FP_VM_DISK_GIB:-10}
+      FP_VM_DNS: ${FP_VM_DNS:-1.1.1.1}
+      FP_VM_TCP_PORTS: ${FP_VM_TCP_PORTS:-80,443}
+      FP_VM_DENY_CIDRS: ${FP_VM_DENY_CIDRS:-}
+      FP_VM_ALLOW_INTERNET: ${FP_VM_ALLOW_INTERNET:-true}
     volumes:
       - disks:/data
       - control:/run/fireproject-runner
@@ -34,12 +27,11 @@ services:
       test: ["CMD", "python", "-m", "fireproject.health", "runner"]
       interval: 5s
       timeout: 4s
-      start_period: 3m
+      start_period: 1m
       retries: 5
   api:
-    build:
-      context: .
-      target: api
+    image: ghcr.io/relev-ai/fireproject-api:${FP_VERSION:-0.17.0}
+    platform: linux/amd64
     restart: unless-stopped
     init: true
     depends_on:
@@ -52,10 +44,10 @@ services:
     tmpfs: ["/tmp:rw,noexec,nosuid,nodev,size=192m"]
     networks: [frontend]
     ports:
-      - "127.0.0.1:${FIREPROJECT_PORT:-8202}:8202"
+      - "127.0.0.1:${FP_PORT:-8202}:8202"
     environment:
-      FIREPROJECT_ADMIN_TOKEN: ${FIREPROJECT_ADMIN_TOKEN:-}
-      VM_ALLOW_INTERNET: ${VM_ALLOW_INTERNET:-true}
+      FP_ADMIN_TOKEN: ${FP_ADMIN_TOKEN:-}
+      FP_VM_ALLOW_INTERNET: ${FP_VM_ALLOW_INTERNET:-true}
     volumes:
       - registry:/app/data
       - control:/run/fireproject-runner:ro

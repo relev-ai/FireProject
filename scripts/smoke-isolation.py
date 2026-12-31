@@ -12,9 +12,9 @@ parser.add_argument('--packages', action='store_true', help='Install FFmpeg via 
 args=parser.parse_args()
 if not __debug__:
     parser.error('Do not disable assertions for this smoke test')
-token=os.environ.get('FIREPROJECT_ADMIN_TOKEN')
+token=os.environ.get('FP_ADMIN_TOKEN')
 if not token:
-    parser.error('Set FIREPROJECT_ADMIN_TOKEN')
+    parser.error('Set FP_ADMIN_TOKEN')
 prefix='/admin/api/v1'
 created=[]
 

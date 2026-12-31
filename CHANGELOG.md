@@ -4,6 +4,17 @@ All notable changes to this project are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/) and this project adheres to
 [Semantic Versioning](https://semver.org/).
 
+## [0.17.0] - 2026-12-31
+
+### Changed
+
+- Environment variables now carry the `FP_` application prefix (`FP_PORT`,
+  `FP_ADMIN_TOKEN`, `FP_ENABLE_TERMINAL`, `FP_MAX_VMS`, `FP_VM_*`, ...). The
+  previous `FIREPROJECT_*`, `VM_*` and `MAX_VMS` names are no longer read.
+- `compose.yaml` now deploys the images CI publishes to
+  `ghcr.io/relev-ai/fireproject-{api,runner}` (selectable via `FP_VERSION`)
+  instead of building from source, so `docker compose up -d` needs no build.
+
 ## [0.16.0] - 2026-12-30
 
 First public release.

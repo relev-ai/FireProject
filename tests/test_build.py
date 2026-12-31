@@ -16,13 +16,16 @@ ROOT = Path(__file__).resolve().parents[1]
 def test_compose_separation():
     services = yaml.safe_load((ROOT/'compose.yaml').read_text())['services']
     api, runner = services['api'], services['runner']
+    assert 'build' not in api and 'build' not in runner
+    assert runner['image'].startswith('ghcr.io/relev-ai/fireproject-runner:')
+    assert api['image'].startswith('ghcr.io/relev-ai/fireproject-api:')
     assert runner['devices'] == ['/dev/kvm','/dev/net/tun']
     assert runner['privileged'] and not api.get('privileged')
     assert api['read_only'] and api['cap_drop'] == ['ALL']
     assert api['ports'][0].startswith('127.0.0.1:')
     assert not runner.get('ports')
     assert not set(api['networks']).intersection(runner['networks'])
-    assert 'FIREPROJECT_ADMIN_TOKEN' not in runner['environment']
+    assert 'FP_ADMIN_TOKEN' not in runner['environment']
     assert 'control:/run/fireproject-runner:ro' in api['volumes']
     assert 'disks:/data' in runner['volumes']
     assert not any('disks:' in v for v in api['volumes'])

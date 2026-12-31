@@ -282,7 +282,7 @@ class StepResult(BaseModel):
     stderr: str = Field(description="Captured standard error.")
     stdout_truncated: bool = Field(description="True if output exceeded the 1 MiB capture limit.")
     stderr_truncated: bool
-    outputs: dict[str, Any] = Field(default_factory=dict, description='Typed outputs emitted by the step via FIREPROJECT_OUTPUT_FILE.')
+    outputs: dict[str, Any] = Field(default_factory=dict, description='Typed outputs emitted by the step via FP_OUTPUT_FILE.')
     pipeline: str | None = None
     invocation: dict[str, Any] | None = Field(default=None, description="Resolved invocation: argv, script or called pipeline and cwd. May contain sensitive inputs; restrict job read access.")
     started_at: str | None = None

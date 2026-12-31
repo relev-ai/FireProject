@@ -159,7 +159,7 @@ def vsock_bridge():
 
 
 def main():
-    os.environ['FIREPROJECT_ENABLE_TERMINAL'] = '1'
+    os.environ['FP_ENABLE_TERMINAL'] = '1'
     app = create_guest_app()
     server = uvicorn.Server(uvicorn.Config(app, host='127.0.0.1', port=GUEST_PORT,
                                           access_log=False, ws_max_size=1024*1024,

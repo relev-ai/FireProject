@@ -143,7 +143,7 @@ keys cannot administer FIREPROJECT or access files, jobs, or pipelines of anothe
 
 ## Administrative API
 
-All `/admin/api/v1/**` endpoints require `Authorization: Bearer <FIREPROJECT_ADMIN_TOKEN>`.
+All `/admin/api/v1/**` endpoints require `Authorization: Bearer <FP_ADMIN_TOKEN>`.
 Compose generates the admin token on first boot unless an explicit secret is set. Administrative
 operations create, list, update, disable or unregister projects and issue, list or
 revoke project keys. **Keys are displayed in plaintext only at creation time**;
@@ -184,12 +184,12 @@ Keep the management API private. Use HTTPS for remote access.
 
 def create_management_app(registry: ProjectRegistry, admin_token: str, *, gateway=None, guest_project_id=None) -> FastAPI:
     if not admin_token or not admin_token.strip():
-        raise ValueError('FIREPROJECT_ADMIN_TOKEN must be configured')
-    online_allowed = gateway is not None and os.getenv('VM_ALLOW_INTERNET','true').lower()=='true'
+        raise ValueError('FP_ADMIN_TOKEN must be configured')
+    online_allowed = gateway is not None and os.getenv('FP_VM_ALLOW_INTERNET','true').lower()=='true'
     app = create_app(ProjectProxy())
     app.title = 'FireProject — Multi-project Manager'
     app.version = '0.16.0'
-    terminal_enabled = gateway is not None or os.environ.get('FIREPROJECT_ENABLE_TERMINAL', '').lower() in ('1','true','yes')
+    terminal_enabled = gateway is not None or os.environ.get('FP_ENABLE_TERMINAL', '').lower() in ('1','true','yes')
     shells = ShellManager(max_sessions=4)
     app.description = MANAGEMENT_DESCRIPTION
     app.summary = 'Administer projects, API keys, pipelines and jobs through scoped credentials'
@@ -706,8 +706,8 @@ def create_management_app(registry: ProjectRegistry, admin_token: str, *, gatewa
         schema = original_openapi()
         schema.setdefault('components', {}).setdefault('securitySchemes', {}).update({
             'ProjectBearer':{'type':'http', 'scheme':'bearer', 'bearerFormat':'opaque',
-                             'description':'Project-scoped token issued by the administration API. Different from FIREPROJECT_ADMIN_TOKEN.'},
-            'AdminBearer':{'type':'http', 'scheme':'bearer', 'description':'FIREPROJECT_ADMIN_TOKEN from server environment.'},
+                             'description':'Project-scoped token issued by the administration API. Different from FP_ADMIN_TOKEN.'},
+            'AdminBearer':{'type':'http', 'scheme':'bearer', 'description':'FP_ADMIN_TOKEN from server environment.'},
         })
         for path, operations in schema['paths'].items():
             for verb, operation in operations.items():

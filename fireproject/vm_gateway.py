@@ -167,7 +167,7 @@ class VMGateway:
     def __init__(self, registry, runner):
         self.registry = registry
         self.runner = runner
-        self.online_allowed = os.getenv("VM_ALLOW_INTERNET", "true").lower() == "true"
+        self.online_allowed = os.getenv("FP_VM_ALLOW_INTERNET", "true").lower() == "true"
         self.locks = {}
         self.guard = threading.Lock()
         self.imports = registry.state_dir / 'vm-imports'

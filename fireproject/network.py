@@ -12,10 +12,10 @@ DENIED = ('0.0.0.0/8','10.0.0.0/8','100.64.0.0/10','127.0.0.0/8','169.254.0.0/16
 def policy(slots, dns, ports, extra):
     dns=ipaddress.IPv4Address(dns)
     if not dns.is_global or dns.is_multicast:
-        raise ValueError('VM_DNS must be a public IPv4 resolver')
+        raise ValueError('FP_VM_DNS must be a public IPv4 resolver')
     allowed=sorted(set(int(port) for port in ports.split(',')))
     if not allowed or min(allowed)<1 or max(allowed)>65535:
-        raise ValueError('Invalid VM_TCP_PORTS')
+        raise ValueError('Invalid FP_VM_TCP_PORTS')
     blocked=list(DENIED)+[str(ipaddress.IPv4Network(x.strip())) for x in extra.split(',') if x.strip()]
     nets=ipaddress.collapse_addresses(ipaddress.IPv4Network(x) for x in blocked)
     rules=['flush table inet fireproject','table inet fireproject {',
@@ -45,10 +45,10 @@ class Network:
         self.uid=uid
         self.lock=threading.Lock()
         self.slots={}
-        self.dns=os.getenv('VM_DNS','1.1.1.1')
-        self.ports=os.getenv('VM_TCP_PORTS','80,443')
-        self.extra=os.getenv('VM_DENY_CIDRS','')
-        self.allowed=os.getenv('VM_ALLOW_INTERNET','true').lower()=='true'
+        self.dns=os.getenv('FP_VM_DNS','1.1.1.1')
+        self.ports=os.getenv('FP_VM_TCP_PORTS','80,443')
+        self.extra=os.getenv('FP_VM_DENY_CIDRS','')
+        self.allowed=os.getenv('FP_VM_ALLOW_INTERNET','true').lower()=='true'
         if self.allowed:
             self.run('nft','add','table','inet','fireproject')
             self.apply()

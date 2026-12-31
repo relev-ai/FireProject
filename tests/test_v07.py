@@ -54,7 +54,7 @@ steps:
 
 
 def test_admin_version_and_terminal_flag(tmp_path,monkeypatch):
-    monkeypatch.delenv('FIREPROJECT_ENABLE_TERMINAL',raising=False)
+    monkeypatch.delenv('FP_ENABLE_TERMINAL',raising=False)
     root=tmp_path/'projects';root.mkdir()
     app=create_management_app(ProjectRegistry(root,tmp_path/'state'), 'test-admin')
     with TestClient(app) as client:

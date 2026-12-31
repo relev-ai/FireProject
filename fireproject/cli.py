@@ -1,1 +1,52 @@
-IiIiRklSRVBST0pFQ1QgYXBwbGljYXRpb24gYm9vdHN0cmFwOiBvbmUgcHJvamVjdHMgcm9vdCwgZHluYW1pYyBwcm9qZWN0IHJlZ2lzdHJhdGlvbi4iIiIKaW1wb3J0IGFyZ3BhcnNlCmltcG9ydCBvcwpmcm9tIHBhdGhsaWIgaW1wb3J0IFBhdGgKaW1wb3J0IHV2aWNvcm4KZnJvbSAubWFuYWdlbWVudCBpbXBvcnQgY3JlYXRlX21hbmFnZW1lbnRfYXBwCmZyb20gLnJlZ2lzdHJ5IGltcG9ydCBQcm9qZWN0UmVnaXN0cnkKCgpkZWYgbWFpbigpOgogICAgcGFyc2VyID0gYXJncGFyc2UuQXJndW1lbnRQYXJzZXIoZGVzY3JpcHRpb249J0ZpcmVQcm9qZWN0IG11bHRpLXByb2plY3QgZmlsZXNlcnZlcicpCiAgICBwYXJzZXIuYWRkX2FyZ3VtZW50KCctLXJvb3QnLCByZXF1aXJlZD1UcnVlLCBoZWxwPSdCYXNlIGRpcmVjdG9yeSBjb250YWluaW5nIG1hbmFnZWQgcHJvamVjdHMnKQogICAgcGFyc2VyLmFkZF9hcmd1bWVudCgnLS1zdGF0ZS1kaXInLCBoZWxwPSdQZXJzaXN0ZW50IEZJUkVQUk9KRUNUIHN0YXRlIGRpcmVjdG9yeSAobXVzdCBiZSBvdXRzaWRlIC0tcm9vdCknKQogICAgcGFyc2VyLmFkZF9hcmd1bWVudCgnLS1ydW5uZXItc29ja2V0JywgZGVmYXVsdD1vcy5lbnZpcm9uLmdldCgnRlBfUlVOTkVSX1NPQ0tFVCcsICcvcnVuL2ZpcmVwcm9qZWN0LXJ1bm5lci9ydW5uZXIuc29jaycpLAogICAgICAgICAgICAgICAgICAgICAgICBoZWxwPSdQcml2YXRlIEZpcmVjcmFja2VyIHJ1bm5lciBVbml4IHNvY2tldCcpCiAgICBwYXJzZXIuYWRkX2FyZ3VtZW50KCctLXVuc2FmZS1sb2NhbCcsIGFjdGlvbj0nc3RvcmVfdHJ1ZScsCiAgICAgICAgICAgICAgICAgICAgICAgIGhlbHA9J09wdCBpbnRvIGxlZ2FjeSBob3N0IGV4ZWN1dGlvbiAoTk9UIGlzb2xhdGVkOyB0cnVzdGVkIGRldmVsb3BtZW50IG9ubHkpJykKICAgIHBhcnNlci5hZGRfYXJndW1lbnQoJy0taG9zdCcsIGRlZmF1bHQ9JzEyNy4wLjAuMScpCiAgICBwYXJzZXIuYWRkX2FyZ3VtZW50KCctLXBvcnQnLCB0eXBlPWludCwgZGVmYXVsdD04MDAwKQogICAgIyBUb29sIGF2YWlsYWJpbGl0eSBpcyBkaWN0YXRlZCBieSB0aGUgZW52aXJvbm1lbnQvaW1hZ2UsIG5vdCBjb21tYW5kLWxpbmUgZmxhZ3MuCiAgICBwYXJzZXIuYWRkX2FyZ3VtZW50KCctLW1heC1qb2ItaGlzdG9yeScsIHR5cGU9aW50LCBkZWZhdWx0PTIwMCwgaGVscD0nTGVnYWN5IG9wdGlvbjsgam9icyBhcmUgcmV0YWluZWQgaW5kZWZpbml0ZWx5LCBkZWZhdWx0IGxpc3Qgc2l6ZSBpcyAyMDAnKQogICAgcGFyc2VyLmFkZF9hcmd1bWVudCgnLS1nZW5lcmF0ZS10b2tlbicsYWN0aW9uPSdzdG9yZV90cnVlJykKICAgIGFyZ3MgPSBwYXJzZXIucGFyc2VfYXJncygpCiAgICBpZiBhcmdzLm1heF9qb2JfaGlzdG9yeSA8IDE6CiAgICAgICAgcGFyc2VyLmVycm9yKCctLW1heC1qb2ItaGlzdG9yeSBtdXN0IGJlID49IDEnKQogICAgdG9rZW4gPSBvcy5lbnZpcm9uLmdldCgnRlBfQURNSU5fVE9LRU4nKQogICAgcm9vdCA9IFBhdGgoYXJncy5yb290KS5leHBhbmR1c2VyKCkucmVzb2x2ZSgpCiAgICBzdGF0ZV9kaXIgPSBQYXRoKGFyZ3Muc3RhdGVfZGlyKS5leHBhbmR1c2VyKCkucmVzb2x2ZSgpIGlmIGFyZ3Muc3RhdGVfZGlyIGVsc2UgUGF0aC5ob21lKCkgLyAnLmxvY2FsJyAvICdzdGF0ZScgLyAnZmlyZXByb2plY3QnIC8gJ211bHRpcHJvamVjdCcKICAgIGlmIG5vdCB0b2tlbiBhbmQgYXJncy5nZW5lcmF0ZV90b2tlbjoKICAgICAgICBpbXBvcnQgc2VjcmV0cwogICAgICAgIHN0YXRlX2Rpci5ta2Rpcihtb2RlPTBvNzAwLHBhcmVudHM9VHJ1ZSxleGlzdF9vaz1UcnVlKQogICAgICAgIHNlY3JldD1zdGF0ZV9kaXIvJ2FkbWluLnRva2VuJwogICAgICAgIGlmIG5vdCBzZWNyZXQuZXhpc3RzKCk6CiAgICAgICAgICAgIGZkPW9zLm9wZW4oc2VjcmV0LG9zLk9fV1JPTkxZfG9zLk9fQ1JFQVR8b3MuT19FWENMLDBvNjAwKQogICAgICAgICAgICB3aXRoIG9zLmZkb3BlbihmZCwndycpIGFzIHN0cmVhbToKICAgICAgICAgICAgICAgIHN0cmVhbS53cml0ZShzZWNyZXRzLnRva2VuX3VybHNhZmUoNDgpKydcbicpCiAgICAgICAgdG9rZW49c2VjcmV0LnJlYWRfdGV4dCgpLnN0cmlwKCkKICAgIGlmIG5vdCB0b2tlbjoKICAgICAgICBwYXJzZXIuZXJyb3IoJ0NvbmZpZ3VyZSBGUF9BRE1JTl9UT0tFTiBvciAtLWdlbmVyYXRlLXRva2VuJykKICAgIHJlZ2lzdHJ5ID0gUHJvamVjdFJlZ2lzdHJ5KHJvb3QsIHN0YXRlX2RpciwgTm9uZSwgYXJncy5tYXhfam9iX2hpc3RvcnkpCiAgICBpZiBhcmdzLnVuc2FmZV9sb2NhbDoKICAgICAgICBpbXBvcnQgc3lzCiAgICAgICAgcHJpbnQoJ1dBUk5JTkc6IExlZ2FjeSBsb2NhbCBydW50aW1lOyBwaXBlbGluZXMgYW5kIHRlcm1pbmFscyBleGVjdXRlIG9uIHRoZSBzZXJ2ZXIuJywgZmlsZT1zeXMuc3RkZXJyKQogICAgICAgIGdhdGV3YXkgPSBOb25lCiAgICBlbHNlOgogICAgICAgIGZyb20gLnZtX2dhdGV3YXkgaW1wb3J0IFZNR2F0ZXdheSwgUnVubmVyQ2xpZW50CiAgICAgICAgZ2F0ZXdheSA9IFZNR2F0ZXdheShyZWdpc3RyeSwgUnVubmVyQ2xpZW50KGFyZ3MucnVubmVyX3NvY2tldCkpCiAgICB1dmljb3JuLnJ1bihjcmVhdGVfbWFuYWdlbWVudF9hcHAocmVnaXN0cnksIHRva2VuLCBnYXRld2F5PWdhdGV3YXkpLCBob3N0PWFyZ3MuaG9zdCwKICAgICAgICAgICAgICAgIHBvcnQ9YXJncy5wb3J0LCB3b3JrZXJzPTEsIHdzX21heF9zaXplPTEwMjQqMTAyNCkKCmlmIF9fbmFtZV9fID09ICdfX21haW5fXyc6CiAgICBtYWluKCkK
+"""FIREPROJECT application bootstrap: one projects root, dynamic project registration."""
+import argparse
+import os
+from pathlib import Path
+import uvicorn
+from .management import create_management_app
+from .registry import ProjectRegistry
+
+
+def main():
+    parser = argparse.ArgumentParser(description='FireProject multi-project fileserver')
+    parser.add_argument('--root', required=True, help='Base directory containing managed projects')
+    parser.add_argument('--state-dir', help='Persistent FIREPROJECT state directory (must be outside --root)')
+    parser.add_argument('--runner-socket', default=os.environ.get('FP_RUNNER_SOCKET', '/run/fireproject-runner/runner.sock'),
+                        help='Private Firecracker runner Unix socket')
+    parser.add_argument('--unsafe-local', action='store_true',
+                        help='Opt into legacy host execution (NOT isolated; trusted development only)')
+    parser.add_argument('--host', default='127.0.0.1')
+    parser.add_argument('--port', type=int, default=8000)
+    # Tool availability is dictated by the environment/image, not command-line flags.
+    parser.add_argument('--max-job-history', type=int, default=200, help='Legacy option; jobs are retained indefinitely, default list size is 200')
+    parser.add_argument('--generate-token',action='store_true')
+    args = parser.parse_args()
+    if args.max_job_history < 1:
+        parser.error('--max-job-history must be >= 1')
+    token = os.environ.get('FP_ADMIN_TOKEN')
+    root = Path(args.root).expanduser().resolve()
+    state_dir = Path(args.state_dir).expanduser().resolve() if args.state_dir else Path.home() / '.local' / 'state' / 'fireproject' / 'multiproject'
+    if not token and args.generate_token:
+        import secrets
+        state_dir.mkdir(mode=0o700,parents=True,exist_ok=True)
+        secret=state_dir/'admin.token'
+        if not secret.exists():
+            fd=os.open(secret,os.O_WRONLY|os.O_CREAT|os.O_EXCL,0o600)
+            with os.fdopen(fd,'w') as stream:
+                stream.write(secrets.token_urlsafe(48)+'\n')
+        token=secret.read_text().strip()
+    if not token:
+        parser.error('Configure FP_ADMIN_TOKEN or --generate-token')
+    registry = ProjectRegistry(root, state_dir, None, args.max_job_history)
+    if args.unsafe_local:
+        import sys
+        print('WARNING: Legacy local runtime; pipelines and terminals execute on the server.', file=sys.stderr)
+        gateway = None
+    else:
+        from .vm_gateway import VMGateway, RunnerClient
+        gateway = VMGateway(registry, RunnerClient(args.runner_socket))
+    uvicorn.run(create_management_app(registry, token, gateway=gateway), host=args.host,
+                port=args.port, workers=1, ws_max_size=1024*1024)
+
+if __name__ == '__main__':
+    main()

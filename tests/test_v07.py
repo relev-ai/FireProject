@@ -1,1 +1,85 @@
-aW1wb3J0IHN5cwpmcm9tIHBhdGhsaWIgaW1wb3J0IFBhdGgKaW1wb3J0IHB5dGVzdApmcm9tIGZhc3RhcGkudGVzdGNsaWVudCBpbXBvcnQgVGVzdENsaWVudApmcm9tIGZpcmVwcm9qZWN0IGltcG9ydCBQcm9qZWN0U2VydmljZQpmcm9tIGZpcmVwcm9qZWN0LmVycm9ycyBpbXBvcnQgSW52YWxpZE9wZXJhdGlvbgpmcm9tIGZpcmVwcm9qZWN0LnBpcGVsaW5lcyBpbXBvcnQgdmFsaWRhdGVfcGlwZWxpbmUKZnJvbSBmaXJlcHJvamVjdC5tYW5hZ2VtZW50IGltcG9ydCBjcmVhdGVfbWFuYWdlbWVudF9hcHAKZnJvbSBmaXJlcHJvamVjdC5yZWdpc3RyeSBpbXBvcnQgUHJvamVjdFJlZ2lzdHJ5CgoKZGVmIHRlc3RfZ3JhcGhfdmFsaWRhdGlvbl9hbmRfY3ljbGVzKCk6CiAgICB5YW1sX3RleHQgPSAnJydpZDogZ3JhcGgKc3RlcHM6CiAgLSBpZDogbGFzdAogICAgcnVuOiBweXRob24KICAgIGFyZ3M6IFstLXZlcnNpb25dCiAgICBkZXBlbmRzX29uOiBbZmlyc3RdCiAgLSBpZDogZmlyc3QKICAgIHJ1bjogcHl0aG9uCiAgICBhcmdzOiBbLS12ZXJzaW9uXQogICAgZGVwZW5kc19vbjogW10KJycnCiAgICBhc3NlcnQgW3hbJ2lkJ10gZm9yIHggaW4gdmFsaWRhdGVfcGlwZWxpbmUoeWFtbF90ZXh0KVsnc3RlcHMnXV0gPT0gWydmaXJzdCcsICdsYXN0J10KICAgIHdpdGggcHl0ZXN0LnJhaXNlcyhJbnZhbGlkT3BlcmF0aW9uLCBtYXRjaD0nQ2lyY3VsYXInKToKICAgICAgICB2YWxpZGF0ZV9waXBlbGluZSh5YW1sX3RleHQucmVwbGFjZSgnZGVwZW5kc19vbjogW10nLCAnZGVwZW5kc19vbjogW2xhc3RdJykpCgoKQHB5dGVzdC5tYXJrLmFzeW5jaW8KYXN5bmMgZGVmIHRlc3RfdGFyZ2V0X3J1bl9leGVjdXRlc19vbmx5X2RlcGVuZGVuY2llcyh0bXBfcGF0aCk6CiAgICByb290ID0gdG1wX3BhdGggLyAncHJvamVjdCc7cm9vdC5ta2RpcigpCiAgICBzZXJ2aWNlPVByb2plY3RTZXJ2aWNlKHJvb3QsdG1wX3BhdGgvJ2hpc3Rvcnkuc3FsaXRlJykKICAgIHNlcnZpY2UuY3JlYXRlX3BpcGVsaW5lKCcnJ2lkOiB0YXJnZXRzCnN0ZXBzOgogIC0gaWQ6IHVucmVsYXRlZAogICAgcnVuOiBweXRob24KICAgIGFyZ3M6IFsiLWMiLCAicHJpbnQoJ290aGVyJykiXQogICAgZGVwZW5kc19vbjogW10KICAtIGlkOiBmaXJzdAogICAgcnVuOiBweXRob24KICAgIGFyZ3M6IFsiLWMiLCAicHJpbnQoJ2ZpcnN0JykiXQogICAgZGVwZW5kc19vbjogW10KICAtIGlkOiBzZWNvbmQKICAgIHJ1bjogcHl0aG9uCiAgICBhcmdzOiBbIi1jIiwgInByaW50KCdzZWNvbmQnKSJdCiAgICBkZXBlbmRzX29uOiBbZmlyc3RdCicnJykKICAgIGpvYiA9IHNlcnZpY2UucnVuX3BpcGVsaW5lKCd0YXJnZXRzJyx0YXJnZXRfc3RlcD0nc2Vjb25kJykKICAgIGRvbmUgPSBhd2FpdCBzZXJ2aWNlLndhaXRfam9iKGpvYlsnaWQnXSkKICAgIGFzc2VydCBkb25lWydzdGF0dXMnXSA9PSAnc3VjY2VlZGVkJywgZG9uZQogICAgYXNzZXJ0IHNldChkb25lWydzdGVwcyddKSA9PSB7J2ZpcnN0Jywnc2Vjb25kJ30KICAgIG1ldGE9c2VydmljZS5saXN0X3BpcGVsaW5lcygpWydwaXBlbGluZXMnXVswXQogICAgYXNzZXJ0IG1ldGFbJ3N0ZXBfY291bnQnXSA9PSAzIGFuZCBtZXRhWydsYXN0X2FjY2Vzc2VkX2F0J10KCgpkZWYgdGVzdF9hZG1pbl92ZXJzaW9uX2FuZF90ZXJtaW5hbF9mbGFnKHRtcF9wYXRoLG1vbmtleXBhdGNoKToKICAgIG1vbmtleXBhdGNoLmRlbGVudignRlBfRU5BQkxFX1RFUk1JTkFMJyxyYWlzaW5nPUZhbHNlKQogICAgcm9vdD10bXBfcGF0aC8ncHJvamVjdHMnO3Jvb3QubWtkaXIoKQogICAgYXBwPWNyZWF0ZV9tYW5hZ2VtZW50X2FwcChQcm9qZWN0UmVnaXN0cnkocm9vdCx0bXBfcGF0aC8nc3RhdGUnKSwgJ3Rlc3QtYWRtaW4nKQogICAgd2l0aCBUZXN0Q2xpZW50KGFwcCkgYXMgY2xpZW50OgogICAgICAgIGhlYWRlcnM9eydBdXRob3JpemF0aW9uJzonQmVhcmVyIHRlc3QtYWRtaW4nfQogICAgICAgIGluZm89Y2xpZW50LmdldCgnL2FkbWluL2FwaS92MS9zZXJ2ZXInLGhlYWRlcnM9aGVhZGVycykKICAgICAgICBhc3NlcnQgaW5mby5zdGF0dXNfY29kZT09MjAwCiAgICAgICAgYXNzZXJ0IGluZm8uanNvbigpWyduYW1lJ109PSdGaXJlUHJvamVjdCcKICAgICAgICBhc3NlcnQgaW5mby5qc29uKClbJ3Rlcm1pbmFsX2VuYWJsZWQnXSBpcyBGYWxzZQogICAgICAgIGFzc2VydCBjbGllbnQuZ2V0KCcvYWRtaW4vc3R1ZGlvLmpzJykuc3RhdHVzX2NvZGU9PTIwMAogICAgICAgIGFzc2VydCBjbGllbnQuZ2V0KCcvYWRtaW4nKS5zdGF0dXNfY29kZT09MjAwCiAgICAgICAgYXNzZXJ0IGNsaWVudC5nZXQoJy9hZG1pbi9hcGkvdjEvc2VydmVyJykuc3RhdHVzX2NvZGU9PTQwMQoKQHB5dGVzdC5tYXJrLmFzeW5jaW8KYXN5bmMgZGVmIHRlc3RfY3VycmVudF9zdGVwX2FuZF9oaXN0b3J5X21pZ3JhdGlvbih0bXBfcGF0aCk6CiAgICBpbXBvcnQgc3FsaXRlMwogICAgcHJvamVjdD10bXBfcGF0aC8nc291cmNlJzsgcHJvamVjdC5ta2RpcigpCiAgICBkYXRhYmFzZT10bXBfcGF0aC8nb2xkZXIuc3FsaXRlMycKICAgIHdpdGggc3FsaXRlMy5jb25uZWN0KGRhdGFiYXNlKSBhcyBkYjoKICAgICAgICBkYi5leGVjdXRlKCdDUkVBVEUgVEFCTEUgcGlwZWxpbmVzKGlkIFRFWFQgUFJJTUFSWSBLRVkseWFtbCBURVhULGNyZWF0ZWRfYXQgVEVYVCx1cGRhdGVkX2F0IFRFWFQpJykKICAgICAgICBkYi5leGVjdXRlKCdDUkVBVEUgVEFCTEUgam9icyhpZCBURVhUIFBSSU1BUlkgS0VZLHBpcGVsaW5lX2lkIFRFWFQscGlwZWxpbmVfeWFtbCBURVhULHN0YXR1cyBURVhULGlucHV0c19qc29uIFRFWFQscmVzdWx0c19qc29uIFRFWFQsZXJyb3IgVEVYVCxjcmVhdGVkX2F0IFRFWFQsc3RhcnRlZF9hdCBURVhULGZpbmlzaGVkX2F0IFRFWFQpJykKICAgIHN2Yz1Qcm9qZWN0U2VydmljZShwcm9qZWN0LGRhdGFiYXNlKQogICAgd2l0aCBzcWxpdGUzLmNvbm5lY3QoZGF0YWJhc2UpIGFzIGRiOgogICAgICAgIGFzc2VydCAnbGFzdF9hY2Nlc3NlZF9hdCcgaW4gW3Jvd1sxXSBmb3Igcm93IGluIGRiLmV4ZWN1dGUoJ1BSQUdNQSB0YWJsZV9pbmZvKHBpcGVsaW5lcyknKV0KICAgICAgICBhc3NlcnQgJ2N1cnJlbnRfc3RlcCcgaW4gW3Jvd1sxXSBmb3Igcm93IGluIGRiLmV4ZWN1dGUoJ1BSQUdNQSB0YWJsZV9pbmZvKGpvYnMpJyldCiAgICBzdmMuY3JlYXRlX3BpcGVsaW5lKCdpZDogb2theVxuc3RlcHM6XG4gIC0gaWQ6IG9uZVxuICAgIHJ1bjogcHl0aG9uXG4gICAgYXJnczogWyItLXZlcnNpb24iXVxuJykKICAgIHN0YXJ0ZWQ9c3ZjLnJ1bl9waXBlbGluZSgnb2theScpCiAgICBmaW5hbD1hd2FpdCBzdmMud2FpdF9qb2Ioc3RhcnRlZFsnaWQnXSkKICAgIGFzc2VydCBmaW5hbFsnY3VycmVudF9zdGVwJ10gaXMgTm9uZSBhbmQgZmluYWxbJ3N0YXR1cyddPT0nc3VjY2VlZGVkJwo=
+import sys
+from pathlib import Path
+import pytest
+from fastapi.testclient import TestClient
+from fireproject import ProjectService
+from fireproject.errors import InvalidOperation
+from fireproject.pipelines import validate_pipeline
+from fireproject.management import create_management_app
+from fireproject.registry import ProjectRegistry
+
+
+def test_graph_validation_and_cycles():
+    yaml_text = '''id: graph
+steps:
+  - id: last
+    run: python
+    args: [--version]
+    depends_on: [first]
+  - id: first
+    run: python
+    args: [--version]
+    depends_on: []
+'''
+    assert [x['id'] for x in validate_pipeline(yaml_text)['steps']] == ['first', 'last']
+    with pytest.raises(InvalidOperation, match='Circular'):
+        validate_pipeline(yaml_text.replace('depends_on: []', 'depends_on: [last]'))
+
+
+@pytest.mark.asyncio
+async def test_target_run_executes_only_dependencies(tmp_path):
+    root = tmp_path / 'project';root.mkdir()
+    service=ProjectService(root,tmp_path/'history.sqlite')
+    service.create_pipeline('''id: targets
+steps:
+  - id: unrelated
+    run: python
+    args: ["-c", "print('other')"]
+    depends_on: []
+  - id: first
+    run: python
+    args: ["-c", "print('first')"]
+    depends_on: []
+  - id: second
+    run: python
+    args: ["-c", "print('second')"]
+    depends_on: [first]
+''')
+    job = service.run_pipeline('targets',target_step='second')
+    done = await service.wait_job(job['id'])
+    assert done['status'] == 'succeeded', done
+    assert set(done['steps']) == {'first','second'}
+    meta=service.list_pipelines()['pipelines'][0]
+    assert meta['step_count'] == 3 and meta['last_accessed_at']
+
+
+def test_admin_version_and_terminal_flag(tmp_path,monkeypatch):
+    monkeypatch.delenv('FP_ENABLE_TERMINAL',raising=False)
+    root=tmp_path/'projects';root.mkdir()
+    app=create_management_app(ProjectRegistry(root,tmp_path/'state'), 'test-admin')
+    with TestClient(app) as client:
+        headers={'Authorization':'Bearer test-admin'}
+        info=client.get('/admin/api/v1/server',headers=headers)
+        assert info.status_code==200
+        assert info.json()['name']=='FireProject'
+        assert info.json()['terminal_enabled'] is False
+        assert client.get('/admin/studio.js').status_code==200
+        assert client.get('/admin').status_code==200
+        assert client.get('/admin/api/v1/server').status_code==401
+
+@pytest.mark.asyncio
+async def test_current_step_and_history_migration(tmp_path):
+    import sqlite3
+    project=tmp_path/'source'; project.mkdir()
+    database=tmp_path/'older.sqlite3'
+    with sqlite3.connect(database) as db:
+        db.execute('CREATE TABLE pipelines(id TEXT PRIMARY KEY,yaml TEXT,created_at TEXT,updated_at TEXT)')
+        db.execute('CREATE TABLE jobs(id TEXT PRIMARY KEY,pipeline_id TEXT,pipeline_yaml TEXT,status TEXT,inputs_json TEXT,results_json TEXT,error TEXT,created_at TEXT,started_at TEXT,finished_at TEXT)')
+    svc=ProjectService(project,database)
+    with sqlite3.connect(database) as db:
+        assert 'last_accessed_at' in [row[1] for row in db.execute('PRAGMA table_info(pipelines)')]
+        assert 'current_step' in [row[1] for row in db.execute('PRAGMA table_info(jobs)')]
+    svc.create_pipeline('id: okay\nsteps:\n  - id: one\n    run: python\n    args: ["--version"]\n')
+    started=svc.run_pipeline('okay')
+    final=await svc.wait_job(started['id'])
+    assert final['current_step'] is None and final['status']=='succeeded'

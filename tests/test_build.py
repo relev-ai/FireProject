@@ -1,1 +1,68 @@
-IiIiT2ZmbGluZSBjaGVja3MgZm9yIGJ1aWxkIGlucHV0cyBhbmQgZXh0cmFjdGlvbiBvZiByZWxlYXNlIGFzc2V0cy4iIiIKaW1wb3J0IGhhc2hsaWIKaW1wb3J0IGlvCmltcG9ydCBqc29uCmZyb20gcGF0aGxpYiBpbXBvcnQgUGF0aAppbXBvcnQgcnVucHkKaW1wb3J0IHRhcmZpbGUKaW1wb3J0IHVybGxpYi5yZXF1ZXN0CgppbXBvcnQgcHl0ZXN0CmltcG9ydCB5YW1sCgpST09UID0gUGF0aChfX2ZpbGVfXykucmVzb2x2ZSgpLnBhcmVudHNbMV0KCgpkZWYgdGVzdF9jb21wb3NlX3NlcGFyYXRpb24oKToKICAgIHNlcnZpY2VzID0geWFtbC5zYWZlX2xvYWQoKFJPT1QvJ2NvbXBvc2UueWFtbCcpLnJlYWRfdGV4dCgpKVsnc2VydmljZXMnXQogICAgYXBpLCBydW5uZXIgPSBzZXJ2aWNlc1snYXBpJ10sIHNlcnZpY2VzWydydW5uZXInXQogICAgYXNzZXJ0ICdidWlsZCcgbm90IGluIGFwaSBhbmQgJ2J1aWxkJyBub3QgaW4gcnVubmVyCiAgICBhc3NlcnQgcnVubmVyWydpbWFnZSddLnN0YXJ0c3dpdGgoJ2doY3IuaW8vcmVsZXYtYWkvZmlyZXByb2plY3QtcnVubmVyOicpCiAgICBhc3NlcnQgYXBpWydpbWFnZSddLnN0YXJ0c3dpdGgoJ2doY3IuaW8vcmVsZXYtYWkvZmlyZXByb2plY3QtYXBpOicpCiAgICBhc3NlcnQgcnVubmVyWydkZXZpY2VzJ10gPT0gWycvZGV2L2t2bScsJy9kZXYvbmV0L3R1biddCiAgICBhc3NlcnQgcnVubmVyWydwcml2aWxlZ2VkJ10gYW5kIG5vdCBhcGkuZ2V0KCdwcml2aWxlZ2VkJykKICAgIGFzc2VydCBhcGlbJ3JlYWRfb25seSddIGFuZCBhcGlbJ2NhcF9kcm9wJ10gPT0gWydBTEwnXQogICAgYXNzZXJ0IGFwaVsncG9ydHMnXVswXS5zdGFydHN3aXRoKCcxMjcuMC4wLjE6JykKICAgIGFzc2VydCBub3QgcnVubmVyLmdldCgncG9ydHMnKQogICAgYXNzZXJ0IG5vdCBzZXQoYXBpWyduZXR3b3JrcyddKS5pbnRlcnNlY3Rpb24ocnVubmVyWyduZXR3b3JrcyddKQogICAgYXNzZXJ0ICdGUF9BRE1JTl9UT0tFTicgbm90IGluIHJ1bm5lclsnZW52aXJvbm1lbnQnXQogICAgYXNzZXJ0ICdjb250cm9sOi9ydW4vZmlyZXByb2plY3QtcnVubmVyOnJvJyBpbiBhcGlbJ3ZvbHVtZXMnXQogICAgYXNzZXJ0ICdkaXNrczovZGF0YScgaW4gcnVubmVyWyd2b2x1bWVzJ10KICAgIGFzc2VydCBub3QgYW55KCdkaXNrczonIGluIHYgZm9yIHYgaW4gYXBpWyd2b2x1bWVzJ10pCgoKZGVmIHRlc3RfcmVsZWFzZV9hc3NldHModG1wX3BhdGgsIG1vbmtleXBhdGNoKToKICAgIGRlc3RpbmF0aW9uID0gdG1wX3BhdGgvJ2Fzc2V0cycKICAgIG1vbmtleXBhdGNoLnNldGVudignQVNTRVRTX0RJUicsIHN0cihkZXN0aW5hdGlvbikpCiAgICBtb25rZXlwYXRjaC5zZXRlbnYoJ0ZDX1ZFUlNJT04nLCcxLjE5LjAnKQogICAgZm9yIGtleSBpbiAoJ0ZDX1NIQTI1NicsJ0tFUk5FTF9TSEEyNTYnLCdLRVJORUxfS0VZJyk6CiAgICAgICAgbW9ua2V5cGF0Y2guZGVsZW52KGtleSxyYWlzaW5nPUZhbHNlKQogICAgYnVuZGxlID0gaW8uQnl0ZXNJTygpCiAgICB3aXRoIHRhcmZpbGUub3BlbihmaWxlb2JqPWJ1bmRsZSxtb2RlPSd3Omd6JykgYXMgYXJjaGl2ZToKICAgICAgICBmb3IgbmFtZSBpbiAoJ2phaWxlcicsJ2ZpcmVjcmFja2VyJyk6CiAgICAgICAgICAgIGluZm8gPSB0YXJmaWxlLlRhckluZm8oJ3JlbGVhc2UvJytuYW1lKyctdjEuMTkuMC14ODZfNjQnKQogICAgICAgICAgICBpbmZvLnNpemUgPSBsZW4obmFtZSkKICAgICAgICAgICAgYXJjaGl2ZS5hZGRmaWxlKGluZm8saW8uQnl0ZXNJTyhuYW1lLmVuY29kZSgpKSkKICAgIGRpZ2VzdCA9IGhhc2hsaWIuc2hhMjU2KGJ1bmRsZS5nZXR2YWx1ZSgpKS5oZXhkaWdlc3QoKQogICAgcHJlZml4ID0gJ2ZpcmVjcmFja2VyLWNpLzIwMjYwMjAxLXRlc3QvJwogICAga2VybmVsID0gcHJlZml4ICsgJ3g4Nl82NC92bWxpbnV4LTYuMTIuMycKICAgIGRlZiByZXNwb25zZSh1cmwsdGltZW91dCk6CiAgICAgICAgaWYgJ2FwaS5naXRodWIuY29tJyBpbiB1cmw6CiAgICAgICAgICAgIHJldHVybiBpby5CeXRlc0lPKGpzb24uZHVtcHMoeydhc3NldHMnOlt7J25hbWUnOidmaXJlY3JhY2tlci12MS4xOS4wLXg4Nl82NC50Z3onLCdkaWdlc3QnOidzaGEyNTY6JytkaWdlc3R9XX0pLmVuY29kZSgpKQogICAgICAgIGlmIHVybC5lbmRzd2l0aCgnLnRneicpOgogICAgICAgICAgICByZXR1cm4gaW8uQnl0ZXNJTyhidW5kbGUuZ2V0dmFsdWUoKSkKICAgICAgICBpZiB1cmwuZW5kc3dpdGgoJ2ZpcmVjcmFja2VyLWNpLycpOgogICAgICAgICAgICByZXR1cm4gaW8uQnl0ZXNJTyhmJzxSZXN1bHQgeG1sbnM9InVybjpzMyI+PFByZWZpeD57cHJlZml4fTwvUHJlZml4PjwvUmVzdWx0PicuZW5jb2RlKCkpCiAgICAgICAgaWYgdXJsLmVuZHN3aXRoKCd2bWxpbnV4LScpOgogICAgICAgICAgICByZXR1cm4gaW8uQnl0ZXNJTyhmJzxSZXN1bHQgeG1sbnM9InVybjpzMyI+PEtleT57a2VybmVsfTwvS2V5PjxLZXk+e3ByZWZpeH14ODZfNjQvdm1saW51eC02LjkuOTwvS2V5PjwvUmVzdWx0PicuZW5jb2RlKCkpCiAgICAgICAgYXNzZXJ0IHVybC5lbmRzd2l0aChrZXJuZWwpCiAgICAgICAgcmV0dXJuIGlvLkJ5dGVzSU8oYidceDdmRUxGa2VybmVsJykKICAgIG1vbmtleXBhdGNoLnNldGF0dHIodXJsbGliLnJlcXVlc3QsJ3VybG9wZW4nLHJlc3BvbnNlKQogICAgcnVucHkucnVuX3BhdGgoc3RyKFJPT1QvJ2RlcGxveS9mZXRjaC5weScpKQogICAgYXNzZXJ0IChkZXN0aW5hdGlvbi8namFpbGVyJykucmVhZF9ieXRlcygpID09IGInamFpbGVyJwogICAgYXNzZXJ0IChkZXN0aW5hdGlvbi8nZmlyZWNyYWNrZXInKS5zdGF0KCkuc3RfbW9kZSAmIDBvMTExCiAgICBhc3NlcnQga2VybmVsIGluIGpzb24ubG9hZHMoKGRlc3RpbmF0aW9uLydtYW5pZmVzdC5qc29uJykucmVhZF90ZXh0KCkpCiAgICBtb25rZXlwYXRjaC5zZXRlbnYoJ0FTU0VUU19ESVInLHN0cih0bXBfcGF0aC8nYmFkJykpCiAgICBtb25rZXlwYXRjaC5zZXRlbnYoJ0ZDX1NIQTI1NicsJzAnKjY0KQogICAgd2l0aCBweXRlc3QucmFpc2VzKFZhbHVlRXJyb3IsIG1hdGNoPSdVbmV4cGVjdGVkIFNIQTI1NicpOgogICAgICAgIHJ1bnB5LnJ1bl9wYXRoKHN0cihST09ULydkZXBsb3kvZmV0Y2gucHknKSkK
+"""Offline checks for build inputs and extraction of release assets."""
+import hashlib
+import io
+import json
+from pathlib import Path
+import runpy
+import tarfile
+import urllib.request
+
+import pytest
+import yaml
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+def test_compose_separation():
+    services = yaml.safe_load((ROOT/'compose.yaml').read_text())['services']
+    api, runner = services['api'], services['runner']
+    assert 'build' not in api and 'build' not in runner
+    assert runner['image'].startswith('ghcr.io/relev-ai/fireproject-runner:')
+    assert api['image'].startswith('ghcr.io/relev-ai/fireproject-api:')
+    assert runner['devices'] == ['/dev/kvm','/dev/net/tun']
+    assert runner['privileged'] and not api.get('privileged')
+    assert api['read_only'] and api['cap_drop'] == ['ALL']
+    assert api['ports'][0].startswith('127.0.0.1:')
+    assert not runner.get('ports')
+    assert not set(api['networks']).intersection(runner['networks'])
+    assert 'FP_ADMIN_TOKEN' not in runner['environment']
+    assert 'control:/run/fireproject-runner:ro' in api['volumes']
+    assert 'disks:/data' in runner['volumes']
+    assert not any('disks:' in v for v in api['volumes'])
+
+
+def test_release_assets(tmp_path, monkeypatch):
+    destination = tmp_path/'assets'
+    monkeypatch.setenv('ASSETS_DIR', str(destination))
+    monkeypatch.setenv('FC_VERSION','1.19.0')
+    for key in ('FC_SHA256','KERNEL_SHA256','KERNEL_KEY'):
+        monkeypatch.delenv(key,raising=False)
+    bundle = io.BytesIO()
+    with tarfile.open(fileobj=bundle,mode='w:gz') as archive:
+        for name in ('jailer','firecracker'):
+            info = tarfile.TarInfo('release/'+name+'-v1.19.0-x86_64')
+            info.size = len(name)
+            archive.addfile(info,io.BytesIO(name.encode()))
+    digest = hashlib.sha256(bundle.getvalue()).hexdigest()
+    prefix = 'firecracker-ci/20260201-test/'
+    kernel = prefix + 'x86_64/vmlinux-6.12.3'
+    def response(url,timeout):
+        if 'api.github.com' in url:
+            return io.BytesIO(json.dumps({'assets':[{'name':'firecracker-v1.19.0-x86_64.tgz','digest':'sha256:'+digest}]}).encode())
+        if url.endswith('.tgz'):
+            return io.BytesIO(bundle.getvalue())
+        if url.endswith('firecracker-ci/'):
+            return io.BytesIO(f'<Result xmlns="urn:s3"><Prefix>{prefix}</Prefix></Result>'.encode())
+        if url.endswith('vmlinux-'):
+            return io.BytesIO(f'<Result xmlns="urn:s3"><Key>{kernel}</Key><Key>{prefix}x86_64/vmlinux-6.9.9</Key></Result>'.encode())
+        assert url.endswith(kernel)
+        return io.BytesIO(b'\x7fELFkernel')
+    monkeypatch.setattr(urllib.request,'urlopen',response)
+    runpy.run_path(str(ROOT/'deploy/fetch.py'))
+    assert (destination/'jailer').read_bytes() == b'jailer'
+    assert (destination/'firecracker').stat().st_mode & 0o111
+    assert kernel in json.loads((destination/'manifest.json').read_text())
+    monkeypatch.setenv('ASSETS_DIR',str(tmp_path/'bad'))
+    monkeypatch.setenv('FC_SHA256','0'*64)
+    with pytest.raises(ValueError, match='Unexpected SHA256'):
+        runpy.run_path(str(ROOT/'deploy/fetch.py'))

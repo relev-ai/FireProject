@@ -1,1 +1,16 @@
-PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI5NjAiIGhlaWdodD0iMjQwIiB2aWV3Qm94PSIwIDAgOTYwIDI0MCIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsPSJGaXJlUHJvamVjdCI+CiAgPGRlZnM+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9ImJnIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+CiAgICAgIDxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iIzBlMTExNiIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMxNjFiMjIiLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgPC9kZWZzPgogIDxyZWN0IHdpZHRoPSI5NjAiIGhlaWdodD0iMjQwIiByeD0iMTgiIGZpbGw9InVybCgjYmcpIi8+CiAgPGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMTIwIDEyOCkgc2NhbGUoMC45MikgdHJhbnNsYXRlKC0xMjAgLTEyNSkiPgogICAgPHBhdGggZD0iTTEyMCA1MCBDMTUwIDkwIDE3NSAxMTIgMTc1IDE0NiBDMTc1IDE4MCAxNTAgMjAwIDEyMCAyMDAgQzkwIDIwMCA2NSAxODAgNjUgMTQ2IEM2NSAxMTQgODYgODYgMTEwIDU4IEMxMTIgNzQgMTE4IDgyIDEyNyA4OCBDMTIzIDcwIDEyMCA2MCAxMjAgNTAgWiIgZmlsbD0iIzUwRjlENCIvPgogICAgPHBhdGggZD0iTTEyMCAxMTIgQzEzNiAxMzIgMTQ0IDE0MiAxNDQgMTU3IEMxNDQgMTczIDEzMyAxODMgMTIwIDE4MyBDMTA3IDE4MyA5NiAxNzMgOTYgMTU3IEM5NiAxNDMgMTA0IDEzMyAxMTQgMTE5IEMxMTUgMTI4IDExNyAxMzIgMTIyIDEzNiBDMTIwIDEyNiAxMTkgMTIwIDEyMCAxMTIgWiIgZmlsbD0iIzBlMTExNiIvPgogIDwvZz4KICA8dGV4dCB4PSIyMjUiIHk9IjExOCIgZm9udC1mYW1pbHk9IkRlamFWdSBTYW5zLCBBcmlhbCwgc2Fucy1zZXJpZiIgZm9udC1zaXplPSI2MCIgZm9udC13ZWlnaHQ9IjcwMCIgZmlsbD0iI2U2ZWRmMyI+RmlyZVByb2plY3Q8L3RleHQ+CiAgPHRleHQgeD0iMjI3IiB5PSIxNTQiIGZvbnQtZmFtaWx5PSJEZWphVnUgU2FucywgQXJpYWwsIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMjAiIGZpbGw9IiNhOGIyYmQiPkEgcHJvamVjdCwgYSBtaWNyb1ZNLiBGaWxlcywgdGVybWluYWwgYW5kIHBpcGVsaW5lcyw8L3RleHQ+CiAgPHRleHQgeD0iMjI3IiB5PSIxODAiIGZvbnQtZmFtaWx5PSJEZWphVnUgU2FucywgQXJpYWwsIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMjAiIGZpbGw9IiNhOGIyYmQiPmJlaGluZCBvbmUgc2VjdXJlLCB0b2tlbi1hdXRoZW50aWNhdGVkIEFQSS48L3RleHQ+Cjwvc3ZnPgo=
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="240" viewBox="0 0 960 240" role="img" aria-label="FireProject">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0e1116"/>
+      <stop offset="1" stop-color="#161b22"/>
+    </linearGradient>
+  </defs>
+  <rect width="960" height="240" rx="18" fill="url(#bg)"/>
+  <g transform="translate(120 128) scale(0.92) translate(-120 -125)">
+    <path d="M120 50 C150 90 175 112 175 146 C175 180 150 200 120 200 C90 200 65 180 65 146 C65 114 86 86 110 58 C112 74 118 82 127 88 C123 70 120 60 120 50 Z" fill="#50F9D4"/>
+    <path d="M120 112 C136 132 144 142 144 157 C144 173 133 183 120 183 C107 183 96 173 96 157 C96 143 104 133 114 119 C115 128 117 132 122 136 C120 126 119 120 120 112 Z" fill="#0e1116"/>
+  </g>
+  <text x="225" y="118" font-family="DejaVu Sans, Arial, sans-serif" font-size="60" font-weight="700" fill="#e6edf3">FireProject</text>
+  <text x="227" y="154" font-family="DejaVu Sans, Arial, sans-serif" font-size="20" fill="#a8b2bd">A project, a microVM. Files, terminal and pipelines,</text>
+  <text x="227" y="180" font-family="DejaVu Sans, Arial, sans-serif" font-size="20" fill="#a8b2bd">behind one secure, token-authenticated API.</text>
+</svg>

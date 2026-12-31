@@ -1,1 +1,25 @@
-IyEvYmluL3NoCnNldCAtZXUKdW1hc2sgMDc3CnRlc3QgLWMgL2Rldi9rdm0gJiYgdGVzdCAtYyAvZGV2L25ldC90dW4gfHwgeyBlY2hvICdNaXNzaW5nIEtWTSBvciBUVU4nID4mMjsgZXhpdCAxOyB9CmNhc2UgIiRGUF9WTV9ESVNLX0dJQiIgaW4gJyd8KlshMC05XSopIGV4aXQgMjs7IGVzYWMKdGVzdCAiJEZQX1ZNX0RJU0tfR0lCIiAtZ2UgNCAmJiB0ZXN0ICIkRlBfVk1fRElTS19HSUIiIC1sZSAyNTYgfHwgZXhpdCAyCm1rZGlyIC1wIC9kYXRhL3ZtcyAvcnVuL2ZpcmVwcm9qZWN0LXJ1bm5lcgpjaG1vZCA3MDAgL2RhdGEvdm1zCmNobW9kIDc1MCAvcnVuL2ZpcmVwcm9qZWN0LXJ1bm5lcgpjaG93biAwOjEwMDAxIC9ydW4vZmlyZXByb2plY3QtcnVubmVyCiMgQ3JlYXRlIGEgc3BhcnNlIHRlbXBsYXRlIGluIHRoZSBjb250YWluZXIgbGF5ZXIsIG5ldmVyIG1vdW50IGEgcHJvamVjdCB2b2x1bWUuCmltYWdlPS9vcHQvZmlyZXByb2plY3QtYXNzZXRzL3Jvb3Rmcy5leHQ0CmlmIFsgISAtZSAiJGltYWdlIiBdOyB0aGVuCiAgcm0gLXJmIC9idWlsZC1ndWVzdAogIG1rZGlyIC9idWlsZC1ndWVzdAogIHRhciAtLW51bWVyaWMtb3duZXIgLXh6cGYgL2d1ZXN0LnRhci5neiAtQyAvYnVpbGQtZ3Vlc3QKICBta2RpciAtcCAvYnVpbGQtZ3Vlc3QvZGV2IC9idWlsZC1ndWVzdC9wcm9jIC9idWlsZC1ndWVzdC9zeXMKICBjaG1vZCA3NTUgL2J1aWxkLWd1ZXN0IC9idWlsZC1ndWVzdC9kZXYgL2J1aWxkLWd1ZXN0L3Byb2MgL2J1aWxkLWd1ZXN0L3N5cwogIHJtIC1mICIkaW1hZ2UudG1wIgogIHRydW5jYXRlIC1zICIke0ZQX1ZNX0RJU0tfR0lCfUciICIkaW1hZ2UudG1wIgogIG1rZTJmcyAtcSAtdCBleHQ0IC1GIC1kIC9idWlsZC1ndWVzdCAiJGltYWdlLnRtcCIKICBtdiAiJGltYWdlLnRtcCIgIiRpbWFnZSIKICBybSAtcmYgL2J1aWxkLWd1ZXN0CmZpCmV4ZWMgcHl0aG9uIC1tIGZpcmVwcm9qZWN0LnZtX3J1bm5lciAtLXN0b3JhZ2UgL2RhdGEvdm1zIC0tZmlyZWNyYWNrZXIgL29wdC9maXJlcHJvamVjdC1hc3NldHMvZmlyZWNyYWNrZXIgLS1qYWlsZXIgL29wdC9maXJlcHJvamVjdC1hc3NldHMvamFpbGVyIC0tdWlkIDExMDAxIC0tZ2lkIDExMDAxIC0tc29ja2V0LWdpZCAxMDAwMSAtLWNwdXMgIiRGUF9WTV9DUFVTIiAtLW1lbW9yeSAiJEZQX1ZNX01FTU9SWSIgLS1tYXgtdm1zICIkRlBfTUFYX1ZNUyIK
+#!/bin/sh
+set -eu
+umask 077
+test -c /dev/kvm && test -c /dev/net/tun || { echo 'Missing KVM or TUN' >&2; exit 1; }
+case "$FP_VM_DISK_GIB" in ''|*[!0-9]*) exit 2;; esac
+test "$FP_VM_DISK_GIB" -ge 4 && test "$FP_VM_DISK_GIB" -le 256 || exit 2
+mkdir -p /data/vms /run/fireproject-runner
+chmod 700 /data/vms
+chmod 750 /run/fireproject-runner
+chown 0:10001 /run/fireproject-runner
+# Create a sparse template in the container layer, never mount a project volume.
+image=/opt/fireproject-assets/rootfs.ext4
+if [ ! -e "$image" ]; then
+  rm -rf /build-guest
+  mkdir /build-guest
+  tar --numeric-owner -xzpf /guest.tar.gz -C /build-guest
+  mkdir -p /build-guest/dev /build-guest/proc /build-guest/sys
+  chmod 755 /build-guest /build-guest/dev /build-guest/proc /build-guest/sys
+  rm -f "$image.tmp"
+  truncate -s "${FP_VM_DISK_GIB}G" "$image.tmp"
+  mke2fs -q -t ext4 -F -d /build-guest "$image.tmp"
+  mv "$image.tmp" "$image"
+  rm -rf /build-guest
+fi
+exec python -m fireproject.vm_runner --storage /data/vms --firecracker /opt/fireproject-assets/firecracker --jailer /opt/fireproject-assets/jailer --uid 11001 --gid 11001 --socket-gid 10001 --cpus "$FP_VM_CPUS" --memory "$FP_VM_MEMORY" --max-vms "$FP_MAX_VMS"

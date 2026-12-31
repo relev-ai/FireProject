@@ -1,1 +1,178 @@
-IiIiVGhlIG9ubHkgZXhlY3V0aW9uIHBsYW5lIGluIGEgbWljcm9WTS4gTm8gaG9zdCBwYXRocyBvciBob3N0IGNyZWRlbnRpYWxzLiIiIgpmcm9tIF9fZnV0dXJlX18gaW1wb3J0IGFubm90YXRpb25zCmltcG9ydCBhc3luY2lvCmltcG9ydCBpbwppbXBvcnQgb3MKaW1wb3J0IHNodXRpbAppbXBvcnQgc29ja2V0CmltcG9ydCB0YXJmaWxlCmltcG9ydCB0ZW1wZmlsZQppbXBvcnQgdGhyZWFkaW5nCmZyb20gcGF0aGxpYiBpbXBvcnQgUGF0aAppbXBvcnQgdXZpY29ybgpmcm9tIGZhc3RhcGkgaW1wb3J0IFJlcXVlc3QKZnJvbSBmYXN0YXBpLnJlc3BvbnNlcyBpbXBvcnQgSlNPTlJlc3BvbnNlCmZyb20gLm1hbmFnZW1lbnQgaW1wb3J0IGNyZWF0ZV9tYW5hZ2VtZW50X2FwcApmcm9tIC5yZWdpc3RyeSBpbXBvcnQgUHJvamVjdFJlZ2lzdHJ5CmZyb20gLnZtX3Byb3RvY29sIGltcG9ydCBHVUVTVF9QUk9KRUNULCBHVUVTVF9UT0tFTiwgR1VFU1RfUE9SVCwgTUFYX0JPRFksIHJlbGF5CgpXT1JLX0RJUiA9IFBhdGgoJy92YXIvbGliL2ZpcmVwcm9qZWN0L3Byb2plY3RzJykKU1RBVEVfRElSID0gUGF0aCgnL3Zhci9saWIvZmlyZXByb2plY3Qvc3RhdGUnKQoKCmRlZiBjcmVhdGVfZ3Vlc3RfYXBwKHdvcmtfZGlyPVdPUktfRElSLCBzdGF0ZV9kaXI9U1RBVEVfRElSKToKICAgIHdvcmtfZGlyLCBzdGF0ZV9kaXIgPSBQYXRoKHdvcmtfZGlyKSwgUGF0aChzdGF0ZV9kaXIpCiAgICB3b3JrX2Rpci5ta2RpcihwYXJlbnRzPVRydWUsIGV4aXN0X29rPVRydWUpCiAgICBzdGF0ZV9kaXIubWtkaXIocGFyZW50cz1UcnVlLCBleGlzdF9vaz1UcnVlKQogICAgcmVnaXN0cnkgPSBQcm9qZWN0UmVnaXN0cnkod29ya19kaXIsIHN0YXRlX2RpcikKICAgIHRyeToKICAgICAgICByZWdpc3RyeS5nZXRfcHJvamVjdChHVUVTVF9QUk9KRUNUKQogICAgZXhjZXB0IEV4Y2VwdGlvbiBhcyBleGM6CiAgICAgICAgZnJvbSAuZXJyb3JzIGltcG9ydCBOb3RGb3VuZAogICAgICAgIGlmIG5vdCBpc2luc3RhbmNlKGV4YywgTm90Rm91bmQpOgogICAgICAgICAgICByYWlzZQogICAgICAgIHJlZ2lzdHJ5LmNyZWF0ZV9wcm9qZWN0KEdVRVNUX1BST0pFQ1QsICdXb3Jrc3BhY2UnLCBHVUVTVF9QUk9KRUNULCBUcnVlKQogICAgbWFya2VyID0gc3RhdGVfZGlyIC8gJ3NlZWQtY29tcGxldGUnCiAgICBhcHAgPSBjcmVhdGVfbWFuYWdlbWVudF9hcHAocmVnaXN0cnksIEdVRVNUX1RPS0VOLCBndWVzdF9wcm9qZWN0X2lkPUdVRVNUX1BST0pFQ1QpCiAgICBzZWVkX2xvY2sgPSBhc3luY2lvLkxvY2soKQogICAgcGVuZGluZyA9IHdvcmtfZGlyIC8gJy5zZWVkLXBlbmRpbmcnCiAgICB0YXJnZXQgPSB3b3JrX2RpciAvIEdVRVNUX1BST0pFQ1QKCiAgICBkZWYgZmluaXNoX2ltcG9ydCgpOgogICAgICAgICMgQSBjb21taXR0ZWQgc3RhZ2luZyBkaXJlY3RvcnkgaXMgdGhlIHJlY292ZXJ5IGpvdXJuYWwuIEVhY2ggcmVuYW1lCiAgICAgICAgIyBjb25zdW1lcyBvbmUgZW50cnksIHNvIGEgcmVib290IGNhbiByZXBlYXQgdGhpcyB3aXRob3V0IG92ZXJ3cml0aW5nLgogICAgICAgIHdvcmtzcGFjZSA9IHBlbmRpbmcgLyAnd29ya3NwYWNlJwogICAgICAgIGlmIHdvcmtzcGFjZS5leGlzdHMoKToKICAgICAgICAgICAgaWYgdGFyZ2V0LmV4aXN0cygpOgogICAgICAgICAgICAgICAgaWYgYW55KHRhcmdldC5pdGVyZGlyKCkpOgogICAgICAgICAgICAgICAgICAgIHJhaXNlIFZhbHVlRXJyb3IoJ0ltcG9ydCB0YXJnZXQgY29udGFpbnMgZmlsZXMnKQogICAgICAgICAgICAgICAgdGFyZ2V0LnJtZGlyKCkKICAgICAgICAgICAgd29ya3NwYWNlLnJlcGxhY2UodGFyZ2V0KQogICAgICAgIGlmIG5vdCB0YXJnZXQuaXNfZGlyKCk6CiAgICAgICAgICAgIHJhaXNlIFZhbHVlRXJyb3IoJ1dvcmtzcGFjZSBpbXBvcnQgbWlzc2luZycpCiAgICAgICAgaGlzdG9yeSA9IHBlbmRpbmcgLyAnaGlzdG9yeS5zcWxpdGUzJwogICAgICAgIGlmIGhpc3RvcnkuaXNfZmlsZSgpOgogICAgICAgICAgICBkZXN0ID0gc3RhdGVfZGlyIC8gJ3Byb2plY3RzJyAvIEdVRVNUX1BST0pFQ1QgLyAnaGlzdG9yeS5zcWxpdGUzJwogICAgICAgICAgICBkZXN0LnBhcmVudC5ta2RpcihwYXJlbnRzPVRydWUsIGV4aXN0X29rPVRydWUpCiAgICAgICAgICAgIGhpc3RvcnkucmVwbGFjZShkZXN0KQogICAgICAgIHdpdGggbWFya2VyLm9wZW4oJ2FiJykgYXMgZmlsZToKICAgICAgICAgICAgZmlsZS5mbHVzaCgpCiAgICAgICAgICAgIG9zLmZzeW5jKGZpbGUuZmlsZW5vKCkpCiAgICAgICAgc2h1dGlsLnJtdHJlZShwZW5kaW5nLCBpZ25vcmVfZXJyb3JzPVRydWUpCgogICAgaWYgcGVuZGluZy5pc19kaXIoKSBhbmQgbm90IG1hcmtlci5leGlzdHMoKToKICAgICAgICBmaW5pc2hfaW1wb3J0KCkKCiAgICBAYXBwLm1pZGRsZXdhcmUoJ2h0dHAnKQogICAgYXN5bmMgZGVmIHJlcXVpcmVfc2VlZChyZXF1ZXN0LCBjYWxsX25leHQpOgogICAgICAgIGlmIHJlcXVlc3QudXJsLnBhdGguc3RhcnRzd2l0aCgoJy9hZG1pbi9hcGkvdjEvcHJvamVjdHMvJywgJy9hcGkvdjEvJykpIGFuZCBub3QgbWFya2VyLmV4aXN0cygpOgogICAgICAgICAgICByZXR1cm4gSlNPTlJlc3BvbnNlKHsnbWVzc2FnZSc6ICdQcm9qZWN0IGltcG9ydCBpcyBub3QgY29tcGxldGUnfSwgNDA5KQogICAgICAgIHJldHVybiBhd2FpdCBjYWxsX25leHQocmVxdWVzdCkKCiAgICBAYXBwLmdldCgnL2ludGVybmFsL3NlZWQtc3RhdHVzJywgaW5jbHVkZV9pbl9zY2hlbWE9RmFsc2UpCiAgICBhc3luYyBkZWYgc2VlZF9zdGF0dXMoKToKICAgICAgICByZXR1cm4geydzZWVkZWQnOiBtYXJrZXIuZXhpc3RzKCl9CgogICAgQGFwcC5wb3N0KCcvaW50ZXJuYWwvc2VlZCcsIGluY2x1ZGVfaW5fc2NoZW1hPUZhbHNlKQogICAgYXN5bmMgZGVmIHNlZWQocmVxdWVzdDogUmVxdWVzdCk6CiAgICAgICAgIyBBY2Nlc3NpYmxlIG9ubHkgdmlhIGxvY2FsaG9zdC92c29jayBpbiB0aGUgZ3Vlc3QuIFRoZSBzZWVkIGlzIGEgb25lLXRpbWUgY29weS4KICAgICAgICBpZiByZXF1ZXN0LmhlYWRlcnMuZ2V0KCdhdXRob3JpemF0aW9uJykgIT0gJ0JlYXJlciAnICsgR1VFU1RfVE9LRU46CiAgICAgICAgICAgIHJldHVybiBKU09OUmVzcG9uc2UoeydtZXNzYWdlJzogJ1VuYXV0aG9yaXplZCd9LCA0MDEpCiAgICAgICAgYXN5bmMgd2l0aCBzZWVkX2xvY2s6CiAgICAgICAgICAgIGlmIG1hcmtlci5leGlzdHMoKToKICAgICAgICAgICAgICAgIHJldHVybiB7J3NlZWRlZCc6IFRydWV9CiAgICAgICAgICAgIGRhdGEgPSBieXRlYXJyYXkoKQogICAgICAgICAgICBhc3luYyBmb3IgY2h1bmsgaW4gcmVxdWVzdC5zdHJlYW0oKToKICAgICAgICAgICAgICAgIGlmIGxlbihkYXRhKSArIGxlbihjaHVuaykgPiBNQVhfQk9EWToKICAgICAgICAgICAgICAgICAgICByZXR1cm4gSlNPTlJlc3BvbnNlKHsnbWVzc2FnZSc6ICdJbXBvcnQgZXhjZWVkcyA3MiBNaUInfSwgNDEzKQogICAgICAgICAgICAgICAgZGF0YS5leHRlbmQoY2h1bmspCiAgICAgICAgICAgIGlmIHBlbmRpbmcuaXNfZGlyKCk6CiAgICAgICAgICAgICAgICB0cnk6CiAgICAgICAgICAgICAgICAgICAgZmluaXNoX2ltcG9ydCgpCiAgICAgICAgICAgICAgICAgICAgcmV0dXJuIHsnc2VlZGVkJzogVHJ1ZX0KICAgICAgICAgICAgICAgIGV4Y2VwdCAoVmFsdWVFcnJvciwgT1NFcnJvcik6CiAgICAgICAgICAgICAgICAgICAgcmV0dXJuIEpTT05SZXNwb25zZSh7J21lc3NhZ2UnOiAnUGVuZGluZyBpbXBvcnQgY2Fubm90IGJlIHJlY292ZXJlZCd9LCA0MDkpCiAgICAgICAgICAgIGlmIGFueSh0YXJnZXQuaXRlcmRpcigpKToKICAgICAgICAgICAgICAgIHJldHVybiBKU09OUmVzcG9uc2UoeydtZXNzYWdlJzogJ0ltcG9ydCB0YXJnZXQgaXMgbm90IGVtcHR5OyByZWZ1c2luZyBvdmVyd3JpdGUnfSwgNDA5KQogICAgICAgICAgICBzdGFnaW5nID0gUGF0aCh0ZW1wZmlsZS5ta2R0ZW1wKHByZWZpeD0nLnNlZWQtJywgZGlyPXdvcmtfZGlyKSkKICAgICAgICAgICAgdHJ5OgogICAgICAgICAgICAgICAgd29ya3NwYWNlX3N0YWdlID0gc3RhZ2luZyAvICd3b3Jrc3BhY2UnCiAgICAgICAgICAgICAgICB3b3Jrc3BhY2Vfc3RhZ2UubWtkaXIoKQogICAgICAgICAgICAgICAgd2l0aCB0YXJmaWxlLm9wZW4oZmlsZW9iaj1pby5CeXRlc0lPKGRhdGEpLCBtb2RlPSdyOicpIGFzIGFyY2hpdmU6CiAgICAgICAgICAgICAgICAgICAgc2VlbiA9IHNldCgpCiAgICAgICAgICAgICAgICAgICAgdG90YWwgPSAwCiAgICAgICAgICAgICAgICAgICAgZm9yIG1lbWJlciBpbiBhcmNoaXZlOgogICAgICAgICAgICAgICAgICAgICAgICByZWwgPSBQYXRoKG1lbWJlci5uYW1lKQogICAgICAgICAgICAgICAgICAgICAgICBpZiAocmVsLmlzX2Fic29sdXRlKCkgb3IgJy4uJyBpbiByZWwucGFydHMgb3Igbm90IHJlbC5wYXJ0cyBvcgogICAgICAgICAgICAgICAgICAgICAgICAgICAgbWVtYmVyLm5hbWUgaW4gc2VlbiBvciBub3QgKG1lbWJlci5pc2ZpbGUoKSBvciBtZW1iZXIuaXNkaXIoKSkpOgogICAgICAgICAgICAgICAgICAgICAgICAgICAgcmFpc2UgVmFsdWVFcnJvcignVW5zYWZlIGFyY2hpdmUgbWVtYmVyJykKICAgICAgICAgICAgICAgICAgICAgICAgc2Vlbi5hZGQobWVtYmVyLm5hbWUpCiAgICAgICAgICAgICAgICAgICAgICAgIHRvdGFsICs9IG1lbWJlci5zaXplCiAgICAgICAgICAgICAgICAgICAgICAgIGlmIHRvdGFsID4gTUFYX0JPRFkgb3IgbGVuKHNlZW4pID4gMjAwMDA6CiAgICAgICAgICAgICAgICAgICAgICAgICAgICByYWlzZSBWYWx1ZUVycm9yKCdJbXBvcnQgbGltaXRzIGV4Y2VlZGVkJykKICAgICAgICAgICAgICAgICAgICAgICAgIyBFeHRyYWN0IG9ubHkgcGxhaW4gZmlsZXMgYW5kIGRpcmVjdG9yaWVzLCB3aXRob3V0IGFyY2hpdmVkIG93bmVyc2hpcC4KICAgICAgICAgICAgICAgICAgICAgICAgaWYgcmVsLnBhcnRzWzBdICE9ICd3b3Jrc3BhY2UnIGFuZCBub3QgKHJlbC5hc19wb3NpeCgpID09ICdoaXN0b3J5LnNxbGl0ZTMnIGFuZCBtZW1iZXIuaXNmaWxlKCkpOgogICAgICAgICAgICAgICAgICAgICAgICAgICAgcmFpc2UgVmFsdWVFcnJvcignVW5leHBlY3RlZCBpbXBvcnQgZW50cnknKQogICAgICAgICAgICAgICAgICAgICAgICBvdXQgPSBzdGFnaW5nIC8gcmVsCiAgICAgICAgICAgICAgICAgICAgICAgIGlmIG1lbWJlci5pc2RpcigpOgogICAgICAgICAgICAgICAgICAgICAgICAgICAgb3V0Lm1rZGlyKHBhcmVudHM9VHJ1ZSwgZXhpc3Rfb2s9VHJ1ZSkKICAgICAgICAgICAgICAgICAgICAgICAgZWxzZToKICAgICAgICAgICAgICAgICAgICAgICAgICAgIG91dC5wYXJlbnQubWtkaXIocGFyZW50cz1UcnVlLCBleGlzdF9vaz1UcnVlKQogICAgICAgICAgICAgICAgICAgICAgICAgICAgd2l0aCBhcmNoaXZlLmV4dHJhY3RmaWxlKG1lbWJlcikgYXMgc3JjLCBvdXQub3BlbigneGInKSBhcyBkc3Q6CiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgc2h1dGlsLmNvcHlmaWxlb2JqKHNyYywgZHN0LCA2NTUzNikKICAgICAgICAgICAgICAgICAgICAgICAgICAgIG91dC5jaG1vZCgwbzcwMCBpZiBtZW1iZXIubW9kZSAmIDBvMTExIGVsc2UgMG82MDApCiAgICAgICAgICAgICAgICAjIENvbW1pdCBzdGFnaW5nIHRvIGEgcmVjb3ZlcmFibGUgbG9jYXRpb24sIHRoZW4gY29tcGxldGUgZWFjaCByZW5hbWUuCiAgICAgICAgICAgICAgICBzdGFnaW5nLnJlcGxhY2UocGVuZGluZykKICAgICAgICAgICAgICAgIGZpbmlzaF9pbXBvcnQoKQogICAgICAgICAgICAgICAgcmV0dXJuIHsnc2VlZGVkJzogVHJ1ZX0KICAgICAgICAgICAgZXhjZXB0IChWYWx1ZUVycm9yLCBPU0Vycm9yLCB0YXJmaWxlLlRhckVycm9yKToKICAgICAgICAgICAgICAgIGlmIG5vdCB0YXJnZXQuZXhpc3RzKCk6CiAgICAgICAgICAgICAgICAgICAgdGFyZ2V0Lm1rZGlyKCkKICAgICAgICAgICAgICAgIHJldHVybiBKU09OUmVzcG9uc2UoeydtZXNzYWdlJzogJ0ltcG9ydCBmYWlsZWQ7IHZlcmlmeSBzb3VyY2UgYW5kIGF2YWlsYWJsZSBkaXNrIHNwYWNlJ30sIDQwMCkKICAgICAgICAgICAgZmluYWxseToKICAgICAgICAgICAgICAgIHNodXRpbC5ybXRyZWUoc3RhZ2luZywgaWdub3JlX2Vycm9ycz1UcnVlKQogICAgcmV0dXJuIGFwcAoKCmRlZiB2c29ja19icmlkZ2UoKToKICAgICIiIk9ubHkgYWNjZXB0IGhvc3QtaW5pdGlhdGVkIHZzb2NrIGNvbm5lY3Rpb25zOyBmb3J3YXJkIHRvIGluLWd1ZXN0IGxvb3BiYWNrLiIiIgogICAgbGlzdGVuZXIgPSBzb2NrZXQuc29ja2V0KHNvY2tldC5BRl9WU09DSywgc29ja2V0LlNPQ0tfU1RSRUFNKQogICAgbGlzdGVuZXIuYmluZCgoc29ja2V0LlZNQUREUl9DSURfQU5ZLCBHVUVTVF9QT1JUKSkKICAgIGxpc3RlbmVyLmxpc3Rlbig2NCkKICAgIHNsb3RzID0gdGhyZWFkaW5nLkJvdW5kZWRTZW1hcGhvcmUoNjQpCiAgICBkZWYgaGFuZGxlKGNvbm4pOgogICAgICAgIHRyeToKICAgICAgICAgICAgd2l0aCBjb25uLCBzb2NrZXQuY3JlYXRlX2Nvbm5lY3Rpb24oKCcxMjcuMC4wLjEnLCBHVUVTVF9QT1JUKSwgdGltZW91dD01KSBhcyBsb2NhbDoKICAgICAgICAgICAgICAgIGxvY2FsLnNldHRpbWVvdXQoMzcwMCkKICAgICAgICAgICAgICAgIGNvbm4uc2V0dGltZW91dCgzNzAwKQogICAgICAgICAgICAgICAgcmVsYXkoY29ubiwgbG9jYWwpCiAgICAgICAgZXhjZXB0IE9TRXJyb3I6CiAgICAgICAgICAgIHBhc3MKICAgICAgICBmaW5hbGx5OgogICAgICAgICAgICBzbG90cy5yZWxlYXNlKCkKICAgIHdoaWxlIFRydWU6CiAgICAgICAgY29ubiwgYWRkciA9IGxpc3RlbmVyLmFjY2VwdCgpCiAgICAgICAgaWYgYWRkclswXSAhPSBzb2NrZXQuVk1BRERSX0NJRF9IT1NUIG9yIG5vdCBzbG90cy5hY3F1aXJlKEZhbHNlKToKICAgICAgICAgICAgY29ubi5jbG9zZSgpCiAgICAgICAgICAgIGNvbnRpbnVlCiAgICAgICAgdGhyZWFkaW5nLlRocmVhZCh0YXJnZXQ9aGFuZGxlLCBhcmdzPShjb25uLCksIGRhZW1vbj1UcnVlKS5zdGFydCgpCgoKZGVmIG1haW4oKToKICAgIG9zLmVudmlyb25bJ0ZQX0VOQUJMRV9URVJNSU5BTCddID0gJzEnCiAgICBhcHAgPSBjcmVhdGVfZ3Vlc3RfYXBwKCkKICAgIHNlcnZlciA9IHV2aWNvcm4uU2VydmVyKHV2aWNvcm4uQ29uZmlnKGFwcCwgaG9zdD0nMTI3LjAuMC4xJywgcG9ydD1HVUVTVF9QT1JULAogICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICBhY2Nlc3NfbG9nPUZhbHNlLCB3c19tYXhfc2l6ZT0xMDI0KjEwMjQsCiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIGxpbWl0X2NvbmN1cnJlbmN5PTY0KSkKICAgIGRlZiBicmlkZ2Vfd2hlbl9yZWFkeSgpOgogICAgICAgIGltcG9ydCB0aW1lCiAgICAgICAgd2hpbGUgbm90IHNlcnZlci5zdGFydGVkIGFuZCBub3Qgc2VydmVyLnNob3VsZF9leGl0OgogICAgICAgICAgICB0aW1lLnNsZWVwKC4xKQogICAgICAgIGlmIHNlcnZlci5zdGFydGVkOgogICAgICAgICAgICB2c29ja19icmlkZ2UoKQogICAgdGhyZWFkaW5nLlRocmVhZCh0YXJnZXQ9YnJpZGdlX3doZW5fcmVhZHksIGRhZW1vbj1UcnVlKS5zdGFydCgpCiAgICBzZXJ2ZXIucnVuKCkKCgppZiBfX25hbWVfXyA9PSAnX19tYWluX18nOgogICAgbWFpbigpCg==
+"""The only execution plane in a microVM. No host paths or host credentials."""
+from __future__ import annotations
+import asyncio
+import io
+import os
+import shutil
+import socket
+import tarfile
+import tempfile
+import threading
+from pathlib import Path
+import uvicorn
+from fastapi import Request
+from fastapi.responses import JSONResponse
+from .management import create_management_app
+from .registry import ProjectRegistry
+from .vm_protocol import GUEST_PROJECT, GUEST_TOKEN, GUEST_PORT, MAX_BODY, relay
+
+WORK_DIR = Path('/var/lib/fireproject/projects')
+STATE_DIR = Path('/var/lib/fireproject/state')
+
+
+def create_guest_app(work_dir=WORK_DIR, state_dir=STATE_DIR):
+    work_dir, state_dir = Path(work_dir), Path(state_dir)
+    work_dir.mkdir(parents=True, exist_ok=True)
+    state_dir.mkdir(parents=True, exist_ok=True)
+    registry = ProjectRegistry(work_dir, state_dir)
+    try:
+        registry.get_project(GUEST_PROJECT)
+    except Exception as exc:
+        from .errors import NotFound
+        if not isinstance(exc, NotFound):
+            raise
+        registry.create_project(GUEST_PROJECT, 'Workspace', GUEST_PROJECT, True)
+    marker = state_dir / 'seed-complete'
+    app = create_management_app(registry, GUEST_TOKEN, guest_project_id=GUEST_PROJECT)
+    seed_lock = asyncio.Lock()
+    pending = work_dir / '.seed-pending'
+    target = work_dir / GUEST_PROJECT
+
+    def finish_import():
+        # A committed staging directory is the recovery journal. Each rename
+        # consumes one entry, so a reboot can repeat this without overwriting.
+        workspace = pending / 'workspace'
+        if workspace.exists():
+            if target.exists():
+                if any(target.iterdir()):
+                    raise ValueError('Import target contains files')
+                target.rmdir()
+            workspace.replace(target)
+        if not target.is_dir():
+            raise ValueError('Workspace import missing')
+        history = pending / 'history.sqlite3'
+        if history.is_file():
+            dest = state_dir / 'projects' / GUEST_PROJECT / 'history.sqlite3'
+            dest.parent.mkdir(parents=True, exist_ok=True)
+            history.replace(dest)
+        with marker.open('ab') as file:
+            file.flush()
+            os.fsync(file.fileno())
+        shutil.rmtree(pending, ignore_errors=True)
+
+    if pending.is_dir() and not marker.exists():
+        finish_import()
+
+    @app.middleware('http')
+    async def require_seed(request, call_next):
+        if request.url.path.startswith(('/admin/api/v1/projects/', '/api/v1/')) and not marker.exists():
+            return JSONResponse({'message': 'Project import is not complete'}, 409)
+        return await call_next(request)
+
+    @app.get('/internal/seed-status', include_in_schema=False)
+    async def seed_status():
+        return {'seeded': marker.exists()}
+
+    @app.post('/internal/seed', include_in_schema=False)
+    async def seed(request: Request):
+        # Accessible only via localhost/vsock in the guest. The seed is a one-time copy.
+        if request.headers.get('authorization') != 'Bearer ' + GUEST_TOKEN:
+            return JSONResponse({'message': 'Unauthorized'}, 401)
+        async with seed_lock:
+            if marker.exists():
+                return {'seeded': True}
+            data = bytearray()
+            async for chunk in request.stream():
+                if len(data) + len(chunk) > MAX_BODY:
+                    return JSONResponse({'message': 'Import exceeds 72 MiB'}, 413)
+                data.extend(chunk)
+            if pending.is_dir():
+                try:
+                    finish_import()
+                    return {'seeded': True}
+                except (ValueError, OSError):
+                    return JSONResponse({'message': 'Pending import cannot be recovered'}, 409)
+            if any(target.iterdir()):
+                return JSONResponse({'message': 'Import target is not empty; refusing overwrite'}, 409)
+            staging = Path(tempfile.mkdtemp(prefix='.seed-', dir=work_dir))
+            try:
+                workspace_stage = staging / 'workspace'
+                workspace_stage.mkdir()
+                with tarfile.open(fileobj=io.BytesIO(data), mode='r:') as archive:
+                    seen = set()
+                    total = 0
+                    for member in archive:
+                        rel = Path(member.name)
+                        if (rel.is_absolute() or '..' in rel.parts or not rel.parts or
+                            member.name in seen or not (member.isfile() or member.isdir())):
+                            raise ValueError('Unsafe archive member')
+                        seen.add(member.name)
+                        total += member.size
+                        if total > MAX_BODY or len(seen) > 20000:
+                            raise ValueError('Import limits exceeded')
+                        # Extract only plain files and directories, without archived ownership.
+                        if rel.parts[0] != 'workspace' and not (rel.as_posix() == 'history.sqlite3' and member.isfile()):
+                            raise ValueError('Unexpected import entry')
+                        out = staging / rel
+                        if member.isdir():
+                            out.mkdir(parents=True, exist_ok=True)
+                        else:
+                            out.parent.mkdir(parents=True, exist_ok=True)
+                            with archive.extractfile(member) as src, out.open('xb') as dst:
+                                shutil.copyfileobj(src, dst, 65536)
+                            out.chmod(0o700 if member.mode & 0o111 else 0o600)
+                # Commit staging to a recoverable location, then complete each rename.
+                staging.replace(pending)
+                finish_import()
+                return {'seeded': True}
+            except (ValueError, OSError, tarfile.TarError):
+                if not target.exists():
+                    target.mkdir()
+                return JSONResponse({'message': 'Import failed; verify source and available disk space'}, 400)
+            finally:
+                shutil.rmtree(staging, ignore_errors=True)
+    return app
+
+
+def vsock_bridge():
+    """Only accept host-initiated vsock connections; forward to in-guest loopback."""
+    listener = socket.socket(socket.AF_VSOCK, socket.SOCK_STREAM)
+    listener.bind((socket.VMADDR_CID_ANY, GUEST_PORT))
+    listener.listen(64)
+    slots = threading.BoundedSemaphore(64)
+    def handle(conn):
+        try:
+            with conn, socket.create_connection(('127.0.0.1', GUEST_PORT), timeout=5) as local:
+                local.settimeout(3700)
+                conn.settimeout(3700)
+                relay(conn, local)
+        except OSError:
+            pass
+        finally:
+            slots.release()
+    while True:
+        conn, addr = listener.accept()
+        if addr[0] != socket.VMADDR_CID_HOST or not slots.acquire(False):
+            conn.close()
+            continue
+        threading.Thread(target=handle, args=(conn,), daemon=True).start()
+
+
+def main():
+    os.environ['FP_ENABLE_TERMINAL'] = '1'
+    app = create_guest_app()
+    server = uvicorn.Server(uvicorn.Config(app, host='127.0.0.1', port=GUEST_PORT,
+                                          access_log=False, ws_max_size=1024*1024,
+                                          limit_concurrency=64))
+    def bridge_when_ready():
+        import time
+        while not server.started and not server.should_exit:
+            time.sleep(.1)
+        if server.started:
+            vsock_bridge()
+    threading.Thread(target=bridge_when_ready, daemon=True).start()
+    server.run()
+
+
+if __name__ == '__main__':
+    main()

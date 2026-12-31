@@ -1,1 +1,183 @@
-IiIidjAuMTA6IHBhcmFsbGVsIERBRyBhbmQgdHlwZWQgZGF0YSB0cmFuc2ZlciByZWdyZXNzaW9uIHRlc3RzLiIiIgppbXBvcnQgc3lzCmltcG9ydCB0aW1lCmltcG9ydCBweXRlc3QKZnJvbSBmaXJlcHJvamVjdCBpbXBvcnQgUHJvamVjdFNlcnZpY2UKZnJvbSBmaXJlcHJvamVjdC5lcnJvcnMgaW1wb3J0IEludmFsaWRPcGVyYXRpb24KCkBweXRlc3QuZml4dHVyZQpkZWYgc3ZjKHRtcF9wYXRoKToKICAgIHJvb3Q9dG1wX3BhdGgvJ3Byb2plY3QnO3Jvb3QubWtkaXIoKQogICAgcmV0dXJuIFByb2plY3RTZXJ2aWNlKHJvb3QsdG1wX3BhdGgvJ3N0YXRlLnNxbGl0ZTMnLHtzeXMuZXhlY3V0YWJsZSwnYmFzaCcsJ3B5dGhvbid9KQoKQHB5dGVzdC5tYXJrLmFzeW5jaW8KYXN5bmMgZGVmIHRlc3RfcGFyYWxsZWxfZmFub3V0X2pvaW4oc3ZjKToKICAgIHN2Yy5jcmVhdGVfcGlwZWxpbmUoJycnaWQ6IGZhbm91dAptYXhfcGFyYWxsZWxfc3RlcHM6IDIKb3V0cHV0czoKICB0b3RhbDoKICAgIHR5cGU6IGludGVnZXIKICAgIGZyb206ICIke3sgc3RlcHMuam9pbi5vdXRwdXRzLnRvdGFsIH19IgpzdGVwczoKICAtIGlkOiBhCiAgICBzY3JpcHQ6IHwKICAgICAgZGF0ZSArJXMlTgogICAgICBzbGVlcCAwLjUKICAgICAgZWNobyAneyJhbW91bnQiOiA4fScgPiAiJEZQX09VVFBVVF9GSUxFIgogICAgb3V0cHV0czoKICAgICAgYW1vdW50OiB7dHlwZTogaW50ZWdlcn0KICAgIGRlcGVuZHNfb246IFtdCiAgLSBpZDogYgogICAgc2NyaXB0OiB8CiAgICAgIGRhdGUgKyVzJU4KICAgICAgc2xlZXAgMC41CiAgICAgIGVjaG8gJ3siYW1vdW50IjogNX0nID4gIiRGUF9PVVRQVVRfRklMRSIKICAgIG91dHB1dHM6CiAgICAgIGFtb3VudDoge3R5cGU6IGludGVnZXJ9CiAgICBkZXBlbmRzX29uOiBbXQogIC0gaWQ6IGpvaW4KICAgIHJ1bjogcHl0aG9uCiAgICBhcmdzOgogICAgICAtIC1jCiAgICAgIC0gImltcG9ydCBzeXMsanNvbixvcztvcGVuKG9zLmVudmlyb25bJ0ZQX09VVFBVVF9GSUxFJ10sJ3cnKS53cml0ZShqc29uLmR1bXBzKHsndG90YWwnOmludChzeXMuYXJndlsxXSkraW50KHN5cy5hcmd2WzJdKX0pKSIKICAgICAgLSAiJHt7IHN0ZXBzLmEub3V0cHV0cy5hbW91bnQgfX0iCiAgICAgIC0gIiR7eyBzdGVwcy5iLm91dHB1dHMuYW1vdW50IH19IgogICAgZGVwZW5kc19vbjogW2EsYl0KICAgIG91dHB1dHM6CiAgICAgIHRvdGFsOiB7dHlwZTogaW50ZWdlcn0KJycnKQogICAgdD10aW1lLm1vbm90b25pYygpCiAgICBqb2I9YXdhaXQgc3ZjLndhaXRfam9iKHN2Yy5ydW5fcGlwZWxpbmUoJ2Zhbm91dCcpWydpZCddLDEwKQogICAgZWxhcHNlZD10aW1lLm1vbm90b25pYygpLXQKICAgIGFzc2VydCBqb2JbJ3N0YXR1cyddPT0nc3VjY2VlZGVkJyxqb2IKICAgIGFzc2VydCBqb2JbJ291dHB1dHMnXT09eyd0b3RhbCc6MTN9CiAgICBhc3NlcnQgam9iWydzdGVwcyddWydqb2luJ11bJ291dHB1dHMnXT09eyd0b3RhbCc6MTN9CiAgICBhX3N0YXJ0PWludChqb2JbJ3N0ZXBzJ11bJ2EnXVsnc3Rkb3V0J10uc3RyaXAoKSkKICAgIGJfc3RhcnQ9aW50KGpvYlsnc3RlcHMnXVsnYiddWydzdGRvdXQnXS5zdHJpcCgpKQogICAgYXNzZXJ0IGFicyhhX3N0YXJ0LWJfc3RhcnQpIDwgMzUwXzAwMF8wMDAsIChhX3N0YXJ0LGJfc3RhcnQsZWxhcHNlZCkKCkBweXRlc3QubWFyay5hc3luY2lvCmFzeW5jIGRlZiB0ZXN0X3NlcmlhbF9ieV9kZWZhdWx0KHN2Yyk6CiAgICBzdmMuY3JlYXRlX3BpcGVsaW5lKCcnJ2lkOiBzZXJpYWwKc3RlcHM6CiAgLSBpZDogZmlyc3QKICAgIHNjcmlwdDogc2xlZXAgMC4zNQogICAgZGVwZW5kc19vbjogW10KICAtIGlkOiBzZWNvbmQKICAgIHNjcmlwdDogc2xlZXAgMC4zNQogICAgZGVwZW5kc19vbjogW10KJycnKQogICAgdD10aW1lLm1vbm90b25pYygpCiAgICBqb2I9YXdhaXQgc3ZjLndhaXRfam9iKHN2Yy5ydW5fcGlwZWxpbmUoJ3NlcmlhbCcpWydpZCddLDEwKQogICAgYXNzZXJ0IGpvYlsnc3RhdHVzJ109PSdzdWNjZWVkZWQnLGpvYgogICAgYXNzZXJ0IHRpbWUubW9ub3RvbmljKCktdCA+PSAuNjUKCkBweXRlc3QubWFyay5hc3luY2lvCmFzeW5jIGRlZiB0ZXN0X3R5cGVkX2lucHV0c19kZWZhdWx0c19hbmRfY2hpbGRfb3V0cHV0cyhzdmMpOgogICAgc3ZjLmNyZWF0ZV9waXBlbGluZSgnJydpZDogY2hpbGR0eXBlZAp2aXNpYmlsaXR5OiBpbnRlcm5hbAppbnB1dHM6CiAgd2hvOiB7dHlwZTogc3RyaW5nLCByZXF1aXJlZDogdHJ1ZX0Kb3V0cHV0czoKICB2YWx1ZToge3R5cGU6IHN0cmluZywgZnJvbTogIiR7eyBzdGVwcy5lY2hvLm91dHB1dHMudmFsdWUgfX0ifQpzdGVwczoKICAtIGlkOiBlY2hvCiAgICBzY3JpcHQ6ICdwcmludGYgIntcXCJ2YWx1ZVxcIjogXFwiJXNcXCJ9IiAiJFdITyIgPiAiJEZQX09VVFBVVF9GSUxFIicKICAgIGVudjoKICAgICAgV0hPOiAiJHt7IGlucHV0cy53aG8gfX0iCiAgICBvdXRwdXRzOgogICAgICB2YWx1ZToge3R5cGU6IHN0cmluZ30KJycnKQogICAgc3ZjLmNyZWF0ZV9waXBlbGluZSgnJydpZDogcGFyZW50dHlwZWQKaW5wdXRzOgogIG5hbWU6IHt0eXBlOiBzdHJpbmcsIGRlZmF1bHQ6IEFsaWNlfQpvdXRwdXRzOgogIGdyZWV0aW5nOiB7dHlwZTogc3RyaW5nLCBmcm9tOiAiJHt7IHN0ZXBzLmNoaWxkLm91dHB1dHMudmFsdWUgfX0ifQpzdGVwczoKICAtIGlkOiBjaGlsZAogICAgcGlwZWxpbmU6IGNoaWxkdHlwZWQKICAgIGlucHV0czoKICAgICAgd2hvOiAiJHt7IGlucHV0cy5uYW1lIH19IgonJycpCiAgICBqb2I9YXdhaXQgc3ZjLndhaXRfam9iKHN2Yy5ydW5fcGlwZWxpbmUoJ3BhcmVudHR5cGVkJylbJ2lkJ10sMTApCiAgICBhc3NlcnQgam9iWydzdGF0dXMnXT09J3N1Y2NlZWRlZCcsam9iCiAgICBhc3NlcnQgam9iWydvdXRwdXRzJ109PXsnZ3JlZXRpbmcnOidBbGljZSd9CiAgICBhc3NlcnQgam9iWydzdGVwcyddWydjaGlsZCddWydvdXRwdXRzJ109PXsndmFsdWUnOidBbGljZSd9CgpAcHl0ZXN0Lm1hcmsuYXN5bmNpbwphc3luYyBkZWYgdGVzdF9vdXRwdXRfdHlwZV9mYWlsdXJlKHN2Yyk6CiAgICBzdmMuY3JlYXRlX3BpcGVsaW5lKCcnJ2lkOiB3cm9uZwpzdGVwczoKICAtIGlkOiB4CiAgICBzY3JpcHQ6IGVjaG8gJ3siYW5zd2VyIjoiYmFkIn0nID4gIiRGUF9PVVRQVVRfRklMRSIKICAgIG91dHB1dHM6CiAgICAgIGFuc3dlcjoge3R5cGU6IGludGVnZXJ9CicnJykKICAgIGpvYj1hd2FpdCBzdmMud2FpdF9qb2Ioc3ZjLnJ1bl9waXBlbGluZSgnd3JvbmcnKVsnaWQnXSwxMCkKICAgIGFzc2VydCBqb2JbJ3N0YXR1cyddPT0nZmFpbGVkJwogICAgYXNzZXJ0ICdJbnZhbGlkIG91dHB1dCB0eXBlJyBpbiBqb2JbJ2Vycm9yJ10KCkBweXRlc3QubWFyay5hc3luY2lvCmFzeW5jIGRlZiB0ZXN0X2lucHV0X3ZhbGlkYXRpb24oc3ZjKToKICAgIHN2Yy5jcmVhdGVfcGlwZWxpbmUoJycnaWQ6IHR5cGVkCmlucHV0czoKICBjb3VudDoge3R5cGU6IGludGVnZXIsIHJlcXVpcmVkOiB0cnVlfQpzdGVwczoKICAtIGlkOiB4CiAgICBzY3JpcHQ6IGVjaG8gaGVsbG8KJycnKQogICAgd2l0aCBweXRlc3QucmFpc2VzKEludmFsaWRPcGVyYXRpb24sbWF0Y2g9J3JlcXVpcmVkIGlucHV0Jyk6CiAgICAgICAgc3ZjLnJ1bl9waXBlbGluZSgndHlwZWQnKQogICAgd2l0aCBweXRlc3QucmFpc2VzKEludmFsaWRPcGVyYXRpb24sbWF0Y2g9J0ludmFsaWQgdHlwZScpOgogICAgICAgIHN2Yy5ydW5fcGlwZWxpbmUoJ3R5cGVkJyx7J2NvdW50JzonMyd9KQoKQHB5dGVzdC5tYXJrLmFzeW5jaW8KYXN5bmMgZGVmIHRlc3RfY2FuY2VsX3BhcmFsbGVsX2JyYW5jaGVzKHN2Yyk6CiAgICBzdmMuY3JlYXRlX3BpcGVsaW5lKCcnJ2lkOiBjYW5jZWxwYXJhbGxlbAptYXhfcGFyYWxsZWxfc3RlcHM6IDMKc3RlcHM6CiAgLSBpZDogb25lCiAgICBzY3JpcHQ6IHNsZWVwIDIwCiAgICBkZXBlbmRzX29uOiBbXQogIC0gaWQ6IHR3bwogICAgc2NyaXB0OiBzbGVlcCAyMAogICAgZGVwZW5kc19vbjogW10KJycnKQogICAgaW1wb3J0IGFzeW5jaW8KICAgIGpvYj1zdmMucnVuX3BpcGVsaW5lKCdjYW5jZWxwYXJhbGxlbCcpCiAgICBhd2FpdCBhc3luY2lvLnNsZWVwKC4xNSkKICAgIGF3YWl0IHN2Yy5jYW5jZWxfam9iKGpvYlsnaWQnXSkKICAgIGZpbmlzaGVkPWF3YWl0IHN2Yy53YWl0X2pvYihqb2JbJ2lkJ10sNikKICAgIGFzc2VydCBmaW5pc2hlZFsnc3RhdHVzJ109PSdjYW5jZWxsZWQnLGZpbmlzaGVkCgpAcHl0ZXN0Lm1hcmsuYXN5bmNpbwphc3luYyBkZWYgdGVzdF9odHRwX2pvYl9leHBvc2VzX3R5cGVkX2FuZF9uZXN0ZWRfb3V0cHV0cyhzdmMpOgogICAgZnJvbSBmYXN0YXBpLnRlc3RjbGllbnQgaW1wb3J0IFRlc3RDbGllbnQKICAgIGZyb20gZmlyZXByb2plY3QgaW1wb3J0IGNyZWF0ZV9hcHAKICAgIHN2Yy5jcmVhdGVfcGlwZWxpbmUoJycnaWQ6IGh0dHBjaGlsZAp2aXNpYmlsaXR5OiBpbnRlcm5hbApvdXRwdXRzOgogIHRvdGFsOiB7dHlwZTogaW50ZWdlciwgZnJvbTogIiR7eyBzdGVwcy5lbWl0Lm91dHB1dHMudG90YWwgfX0ifQpzdGVwczoKICAtIGlkOiBlbWl0CiAgICBzY3JpcHQ6IGVjaG8gJ3sidG90YWwiOjEyfScgPiAiJEZQX09VVFBVVF9GSUxFIgogICAgb3V0cHV0czoKICAgICAgdG90YWw6IHt0eXBlOiBpbnRlZ2VyfQonJycpCiAgICBzdmMuY3JlYXRlX3BpcGVsaW5lKCcnJ2lkOiBodHRwcGFyZW50Cm91dHB1dHM6CiAgdG90YWw6IHt0eXBlOiBpbnRlZ2VyLCBmcm9tOiAiJHt7IHN0ZXBzLm5lc3RlZC5vdXRwdXRzLnRvdGFsIH19In0Kc3RlcHM6CiAgLSBpZDogbmVzdGVkCiAgICBwaXBlbGluZTogaHR0cGNoaWxkCicnJykKICAgIGpvYj1zdmMucnVuX3BpcGVsaW5lKCdodHRwcGFyZW50JykKICAgIGF3YWl0IHN2Yy53YWl0X2pvYihqb2JbJ2lkJ10sMTApCiAgICB3aXRoIFRlc3RDbGllbnQoY3JlYXRlX2FwcChzdmMpKSBhcyBjbGllbnQ6CiAgICAgICAgcmVzcG9uc2U9Y2xpZW50LmdldChmIi9hcGkvdjEvam9icy97am9iWydpZCddfSIpCiAgICBhc3NlcnQgcmVzcG9uc2Uuc3RhdHVzX2NvZGU9PTIwMCxyZXNwb25zZS50ZXh0CiAgICBkYXRhPXJlc3BvbnNlLmpzb24oKQogICAgYXNzZXJ0IGRhdGFbJ291dHB1dHMnXT09eyd0b3RhbCc6MTJ9CiAgICBhc3NlcnQgZGF0YVsnc3RlcHMnXVsnbmVzdGVkJ11bJ291dHB1dHMnXT09eyd0b3RhbCc6MTJ9CiAgICBhc3NlcnQgZGF0YVsnc3RlcHMnXVsnbmVzdGVkJ11bJ3N0ZXBzJ11bJ2VtaXQnXVsnb3V0cHV0cyddPT17J3RvdGFsJzoxMn0KICAgIGFzc2VydCBkYXRhWydkZWZpbml0aW9uJ11bJ2lkJ109PSdodHRwcGFyZW50Jwo=
+"""v0.10: parallel DAG and typed data transfer regression tests."""
+import sys
+import time
+import pytest
+from fireproject import ProjectService
+from fireproject.errors import InvalidOperation
+
+@pytest.fixture
+def svc(tmp_path):
+    root=tmp_path/'project';root.mkdir()
+    return ProjectService(root,tmp_path/'state.sqlite3',{sys.executable,'bash','python'})
+
+@pytest.mark.asyncio
+async def test_parallel_fanout_join(svc):
+    svc.create_pipeline('''id: fanout
+max_parallel_steps: 2
+outputs:
+  total:
+    type: integer
+    from: "${{ steps.join.outputs.total }}"
+steps:
+  - id: a
+    script: |
+      date +%s%N
+      sleep 0.5
+      echo '{"amount": 8}' > "$FP_OUTPUT_FILE"
+    outputs:
+      amount: {type: integer}
+    depends_on: []
+  - id: b
+    script: |
+      date +%s%N
+      sleep 0.5
+      echo '{"amount": 5}' > "$FP_OUTPUT_FILE"
+    outputs:
+      amount: {type: integer}
+    depends_on: []
+  - id: join
+    run: python
+    args:
+      - -c
+      - "import sys,json,os;open(os.environ['FP_OUTPUT_FILE'],'w').write(json.dumps({'total':int(sys.argv[1])+int(sys.argv[2])}))"
+      - "${{ steps.a.outputs.amount }}"
+      - "${{ steps.b.outputs.amount }}"
+    depends_on: [a,b]
+    outputs:
+      total: {type: integer}
+''')
+    t=time.monotonic()
+    job=await svc.wait_job(svc.run_pipeline('fanout')['id'],10)
+    elapsed=time.monotonic()-t
+    assert job['status']=='succeeded',job
+    assert job['outputs']=={'total':13}
+    assert job['steps']['join']['outputs']=={'total':13}
+    a_start=int(job['steps']['a']['stdout'].strip())
+    b_start=int(job['steps']['b']['stdout'].strip())
+    assert abs(a_start-b_start) < 350_000_000, (a_start,b_start,elapsed)
+
+@pytest.mark.asyncio
+async def test_serial_by_default(svc):
+    svc.create_pipeline('''id: serial
+steps:
+  - id: first
+    script: sleep 0.35
+    depends_on: []
+  - id: second
+    script: sleep 0.35
+    depends_on: []
+''')
+    t=time.monotonic()
+    job=await svc.wait_job(svc.run_pipeline('serial')['id'],10)
+    assert job['status']=='succeeded',job
+    assert time.monotonic()-t >= .65
+
+@pytest.mark.asyncio
+async def test_typed_inputs_defaults_and_child_outputs(svc):
+    svc.create_pipeline('''id: childtyped
+visibility: internal
+inputs:
+  who: {type: string, required: true}
+outputs:
+  value: {type: string, from: "${{ steps.echo.outputs.value }}"}
+steps:
+  - id: echo
+    script: 'printf "{\\"value\\": \\"%s\\"}" "$WHO" > "$FP_OUTPUT_FILE"'
+    env:
+      WHO: "${{ inputs.who }}"
+    outputs:
+      value: {type: string}
+''')
+    svc.create_pipeline('''id: parenttyped
+inputs:
+  name: {type: string, default: Alice}
+outputs:
+  greeting: {type: string, from: "${{ steps.child.outputs.value }}"}
+steps:
+  - id: child
+    pipeline: childtyped
+    inputs:
+      who: "${{ inputs.name }}"
+''')
+    job=await svc.wait_job(svc.run_pipeline('parenttyped')['id'],10)
+    assert job['status']=='succeeded',job
+    assert job['outputs']=={'greeting':'Alice'}
+    assert job['steps']['child']['outputs']=={'value':'Alice'}
+
+@pytest.mark.asyncio
+async def test_output_type_failure(svc):
+    svc.create_pipeline('''id: wrong
+steps:
+  - id: x
+    script: echo '{"answer":"bad"}' > "$FP_OUTPUT_FILE"
+    outputs:
+      answer: {type: integer}
+''')
+    job=await svc.wait_job(svc.run_pipeline('wrong')['id'],10)
+    assert job['status']=='failed'
+    assert 'Invalid output type' in job['error']
+
+@pytest.mark.asyncio
+async def test_input_validation(svc):
+    svc.create_pipeline('''id: typed
+inputs:
+  count: {type: integer, required: true}
+steps:
+  - id: x
+    script: echo hello
+''')
+    with pytest.raises(InvalidOperation,match='required input'):
+        svc.run_pipeline('typed')
+    with pytest.raises(InvalidOperation,match='Invalid type'):
+        svc.run_pipeline('typed',{'count':'3'})
+
+@pytest.mark.asyncio
+async def test_cancel_parallel_branches(svc):
+    svc.create_pipeline('''id: cancelparallel
+max_parallel_steps: 3
+steps:
+  - id: one
+    script: sleep 20
+    depends_on: []
+  - id: two
+    script: sleep 20
+    depends_on: []
+''')
+    import asyncio
+    job=svc.run_pipeline('cancelparallel')
+    await asyncio.sleep(.15)
+    await svc.cancel_job(job['id'])
+    finished=await svc.wait_job(job['id'],6)
+    assert finished['status']=='cancelled',finished
+
+@pytest.mark.asyncio
+async def test_http_job_exposes_typed_and_nested_outputs(svc):
+    from fastapi.testclient import TestClient
+    from fireproject import create_app
+    svc.create_pipeline('''id: httpchild
+visibility: internal
+outputs:
+  total: {type: integer, from: "${{ steps.emit.outputs.total }}"}
+steps:
+  - id: emit
+    script: echo '{"total":12}' > "$FP_OUTPUT_FILE"
+    outputs:
+      total: {type: integer}
+''')
+    svc.create_pipeline('''id: httpparent
+outputs:
+  total: {type: integer, from: "${{ steps.nested.outputs.total }}"}
+steps:
+  - id: nested
+    pipeline: httpchild
+''')
+    job=svc.run_pipeline('httpparent')
+    await svc.wait_job(job['id'],10)
+    with TestClient(create_app(svc)) as client:
+        response=client.get(f"/api/v1/jobs/{job['id']}")
+    assert response.status_code==200,response.text
+    data=response.json()
+    assert data['outputs']=={'total':12}
+    assert data['steps']['nested']['outputs']=={'total':12}
+    assert data['steps']['nested']['steps']['emit']['outputs']=={'total':12}
+    assert data['definition']['id']=='httpparent'

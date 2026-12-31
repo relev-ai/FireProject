@@ -1,1 +1,146 @@
-IiIiT3B0aW9uYWwgYnJvd3NlciBzbW9rZSB3aXRoIGd1ZXN0IGRvdWJsZXMuIFJlcXVpcmVzIHBsYXl3cmlnaHQgKyBDaHJvbWl1bS4KClRoaXMgbmV2ZXIgY2xhaW1zIHRvIGxhdW5jaCBhIHJlYWwgVk07IGl0IGNoZWNrcyB0aGUgYWN0dWFsIHNoaXBwZWQgVUkgYWdhaW5zdAp0aGUgaXNvbGF0ZWQgZ2F0ZXdheSBjb250cmFjdC4gVXNlIHNjcmlwdHMvc21va2UtaXNvbGF0aW9uLnB5IG9uIHRoZSBLVk0gaG9zdC4KIiIiCmltcG9ydCBvcwppbXBvcnQgc29ja2V0CmltcG9ydCB0ZW1wZmlsZQppbXBvcnQgdGhyZWFkaW5nCmltcG9ydCB0aW1lCmZyb20gcGF0aGxpYiBpbXBvcnQgUGF0aAppbXBvcnQgdXZpY29ybgpmcm9tIHBsYXl3cmlnaHQuc3luY19hcGkgaW1wb3J0IHN5bmNfcGxheXdyaWdodCwgZXhwZWN0CmZyb20gdGVzdF92bV9nYXRld2F5IGltcG9ydCBGYWtlUnVubmVyLCBZQU1MCmZyb20gZmlyZXByb2plY3QucmVnaXN0cnkgaW1wb3J0IFByb2plY3RSZWdpc3RyeQpmcm9tIGZpcmVwcm9qZWN0LnZtX2dhdGV3YXkgaW1wb3J0IFZNR2F0ZXdheQpmcm9tIGZpcmVwcm9qZWN0Lm1hbmFnZW1lbnQgaW1wb3J0IGNyZWF0ZV9tYW5hZ2VtZW50X2FwcAoKCmNsYXNzIEJyb3dzZXJSdW5uZXIoRmFrZVJ1bm5lcik6CiAgICAjIEZvciBXZWJTb2NrZXQgdGVzdGluZyBvbmx5OiBlYWNoIGRvdWJsZSBndWVzdCBoYXMgaXRzIG93biBsb29wYmFjayBsaXN0ZW5lciwKICAgICMgc3RhbmRpbmcgaW4gZm9yIGEgY29ubmVjdGVkIEZpcmVjcmFja2VyIHZzb2NrLiBObyBob3N0IGFkbWluIHRva2VuIGZvcndhcmRlZC4KICAgIGRlZiBfX2luaXRfXyhzZWxmLCBiYXNlKToKICAgICAgICBzdXBlcigpLl9faW5pdF9fKGJhc2UpCiAgICAgICAgc2VsZi5zZXJ2ZXJzPXt9CiAgICBkZWYgdHVubmVsKHNlbGYsIHJ1bnRpbWVfaWQpOgogICAgICAgIGlmIHJ1bnRpbWVfaWQgbm90IGluIHNlbGYuc2VydmVyczoKICAgICAgICAgICAgc29jaz1zb2NrZXQuc29ja2V0KCk7c29jay5iaW5kKCgnMTI3LjAuMC4xJywwKSk7cG9ydD1zb2NrLmdldHNvY2tuYW1lKClbMV07c29jay5jbG9zZSgpCiAgICAgICAgICAgIHNlcnZlcj11dmljb3JuLlNlcnZlcih1dmljb3JuLkNvbmZpZyhzZWxmLmNsaWVudHNbcnVudGltZV9pZF0uYXBwLGhvc3Q9JzEyNy4wLjAuMScscG9ydD1wb3J0LGxvZ19sZXZlbD0nZXJyb3InKSkKICAgICAgICAgICAgdGhyZWFkPXRocmVhZGluZy5UaHJlYWQodGFyZ2V0PXNlcnZlci5ydW4sZGFlbW9uPVRydWUpO3RocmVhZC5zdGFydCgpCiAgICAgICAgICAgIGZvciBfIGluIHJhbmdlKDEwMCk6CiAgICAgICAgICAgICAgICBpZiBzZXJ2ZXIuc3RhcnRlZDpicmVhawogICAgICAgICAgICAgICAgdGltZS5zbGVlcCguMDIpCiAgICAgICAgICAgIHNlbGYuc2VydmVyc1tydW50aW1lX2lkXT0oc2VydmVyLHRocmVhZCxwb3J0KQogICAgICAgIHJldHVybiBzb2NrZXQuY3JlYXRlX2Nvbm5lY3Rpb24oKCcxMjcuMC4wLjEnLHNlbGYuc2VydmVyc1tydW50aW1lX2lkXVsyXSksdGltZW91dD0xMCkKICAgIGRlZiBjb250cm9sKHNlbGYscnVudGltZV9pZCxvcCk6CiAgICAgICAgaWYgb3A9PSdzdG9wJyBhbmQgcnVudGltZV9pZCBpbiBzZWxmLnNlcnZlcnM6CiAgICAgICAgICAgIHNlcnZlcix0aHJlYWQsXz1zZWxmLnNlcnZlcnMucG9wKHJ1bnRpbWVfaWQpO3NlcnZlci5zaG91bGRfZXhpdD1UcnVlO3RocmVhZC5qb2luKHRpbWVvdXQ9MykKICAgICAgICByZXR1cm4gc3VwZXIoKS5jb250cm9sKHJ1bnRpbWVfaWQsb3ApCiAgICBkZWYgY2xvc2Uoc2VsZik6CiAgICAgICAgZm9yIHNlcnZlcix0aHJlYWQsXyBpbiBzZWxmLnNlcnZlcnMudmFsdWVzKCk6CiAgICAgICAgICAgIHNlcnZlci5zaG91bGRfZXhpdD1UcnVlO3RocmVhZC5qb2luKHRpbWVvdXQ9MykKICAgICAgICBzdXBlcigpLmNsb3NlKCkKCgpkZWYgbWFpbigpOgogICAgd2l0aCB0ZW1wZmlsZS5UZW1wb3JhcnlEaXJlY3RvcnkoKSBhcyB0ZW1wOgogICAgICAgIGJhc2U9UGF0aCh0ZW1wKTtyb290PWJhc2UvJ3Byb2plY3RzJztyb290Lm1rZGlyKCkKICAgICAgICByZWc9UHJvamVjdFJlZ2lzdHJ5KHJvb3QsYmFzZS8nc3RhdGUnKQogICAgICAgIG9zLmVudmlyb25bJ0ZQX0VOQUJMRV9URVJNSU5BTCddPScxJwogICAgICAgIHJ1bm5lcj1Ccm93c2VyUnVubmVyKGJhc2UvJ21vY2stdm1zJyk7Z2F0ZXdheT1WTUdhdGV3YXkocmVnLHJ1bm5lcikKICAgICAgICByZWcuY3JlYXRlX3Byb2plY3QoJ2FuYWx5dGljcycsJ0FuYWx5dGljcyBBUEknLCdhbmFseXRpY3MnLFRydWUsJ1Byb2Nlc2FtaWVudG8gZGUgZGF0b3MgeSBzZXJ2aWNpb3MgZGUgYW7DoWxpc2lzLicsbmV0d29yaz0naW50ZXJuZXQnLHRlbXBsYXRlcz1bJ2Jhc2gnLCdnaXQnLCdtaWNyb21hbWJhJ10pCiAgICAgICAgcmVnLmNyZWF0ZV9wcm9qZWN0KCdiYWNrZW5kJywnQmFja2VuZCBwcmluY2lwYWwnLCdiYWNrZW5kJyxUcnVlLCdTZXJ2aWNpb3MgaW50ZXJub3MsIHZhbGlkYWNpb25lcyB5IHBydWViYXMuJykKICAgICAgICByZWcuY3JlYXRlX3Byb2plY3QoJ2FnZW50cycsJ0FnZW50ZXMnLCdhZ2VudHMnLFRydWUsJ0VudG9ybm8gZXhwZXJpbWVudGFsIHBhcmEgYWdlbnRlcyB5IGF1dG9tYXRpemFjacOzbi4nKQogICAgICAgIChyb290LydhbmFseXRpY3MnLydSRUFETUUubWQnKS53cml0ZV90ZXh0KCcjIEFuYWx5dGljc1xuRGF0b3MgZGUgcHJ1ZWJhJykKICAgICAgICAocm9vdC8nYW5hbHl0aWNzJy8nbWFpbi5weScpLndyaXRlX3RleHQoJ3ByaW50KCJoZWxsbyIpXG4nKQogICAgICAgIHJlZy5wcm9qZWN0X3NlcnZpY2UoJ2FuYWx5dGljcycpLmNyZWF0ZV9waXBlbGluZShZQU1MKQogICAgICAgIGdhdGV3YXkuc3RhcnQoJ2FuYWx5dGljcycpCiAgICAgICAgZ2F0ZXdheS5zdGFydCgnYmFja2VuZCcpO2dhdGV3YXkuc3RvcCgnYmFja2VuZCcpCiAgICAgICAgYXBwPWNyZWF0ZV9tYW5hZ2VtZW50X2FwcChyZWcsJ3VpLXNtb2tlLXRva2VuJyxnYXRld2F5PWdhdGV3YXkpCiAgICAgICAgc29jaz1zb2NrZXQuc29ja2V0KCk7c29jay5iaW5kKCgnMTI3LjAuMC4xJywwKSk7cG9ydD1zb2NrLmdldHNvY2tuYW1lKClbMV07c29jay5jbG9zZSgpCiAgICAgICAgc2VydmVyPXV2aWNvcm4uU2VydmVyKHV2aWNvcm4uQ29uZmlnKGFwcCxob3N0PScxMjcuMC4wLjEnLHBvcnQ9cG9ydCxsb2dfbGV2ZWw9J2Vycm9yJykpCiAgICAgICAgdGhyZWFkPXRocmVhZGluZy5UaHJlYWQodGFyZ2V0PXNlcnZlci5ydW4sZGFlbW9uPVRydWUpO3RocmVhZC5zdGFydCgpCiAgICAgICAgZm9yIF8gaW4gcmFuZ2UoMTAwKToKICAgICAgICAgICAgaWYgc2VydmVyLnN0YXJ0ZWQ6YnJlYWsKICAgICAgICAgICAgdGltZS5zbGVlcCguMDUpCiAgICAgICAgdHJ5OgogICAgICAgICAgICB3aXRoIHN5bmNfcGxheXdyaWdodCgpIGFzIHB3OgogICAgICAgICAgICAgICAgYnJvd3Nlcj1wdy5jaHJvbWl1bS5sYXVuY2goZXhlY3V0YWJsZV9wYXRoPW9zLmVudmlyb24uZ2V0KCdDSFJPTUlVTV9QQVRIJykgb3IgTm9uZSxoZWFkbGVzcz1UcnVlLGFyZ3M9WyctLW5vLXNhbmRib3gnXSkKICAgICAgICAgICAgICAgIHBhZ2U9YnJvd3Nlci5uZXdfcGFnZSh2aWV3cG9ydD17J3dpZHRoJzoxNDQwLCdoZWlnaHQnOjEwMDB9LGNvbG9yX3NjaGVtZT0nbGlnaHQnKQogICAgICAgICAgICAgICAgZXJyb3JzPVtdO3BhZ2Uub24oJ3BhZ2VlcnJvcicsbGFtYmRhIGVycm9yOmVycm9ycy5hcHBlbmQoc3RyKGVycm9yKSkpCiAgICAgICAgICAgICAgICBwYWdlLnNldF9kZWZhdWx0X3RpbWVvdXQoNjAwMCkKICAgICAgICAgICAgICAgIHBhZ2UuZ290byhmJ2h0dHA6Ly8xMjcuMC4wLjE6e3BvcnR9L2FkbWluJykKICAgICAgICAgICAgICAgIHBhZ2UubG9jYXRvcignI2FkbWluLXRva2VuJykuZmlsbCgndWktc21va2UtdG9rZW4nKQogICAgICAgICAgICAgICAgcGFnZS5sb2NhdG9yKCcjbG9naW4tZm9ybSBidXR0b24nKS5jbGljaygpCiAgICAgICAgICAgICAgICBwYWdlLmxvY2F0b3IoJy52bS1jYXJkJykuZmlyc3Qud2FpdF9mb3IoKQogICAgICAgICAgICAgICAgcGFnZS5sb2NhdG9yKCcudm0tY2FyZCAudm0tc3RhdHVzLnJ1bm5pbmcnKS53YWl0X2ZvcigpCiAgICAgICAgICAgICAgICBpZiBvcy5lbnZpcm9uLmdldCgnUFJFVklFV19ESVInKToKICAgICAgICAgICAgICAgICAgICB0YXJnZXQ9UGF0aChvcy5lbnZpcm9uWydQUkVWSUVXX0RJUiddKTt0YXJnZXQubWtkaXIocGFyZW50cz1UcnVlLGV4aXN0X29rPVRydWUpCiAgICAgICAgICAgICAgICAgICAgcGFnZS53YWl0X2Zvcl90aW1lb3V0KDMwMCkKICAgICAgICAgICAgICAgICAgICBwYWdlLnNjcmVlbnNob3QocGF0aD1zdHIodGFyZ2V0LydkYXNoYm9hcmQtcHJldmlldy5wbmcnKSxmdWxsX3BhZ2U9VHJ1ZSkKICAgICAgICAgICAgICAgIHBhZ2UuZ2V0X2J5X3JvbGUoJ2J1dHRvbicsbmFtZT0nQWJyaXIgcHJveWVjdG8g4oaSJykuZmlyc3QuY2xpY2soKQogICAgICAgICAgICAgICAgcGFnZS5sb2NhdG9yKCcjdm0tc3RhdHVzLnJ1bm5pbmcnKS53YWl0X2ZvcigpCiAgICAgICAgICAgICAgICBwYWdlLmxvY2F0b3IoJyNkYXNoYm9hcmQtYWN0aXZpdHknKS5nZXRfYnlfdGV4dCgnVG9kYXbDrWEgbm8gaGF5IGVqZWN1Y2lvbmVzLicpLndhaXRfZm9yKCkKICAgICAgICAgICAgICAgIGlmIG9zLmVudmlyb24uZ2V0KCdQUkVWSUVXX0RJUicpOgogICAgICAgICAgICAgICAgICAgIHBhZ2Uuc2NyZWVuc2hvdChwYXRoPXN0cih0YXJnZXQvJ3Byb2plY3QtcHJldmlldy5wbmcnKSxmdWxsX3BhZ2U9VHJ1ZSkKICAgICAgICAgICAgICAgIHBhZ2UubG9jYXRvcignI3ZtLXRlcm1pbmFsJykuY2xpY2soKQogICAgICAgICAgICAgICAgcGFnZS5sb2NhdG9yKCcueHRlcm0taGVscGVyLXRleHRhcmVhJykud2FpdF9mb3Ioc3RhdGU9J2F0dGFjaGVkJykKICAgICAgICAgICAgICAgIGV4cGVjdChwYWdlLmxvY2F0b3IoJy54dGVybS1yb3dzJykpLnRvX2NvbnRhaW5fdGV4dCgnJCcsdGltZW91dD0xNTAwMCkKICAgICAgICAgICAgICAgIHBhZ2Uua2V5Ym9hcmQudHlwZSgicHJpbnRmICdGSVJFUFJPSkVDVF8lc19PS1xcbicgVEVSTUlOQUwiKQogICAgICAgICAgICAgICAgcGFnZS5rZXlib2FyZC5wcmVzcygnRW50ZXInKQogICAgICAgICAgICAgICAgZXhwZWN0KHBhZ2UubG9jYXRvcignLnh0ZXJtLXJvd3MnKSkudG9fY29udGFpbl90ZXh0KCdGSVJFUFJPSkVDVF9URVJNSU5BTF9PSycsdGltZW91dD0xNTAwMCkKICAgICAgICAgICAgICAgIGlmIG9zLmVudmlyb24uZ2V0KCdQUkVWSUVXX0RJUicpOgogICAgICAgICAgICAgICAgICAgIHBhZ2Uuc2NyZWVuc2hvdChwYXRoPXN0cih0YXJnZXQvJ3Rlcm1pbmFsLXByZXZpZXcucG5nJyksZnVsbF9wYWdlPVRydWUpCiAgICAgICAgICAgICAgICBwYWdlLmxvY2F0b3IoJyN0ZXJtaW5hbC1oaWRlJykuY2xpY2soKQogICAgICAgICAgICAgICAgcGFnZS5sb2NhdG9yKCdbZGF0YS12aWV3PWZpbGVzXScpLmNsaWNrKCkKICAgICAgICAgICAgICAgIHBhZ2UubG9jYXRvcignI3dzLXRyZWUnKS5nZXRfYnlfdGV4dCgnUkVBRE1FLm1kJyxleGFjdD1UcnVlKS53YWl0X2ZvcigpCiAgICAgICAgICAgICAgICBwYWdlLmxvY2F0b3IoJ1tkYXRhLXZpZXc9ZGFzaGJvYXJkXScpLmNsaWNrKCkKICAgICAgICAgICAgICAgIHBhZ2UubG9jYXRvcignI3ZtLXN0b3AnKS5jbGljaygpO3BhZ2UubG9jYXRvcignI2ZpcmVwcm9qZWN0LWNvbmZpcm0tb2snKS5jbGljaygpCiAgICAgICAgICAgICAgICBwYWdlLmxvY2F0b3IoJyN2bS1zdGF0dXMuc3RvcHBlZCcpLndhaXRfZm9yKCkKICAgICAgICAgICAgICAgIGFzc2VydCBwYWdlLmxvY2F0b3IoJ1tkYXRhLXZpZXc9ZmlsZXNdJykuaXNfZGlzYWJsZWQoKQogICAgICAgICAgICAgICAgcGFnZS5sb2NhdG9yKCcjZGFzaGJvYXJkLXNldHRpbmdzJykuY2xpY2soKQogICAgICAgICAgICAgICAgcGFnZS5sb2NhdG9yKCcjZWRpdC1vbmxpbmUnKS51bmNoZWNrKCkKICAgICAgICAgICAgICAgIHBhZ2UubG9jYXRvcignI3Byb2plY3QtZWRpdC1mb3JtIC5wcmltYXJ5JykuY2xpY2soKQogICAgICAgICAgICAgICAgZXhwZWN0KHBhZ2UubG9jYXRvcignI3ZtLW5ldHdvcmsnKSkudG9faGF2ZV90ZXh0KCdTaW4gcmVkJykKICAgICAgICAgICAgICAgIHBhZ2UubG9jYXRvcignI3ZtLXN0YXJ0JykuY2xpY2soKTtwYWdlLmxvY2F0b3IoJyN2bS1zdGF0dXMucnVubmluZycpLndhaXRfZm9yKCkKICAgICAgICAgICAgICAgIHBhZ2UubG9jYXRvcignI2hvbWUtbGluaycpLmNsaWNrKCkKICAgICAgICAgICAgICAgIHBhZ2UubG9jYXRvcignI3Nob3ctY3JlYXRlJykuY2xpY2soKQogICAgICAgICAgICAgICAgcGFnZS5sb2NhdG9yKCcjY3JlYXRlLXByb2plY3QgaW5wdXRbbmFtZT1uYW1lXScpLmZpbGwoJ051ZXZvIHNhbmRib3gnKQogICAgICAgICAgICAgICAgaWYgb3MuZW52aXJvbi5nZXQoJ1BSRVZJRVdfRElSJyk6CiAgICAgICAgICAgICAgICAgICAgcGFnZS5zY3JlZW5zaG90KHBhdGg9c3RyKHRhcmdldC8nY3JlYXRlLXByZXZpZXcucG5nJykpCiAgICAgICAgICAgICAgICBwYWdlLmxvY2F0b3IoJyNjcmVhdGUtcHJvamVjdCBpbnB1dFtuYW1lPWludGVybmV0XScpLnVuY2hlY2soKQogICAgICAgICAgICAgICAgZXhwZWN0KHBhZ2UubG9jYXRvcignI3N0YXJ0ZXItaGVscCcpKS50b19jb250YWluX3RleHQoJ1NpbiByZWQnKQogICAgICAgICAgICAgICAgcGFnZS5sb2NhdG9yKCcjY3JlYXRlLXByb2plY3QgYnV0dG9uLnByaW1hcnknKS5jbGljaygpCiAgICAgICAgICAgICAgICBwYWdlLmxvY2F0b3IoJyNkYXNoYm9hcmQtdGl0bGUnKS5nZXRfYnlfdGV4dCgnTnVldm8gc2FuZGJveCcsZXhhY3Q9VHJ1ZSkud2FpdF9mb3IoKQogICAgICAgICAgICAgICAgcGFnZS5sb2NhdG9yKCcjdm0tc3RhdHVzLnJ1bm5pbmcnKS53YWl0X2ZvcigpCiAgICAgICAgICAgICAgICBleHBlY3QocGFnZS5sb2NhdG9yKCcjcXVpY2stbGlzdCBidXR0b24nKSkudG9faGF2ZV9jb3VudCgzKQogICAgICAgICAgICAgICAgcGFnZS5sb2NhdG9yKCcjcXVpY2stdGVtcGxhdGVzJykuY2xpY2soKQogICAgICAgICAgICAgICAgcGFnZS5sb2NhdG9yKCcjcHJlc2V0LWxpc3QgaW5wdXRbdmFsdWU9ZmZtcGVnXScpLmNoZWNrKCkKICAgICAgICAgICAgICAgIHBhZ2UubG9jYXRvcignI3ByZXNldC1mb3JtIC5wcmltYXJ5JykuY2xpY2soKQogICAgICAgICAgICAgICAgZXhwZWN0KHBhZ2UubG9jYXRvcignI3F1aWNrLWxpc3QgYnV0dG9uJykpLnRvX2hhdmVfY291bnQoNCkKICAgICAgICAgICAgICAgIHBhZ2UubG9jYXRvcignW2RhdGEtdmlldz1waXBlbGluZXNdJykuY2xpY2soKQogICAgICAgICAgICAgICAgZXhwZWN0KHBhZ2UubG9jYXRvcignLnBpcGVsaW5lLXRpbGUnKSkudG9faGF2ZV9jb3VudCg0KQogICAgICAgICAgICAgICAgcGFnZS5sb2NhdG9yKCcucGlwZWxpbmUtdGlsZScpLmZpbHRlcihoYXNfdGV4dD0nbWljcm9tYW1iYScpLmdldF9ieV90ZXh0KCfilrYgRWplY3V0YXInKS5jbGljaygpCiAgICAgICAgICAgICAgICBleHBlY3QocGFnZS5sb2NhdG9yKCcjcnVuLW5vdGUnKSkudG9fY29udGFpbl90ZXh0KCdTaW4gcmVkJykKICAgICAgICAgICAgICAgIGV4cGVjdChwYWdlLmxvY2F0b3IoJ1tkYXRhLXJ1bi1wYXJhbT1wYXF1ZXRlc10nKSkudG9faGF2ZV92YWx1ZSgnZmZtcGVnJykKICAgICAgICAgICAgICAgIHBhZ2UubG9jYXRvcignW2RhdGEtY2xvc2U9cnVuLW1vZGFsXScpLmZpcnN0LmNsaWNrKCkKICAgICAgICAgICAgICAgIHBhZ2UubG9jYXRvcignI2hvbWUtbGluaycpLmNsaWNrKCkKICAgICAgICAgICAgICAgIHBhZ2Uuc2V0X3ZpZXdwb3J0X3NpemUoeyd3aWR0aCc6MzkwLCdoZWlnaHQnOjg0NH0pCiAgICAgICAgICAgICAgICBwYWdlLmxvY2F0b3IoJy52bS1jYXJkJykuZmlyc3Qud2FpdF9mb3IoKQogICAgICAgICAgICAgICAgYXNzZXJ0IHBhZ2UuZXZhbHVhdGUoJ2RvY3VtZW50LmRvY3VtZW50RWxlbWVudC5zY3JvbGxXaWR0aCA8PSBpbm5lcldpZHRoKzInKSwgJ01vYmlsZSBsYXlvdXQgb3ZlcmZsb3dzJwogICAgICAgICAgICAgICAgcGFnZS5sb2NhdG9yKCcjc2hvdy1jcmVhdGUnKS5jbGljaygpCiAgICAgICAgICAgICAgICBleHBlY3QocGFnZS5sb2NhdG9yKCcjY3JlYXRlLW1vZGFsJykpLnRvX2JlX3Zpc2libGUoKQogICAgICAgICAgICAgICAgYXNzZXJ0IHBhZ2UubG9jYXRvcignI2NyZWF0ZS1tb2RhbCcpLmV2YWx1YXRlKCdlbCA9PiBlbC5zY3JvbGxXaWR0aCA8PSBlbC5jbGllbnRXaWR0aCArIDInKSwgJ01vYmlsZSBjcmVhdGlvbiBvdmVyZmxvd3MnCiAgICAgICAgICAgICAgICBwYWdlLmxvY2F0b3IoJyNjcmVhdGUtYWR2YW5jZWQgc3VtbWFyeScpLmNsaWNrKCkKICAgICAgICAgICAgICAgIHBhZ2UubG9jYXRvcignI2NyZWF0ZS1wcm9qZWN0IGlucHV0W25hbWU9c3RhcnRdJykudW5jaGVjaygpCiAgICAgICAgICAgICAgICBleHBlY3QocGFnZS5sb2NhdG9yKCcjY3JlYXRlLXByb2plY3QgYnV0dG9uLnByaW1hcnknKSkudG9faGF2ZV90ZXh0KCdDcmVhciBwcm95ZWN0bycpCiAgICAgICAgICAgICAgICBhc3NlcnQgbm90IGVycm9ycywgZXJyb3JzCiAgICAgICAgICAgICAgICBicm93c2VyLmNsb3NlKCkKICAgICAgICAgICAgICAgIHByaW50KCdVSSBzbW9rZSBwYXNzZWQgKGRlc2t0b3AgKyBtb2JpbGUsIHN0YXJ0L3N0b3AsIHByb2plY3QgY3JlYXRpb24sIGZpbGUgdmlldywgaW50ZXJhY3RpdmUgeHRlcm0gKyBXZWJTb2NrZXQgcmVsYXkpJykKICAgICAgICBmaW5hbGx5OgogICAgICAgICAgICBzZXJ2ZXIuc2hvdWxkX2V4aXQ9VHJ1ZTt0aHJlYWQuam9pbih0aW1lb3V0PTUpO3J1bm5lci5jbG9zZSgpCgoKaWYgX19uYW1lX189PSdfX21haW5fXyc6CiAgICBtYWluKCkK
+"""Optional browser smoke with guest doubles. Requires playwright + Chromium.
+
+This never claims to launch a real VM; it checks the actual shipped UI against
+the isolated gateway contract. Use scripts/smoke-isolation.py on the KVM host.
+"""
+import os
+import socket
+import tempfile
+import threading
+import time
+from pathlib import Path
+import uvicorn
+from playwright.sync_api import sync_playwright, expect
+from test_vm_gateway import FakeRunner, YAML
+from fireproject.registry import ProjectRegistry
+from fireproject.vm_gateway import VMGateway
+from fireproject.management import create_management_app
+
+
+class BrowserRunner(FakeRunner):
+    # For WebSocket testing only: each double guest has its own loopback listener,
+    # standing in for a connected Firecracker vsock. No host admin token forwarded.
+    def __init__(self, base):
+        super().__init__(base)
+        self.servers={}
+    def tunnel(self, runtime_id):
+        if runtime_id not in self.servers:
+            sock=socket.socket();sock.bind(('127.0.0.1',0));port=sock.getsockname()[1];sock.close()
+            server=uvicorn.Server(uvicorn.Config(self.clients[runtime_id].app,host='127.0.0.1',port=port,log_level='error'))
+            thread=threading.Thread(target=server.run,daemon=True);thread.start()
+            for _ in range(100):
+                if server.started:break
+                time.sleep(.02)
+            self.servers[runtime_id]=(server,thread,port)
+        return socket.create_connection(('127.0.0.1',self.servers[runtime_id][2]),timeout=10)
+    def control(self,runtime_id,op):
+        if op=='stop' and runtime_id in self.servers:
+            server,thread,_=self.servers.pop(runtime_id);server.should_exit=True;thread.join(timeout=3)
+        return super().control(runtime_id,op)
+    def close(self):
+        for server,thread,_ in self.servers.values():
+            server.should_exit=True;thread.join(timeout=3)
+        super().close()
+
+
+def main():
+    with tempfile.TemporaryDirectory() as temp:
+        base=Path(temp);root=base/'projects';root.mkdir()
+        reg=ProjectRegistry(root,base/'state')
+        os.environ['FP_ENABLE_TERMINAL']='1'
+        runner=BrowserRunner(base/'mock-vms');gateway=VMGateway(reg,runner)
+        reg.create_project('analytics','Analytics API','analytics',True,'Procesamiento de datos y servicios de análisis.',network='internet',templates=['bash','git','micromamba'])
+        reg.create_project('backend','Backend principal','backend',True,'Servicios internos, validaciones y pruebas.')
+        reg.create_project('agents','Agentes','agents',True,'Entorno experimental para agentes y automatización.')
+        (root/'analytics'/'README.md').write_text('# Analytics\nDatos de prueba')
+        (root/'analytics'/'main.py').write_text('print("hello")\n')
+        reg.project_service('analytics').create_pipeline(YAML)
+        gateway.start('analytics')
+        gateway.start('backend');gateway.stop('backend')
+        app=create_management_app(reg,'ui-smoke-token',gateway=gateway)
+        sock=socket.socket();sock.bind(('127.0.0.1',0));port=sock.getsockname()[1];sock.close()
+        server=uvicorn.Server(uvicorn.Config(app,host='127.0.0.1',port=port,log_level='error'))
+        thread=threading.Thread(target=server.run,daemon=True);thread.start()
+        for _ in range(100):
+            if server.started:break
+            time.sleep(.05)
+        try:
+            with sync_playwright() as pw:
+                browser=pw.chromium.launch(executable_path=os.environ.get('CHROMIUM_PATH') or None,headless=True,args=['--no-sandbox'])
+                page=browser.new_page(viewport={'width':1440,'height':1000},color_scheme='light')
+                errors=[];page.on('pageerror',lambda error:errors.append(str(error)))
+                page.set_default_timeout(6000)
+                page.goto(f'http://127.0.0.1:{port}/admin')
+                page.locator('#admin-token').fill('ui-smoke-token')
+                page.locator('#login-form button').click()
+                page.locator('.vm-card').first.wait_for()
+                page.locator('.vm-card .vm-status.running').wait_for()
+                if os.environ.get('PREVIEW_DIR'):
+                    target=Path(os.environ['PREVIEW_DIR']);target.mkdir(parents=True,exist_ok=True)
+                    page.wait_for_timeout(300)
+                    page.screenshot(path=str(target/'dashboard-preview.png'),full_page=True)
+                page.get_by_role('button',name='Abrir proyecto →').first.click()
+                page.locator('#vm-status.running').wait_for()
+                page.locator('#dashboard-activity').get_by_text('Todavía no hay ejecuciones.').wait_for()
+                if os.environ.get('PREVIEW_DIR'):
+                    page.screenshot(path=str(target/'project-preview.png'),full_page=True)
+                page.locator('#vm-terminal').click()
+                page.locator('.xterm-helper-textarea').wait_for(state='attached')
+                expect(page.locator('.xterm-rows')).to_contain_text('$',timeout=15000)
+                page.keyboard.type("printf 'FIREPROJECT_%s_OK\\n' TERMINAL")
+                page.keyboard.press('Enter')
+                expect(page.locator('.xterm-rows')).to_contain_text('FIREPROJECT_TERMINAL_OK',timeout=15000)
+                if os.environ.get('PREVIEW_DIR'):
+                    page.screenshot(path=str(target/'terminal-preview.png'),full_page=True)
+                page.locator('#terminal-hide').click()
+                page.locator('[data-view=files]').click()
+                page.locator('#ws-tree').get_by_text('README.md',exact=True).wait_for()
+                page.locator('[data-view=dashboard]').click()
+                page.locator('#vm-stop').click();page.locator('#fireproject-confirm-ok').click()
+                page.locator('#vm-status.stopped').wait_for()
+                assert page.locator('[data-view=files]').is_disabled()
+                page.locator('#dashboard-settings').click()
+                page.locator('#edit-online').uncheck()
+                page.locator('#project-edit-form .primary').click()
+                expect(page.locator('#vm-network')).to_have_text('Sin red')
+                page.locator('#vm-start').click();page.locator('#vm-status.running').wait_for()
+                page.locator('#home-link').click()
+                page.locator('#show-create').click()
+                page.locator('#create-project input[name=name]').fill('Nuevo sandbox')
+                if os.environ.get('PREVIEW_DIR'):
+                    page.screenshot(path=str(target/'create-preview.png'))
+                page.locator('#create-project input[name=internet]').uncheck()
+                expect(page.locator('#starter-help')).to_contain_text('Sin red')
+                page.locator('#create-project button.primary').click()
+                page.locator('#dashboard-title').get_by_text('Nuevo sandbox',exact=True).wait_for()
+                page.locator('#vm-status.running').wait_for()
+                expect(page.locator('#quick-list button')).to_have_count(3)
+                page.locator('#quick-templates').click()
+                page.locator('#preset-list input[value=ffmpeg]').check()
+                page.locator('#preset-form .primary').click()
+                expect(page.locator('#quick-list button')).to_have_count(4)
+                page.locator('[data-view=pipelines]').click()
+                expect(page.locator('.pipeline-tile')).to_have_count(4)
+                page.locator('.pipeline-tile').filter(has_text='micromamba').get_by_text('▶ Ejecutar').click()
+                expect(page.locator('#run-note')).to_contain_text('Sin red')
+                expect(page.locator('[data-run-param=paquetes]')).to_have_value('ffmpeg')
+                page.locator('[data-close=run-modal]').first.click()
+                page.locator('#home-link').click()
+                page.set_viewport_size({'width':390,'height':844})
+                page.locator('.vm-card').first.wait_for()
+                assert page.evaluate('document.documentElement.scrollWidth <= innerWidth+2'), 'Mobile layout overflows'
+                page.locator('#show-create').click()
+                expect(page.locator('#create-modal')).to_be_visible()
+                assert page.locator('#create-modal').evaluate('el => el.scrollWidth <= el.clientWidth + 2'), 'Mobile creation overflows'
+                page.locator('#create-advanced summary').click()
+                page.locator('#create-project input[name=start]').uncheck()
+                expect(page.locator('#create-project button.primary')).to_have_text('Crear proyecto')
+                assert not errors, errors
+                browser.close()
+                print('UI smoke passed (desktop + mobile, start/stop, project creation, file view, interactive xterm + WebSocket relay)')
+        finally:
+            server.should_exit=True;thread.join(timeout=5);runner.close()
+
+
+if __name__=='__main__':
+    main()

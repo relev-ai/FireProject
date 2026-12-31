@@ -45,13 +45,16 @@ data, dependencies and history.
 
 ## See it in action
 
-| Dashboard | Create a project |
-| --- | --- |
-| ![Project dashboard](docs/imgs/dashboard-preview.png) | ![Create project](docs/imgs/create-preview.png) |
-
-| Project overview | Terminal |
-| --- | --- |
-| ![Project overview](docs/imgs/project-preview.png) | ![Terminal session](docs/imgs/terminal-preview.png) |
+<table>
+  <tr>
+    <td width="50%" align="center"><img src="docs/imgs/dashboard-preview.png" width="460" alt="Project dashboard"><br/><sub>Project dashboard</sub></td>
+    <td width="50%" align="center"><img src="docs/imgs/create-preview.png" width="460" alt="Create a project"><br/><sub>New project with initial pipelines</sub></td>
+  </tr>
+  <tr>
+    <td align="center"><img src="docs/imgs/project-preview.png" width="460" alt="Project overview"><br/><sub>Project overview (studio)</sub></td>
+    <td align="center"><img src="docs/imgs/terminal-preview.png" width="460" alt="Workspace IDE with project terminal"><br/><sub>Workspace IDE with project terminal</sub></td>
+  </tr>
+</table>
 
 ## Architecture
 
@@ -137,7 +140,6 @@ and console. Interactive API docs live at `/docs`.
 | Bash | Runs a command in the project folder |
 | Git | Initializes a repository on `main` if needed and shows its status |
 | Micromamba | Creates an environment or adds conda-forge packages |
-| FFmpeg | Installs FFmpeg in the guest system via APT |
 
 Templates are internal by default. Letting someone run Bash is letting them
 control that VM, so review definitions before exposing them to project keys.

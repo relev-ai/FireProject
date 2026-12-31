@@ -16,9 +16,9 @@ from .service import ProjectService
 DESCRIPTION = """
 # FIREPROJECT — Versioned Project Filesystem and Pipeline Runner
 
-FIREPROJECT exposes **one existing project directory** through a versioned filesystem
+FIREPROJECT exposes **one existing project directory** through to versioned filesystem
 API and a declarative YAML pipeline runner. It is intended for autonomous
-clients (including Integración nodes), development tools and automation. The
+clients (including Integration nodes), development tools and automation. The
 **transport-independent** `ProjectService` class implements all operations;
 HTTP/FastAPI is only an adapter.
 
@@ -419,7 +419,7 @@ def create_app(service: ProjectService) -> FastAPI:
         return service.set_protection(req.path, req.read_only, req.recursive)
 
     @app.get('/api/v1/files/history', tags=['Filesystem'], summary='Read file revisions since a known version', response_model=FileHistory,
-             description='Returns recorded revisions with `version > since_version`, in ascending order. Each entry includes operation, origin (`api` or `external`), timestamp and unified diff. Use this after a version conflict to catch up with edits made since the client’s stored version. Page using `limit` and send the last returned `version` as the next `since_version`; `has_more` indicates remaining revisions.', responses=ERRORS)
+             description='Returns recorded revisions with `version > since_version`, in ascending order. Each entry includes operation, origin (`api` or `external`), timestamp and unified diff. Use this after to version conflict to catch up with edits made since the client’s stored version. Page using `limit` and send the last returned `version` as the next `since_version`; `has_more` indicates remaining revisions.', responses=ERRORS)
     def history(path: str = Query(description='Project-relative file path.'),
                 since_version: int = Query(default=0, ge=0, description='Return only revisions strictly newer than this number.'),
                 limit: int = Query(default=100, ge=1, le=1000, description='Maximum revision entries returned.')):

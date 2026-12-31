@@ -22,8 +22,8 @@ def test_project_description_migration_and_overview(tmp_path):
     assert overview['files']['total_bytes']==9
     assert overview['files']['last_modified_at']
     assert not overview['git']['is_repository']
-    reg.update_project('alpha', description='Nuevo propósito')
-    assert ProjectRegistry(root,state).get_project('alpha')['description']=='Nuevo propósito'
+    reg.update_project('alpha', description='New purpose')
+    assert ProjectRegistry(root,state).get_project('alpha')['description']=='New purpose'
     with TestClient(create_management_app(reg,'admin-secret')) as c:
         assert c.get('/admin/api/v1/projects/alpha/overview').status_code==401
         assert c.get('/admin/api/v1/projects/alpha/overview',headers=ADMIN).json()['files']['file_count']==1

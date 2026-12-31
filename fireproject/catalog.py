@@ -3,9 +3,9 @@ import yaml
 from .errors import InvalidOperation
 
 CATALOG = {
-    'bash': ('Bash', 'Ejecuta un comando en la carpeta del proyecto.',
+    'bash': ('Bash', 'Runs a command in the project folder.',
              {'comando':'pwd && ls -la'}, {'run':'bash','args':['-c','${{ inputs.comando }}']}),
-    'micromamba': ('Micromamba', 'Crea un entorno o añade paquetes de conda-forge.',
+    'micromamba': ('Micromamba', 'Creates an environment or adds conda-forge packages.',
                    {'entorno':'video','paquetes':'ffmpeg'},
                    {'env':{'NAME':'${{ inputs.entorno }}','PACKAGES':'${{ inputs.paquetes }}'},
                     'script':'''set -euo pipefail
@@ -23,7 +23,7 @@ micromamba list -n "$NAME"'''}),
             {}, {'script':'''set -eu
 if [ ! -e .git ]; then git init -b main; fi
 git status --short --branch'''}),
-    'ffmpeg': ('FFmpeg', 'Instala FFmpeg con APT para todo el proyecto.',
+    'ffmpeg': ('FFmpeg', 'Installs FFmpeg with APT for the whole project.',
                {}, {'script':'''set -eu
 sudo apt-get update
 sudo env DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends ffmpeg
@@ -35,7 +35,7 @@ def catalogue():
 
 def validate_selection(names):
     if not isinstance(names,list) or any(not isinstance(n,str) or n not in CATALOG for n in names) or len(set(names))!=len(names):
-        raise InvalidOperation('Selección de plantillas no válida')
+        raise InvalidOperation('Invalid template selection')
     return names
 
 def definition(key):

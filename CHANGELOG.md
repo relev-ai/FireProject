@@ -4,6 +4,15 @@ All notable changes to this project are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/) and this project adheres to
 [Semantic Versioning](https://semver.org/).
 
+## [0.18.0] - 2026-12-31
+
+### Changed
+
+- The whole product surface is now English: admin panel UI, terminal, pipeline
+  studio, workspace, command palette and user-facing API/template messages.
+  The app previously shipped Spanish UI strings despite English docs.
+- `admin.html` now declares `<html lang="en">`.
+
 ## [0.17.0] - 2026-12-31
 
 ### Changed
